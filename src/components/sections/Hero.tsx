@@ -1,6 +1,6 @@
-import Image from "next/image";
 import type { CSSProperties } from "react";
 import { profile, site, socials } from "@/data/portfolio";
+import PhotoCard from "../fx/PhotoCard";
 import { GitHubIcon, LeetCodeIcon, LinkedInIcon } from "../icons";
 import { Button } from "../ui";
 import AlgoTicker from "./AlgoTicker";
@@ -14,11 +14,10 @@ const iconLink =
 export default function Hero() {
   return (
     <section id="top" className="relative flex min-h-[100svh] items-center pb-16 pt-28">
-      <div className="relative mx-auto grid w-full max-w-6xl items-center gap-12 px-5 sm:px-8 lg:grid-cols-[1fr_320px] lg:gap-16">
+      <div className="relative mx-auto grid w-full max-w-6xl items-center gap-12 px-5 sm:px-8 lg:grid-cols-[1fr_360px] lg:gap-16">
         <div>
           <p className="font-mono text-[13px] text-muted">
-            <span className="text-accent">$</span> <span className="boot-cmd">whoami</span>{" "}
-            <span className="boot-out">→ tanu saini</span>
+            <span className="text-accent">$</span> <span className="boot-cmd">whoami</span> <span className="boot-out">→ tanu saini</span>
           </p>
 
           <p className="hero-in mt-8 font-mono text-sm text-accent" style={d(0)}>
@@ -58,19 +57,9 @@ export default function Hero() {
           </p>
         </div>
 
-        <figure className="hero-in mx-auto w-full max-w-[280px] lg:max-w-none" style={d(0.15)}>
-          <div className="overflow-hidden rounded-[14px] border border-wine bg-surface p-1.5">
-            <Image
-              src={profile.photo}
-              alt="Tanu Saini, smiling, wearing round glasses and a maroon blazer"
-              width={640}
-              height={640}
-              priority
-              sizes="(min-width: 1024px) 320px, 280px"
-              className="aspect-square w-full rounded-[10px] object-cover"
-            />
-          </div>
-          <figcaption className="mt-3 font-mono text-[12px] text-muted">
+        <figure className="hero-in mx-auto w-full max-w-[340px] px-6 sm:px-0" style={d(0.15)}>
+          <PhotoCard src={profile.photo} alt="Tanu Saini, smiling, wearing round glasses and a maroon blazer" />
+          <figcaption className="mt-5 text-center font-mono text-[12px] text-muted">
             <span className="text-accent">tanu@portfolio</span>:~$ <span className="caret ml-0.5 h-3" />
           </figcaption>
         </figure>
