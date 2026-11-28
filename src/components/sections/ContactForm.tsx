@@ -63,18 +63,15 @@ export default function ContactForm() {
 
     setStatus("sending");
     try {
-      const res = await fetch("https://api.web3forms.com/submit", {
-        method: "POST",
-        headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify({
-          access_key: KEY,
-          from_name: "Portfolio contact form",
-          subject: `[Portfolio] ${f.subject}`,
-          name: f.name,
-          email: f.email,
-          message: f.message,
-        }),
-      });
+      // FormData + no custom headers = a "simple" request, so the browser skips the CORS preflight
+      const body = new FormData();
+      body.append("access_key", KEY);
+      body.append("from_name", "Portfolio contact form");
+      body.append("subject", `[Portfolio] ${f.subject}`);
+      body.append("name", f.name);
+      body.append("email", f.email);
+      body.append("message", f.message);
+      const res = await fetch("https://api.web3forms.com/submit", { method: "POST", body });
       const json = await res.json();
       if (!res.ok || !json.success) throw new Error(json.message || "Send failed");
       setStatus("sent");
