@@ -1,6 +1,6 @@
 /**
  * All site content lives here. Edit text, links and lists in this file;
- * the components read from it, so you rarely need to touch them.
+ * the components read from it.
  */
 
 export const site = {
@@ -8,7 +8,7 @@ export const site = {
   name: "Tanu Saini",
   title: "Tanu Saini · Full-Stack & AI Developer",
   description:
-    "Tanu Saini is a B.Tech CSE (AI & ML) student and Full-Stack & AI developer who builds AI-powered web apps (RAG, LLM APIs, MERN, Next.js) and contributes to open source (stdlib-js).",
+    "Tanu Saini is a B.Tech CSE (AI & ML) student who builds full-stack web apps and RAG tools, and contributes to open source (5 merged PRs in stdlib-js).",
   keywords: [
     "Tanu Saini",
     "Full-Stack Developer",
@@ -19,32 +19,25 @@ export const site = {
     "Open Source",
     "stdlib",
     "Software Engineering Intern",
-    "Portfolio",
   ],
   resume: "/Tanu_Saini_Resume.pdf",
 };
 
 export const profile = {
   name: "Tanu Saini",
-  firstName: "Tanu",
   role: "Full-Stack & AI Developer · Open Source Contributor",
-  greeting: "Hi, I'm Tanu Saini ✦",
-  // Words wrapped in the `highlight` range get the gradient treatment.
-  headline: ["I", "build", "AI-powered", "web", "apps", "that", "solve", "real", "problems", "—", "and", "prove", "it."],
-  highlight: [2, 4], // inclusive index range: "AI-powered web apps"
-  intro:
-    "B.Tech CSE (AI & ML) student at Mirai School of Technology (AKTU). I ship full-stack products with RAG and LLM APIs, and I contribute to open source.",
-  availability: "Open to SWE & Full-Stack internships",
-  location: "Delhi NCR, India (from Hapur, UP)",
-  education: "B.Tech CSE (AI & ML) · Mirai School of Technology (AKTU) · 2025–2029",
+  hello: "> hello, I'm",
+  typing: ["building PaperPulse", "making SHUNYA, a 3D game", "shipping PRs to stdlib-js", "solving DSA in C++"],
+  availability: "Open to SWE / Full-Stack internships",
+  location: "Delhi NCR, India",
   email: "saini16tanu@gmail.com",
-  avatar: "/avatar.jpg",
+  photo: "/tanu.jpg",
 };
 
 export const socials = {
   github: "https://github.com/saini16tanu",
-  linkedin: "https://www.linkedin.com/in/itstanusaini",
-  leetcode: "https://leetcode.com/u/saini16tanu",
+  linkedin: "https://linkedin.com/in/itstanusaini",
+  leetcode: "https://leetcode.com/u/Sai_nu/",
   email: `mailto:${profile.email}`,
 };
 
@@ -57,315 +50,198 @@ export const navLinks = [
   { label: "Contact", href: "#contact" },
 ];
 
-export const about = {
-  paragraphs: [
-    "I started with C++ and data structures, and I still solve problems on LeetCode every week. That habit taught me to break a problem down before I write a single line of code.",
-    "Then I moved to full-stack development: React and Next.js on the front, Node, Express and FastAPI on the back. Today I mostly build AI apps: RAG chatbots that answer only from your PDF with page citations, and tools that use LLM APIs with checks you can measure.",
-    "I also contribute to open source. I have merged PRs in stdlib-js, a large numerical library for JavaScript, and I am preparing for the LFX Mentorship with CNCF Headlamp, a Kubernetes web UI.",
-  ],
-};
+export const about = [
+  "I started with C++ and data structures, and I still solve problems every day. So far that is 175+ problems on LeetCode, mostly in C++.",
+  "Now I build full-stack apps with React, Node.js and MongoDB, and AI tools with RAG: LangChain, Chroma, Gemini and the Claude API. I like projects where the result can be checked, like PaperPulse, which measures its own predictions against real exam papers.",
+  "I contribute to open source too. I have 5 merged PRs in stdlib-js, and I'm preparing for the LFX Mentorship with CNCF Headlamp. Outside web dev, I'm building SHUNYA, a 3D game in Godot.",
+];
 
 export type Stat = {
-  value?: number; // animated count-up number
-  display?: string; // or plain text instead of a number
+  value: number;
   prefix?: string;
   suffix?: string;
   label: string;
-  sub: string;
   href?: string;
-  linkLabel?: string;
 };
 
 export const stats: Stat[] = [
   {
     value: 5,
-    label: "Merged PRs",
-    sub: "in stdlib-js/stdlib",
+    label: "merged PRs · stdlib-js",
     href: "https://github.com/stdlib-js/stdlib/pulls?q=is%3Apr+author%3Asaini16tanu+is%3Amerged",
-    linkLabel: "See PRs",
   },
-  {
-    value: 175,
-    suffix: "+",
-    label: "LeetCode problems",
-    sub: "solved in C++",
-    href: "https://leetcode.com/u/saini16tanu",
-    linkLabel: "Profile",
-  },
-  {
-    value: 15,
-    prefix: "Top ",
-    suffix: "K",
-    label: "Google BigCode 2026",
-    sub: "rank in India",
-  },
-  {
-    display: "TL",
-    label: "Fork&Spoon",
-    sub: "Team Lead of a 4-member college team",
-  },
+  { value: 175, suffix: "+", label: "LeetCode problems", href: "https://leetcode.com/u/Sai_nu/" },
+  { value: 15, prefix: "Top ", suffix: "K", label: "Google BigCode 2026" },
+  { value: 15, prefix: "Top ", label: "InOut Hacks 2026 · of 1,300+" },
 ];
 
-export type ProjectCategory = "AI-ML" | "Full Stack" | "Web";
+export type ProjectCategory = "AI-ML" | "Full Stack" | "Game Dev";
 
 export type Project = {
   slug: string;
   title: string;
-  tagline: string;
+  subtitle: string;
+  badge: string;
   problem: string;
-  solution: string;
-  highlights?: string[];
+  bullets: string[];
   tags: string[];
   categories: ProjectCategory[];
-  repo: string;
+  repo?: string;
   live?: string;
-  image?: string; // path in /public; if missing a gradient cover is shown
-  icon: "chart" | "orbit" | "calendar" | "cell" | "game" | "brush" | "mood" | "portal";
-  accent: [string, string];
+  demo?: string;
+  comingSoon?: boolean;
+  image?: string;
+  video?: string;
+  cover?: "tesseract";
 };
 
 export const featuredProjects: Project[] = [
   {
     slug: "paperpulse",
     title: "PaperPulse",
-    tagline: "AI question paper analyzer",
-    problem:
-      "Students hunt for “important questions” in random PDFs that never say why a topic matters and are never checked against real exams.",
-    solution:
-      "PaperPulse reads past AKTU papers, tags every question with Claude, ranks topics for the next exam, and backtests itself so you can see how accurate it was.",
-    highlights: [
-      "Backtesting: hides one year, predicts it from older papers, reports precision & recall vs a random baseline",
-      "Weighted topic scoring (frequency, recency, marks) over 38 fixed syllabus topics",
+    subtitle: "AI exam paper analyzer",
+    badge: "v1 · active",
+    problem: "“Important questions” lists for exams never say why a topic matters, and nobody checks if they were right.",
+    bullets: [
+      "Backtesting: hides one year's paper, predicts it from older papers, reports precision and recall vs a random baseline",
+      "High / Medium / Low topic guide where every topic has a reason, like “appeared in 4 of 4 years”",
+      "Claude API tags each question, with a keyword tagger as fallback; Recharts dashboard; unit tests with node --test",
     ],
     tags: ["React", "Node.js", "Express", "MongoDB", "Claude API", "Recharts"],
     categories: ["AI-ML", "Full Stack"],
     repo: "https://github.com/saini16tanu/paperpulse",
-    icon: "chart",
-    accent: ["#b9a6ff", "#ffb59e"],
   },
   {
-    slug: "multiverse-rag",
-    title: "Multiverse RAG",
-    tagline: "Chat with any PDF",
-    problem: "General chatbots make up answers and can't tell you where in your document an answer came from.",
-    solution:
-      "Upload a PDF and the bot answers only from it, with page citations, follow-up question rewriting and a live pipeline tracker, behind a cinematic scroll intro.",
-    highlights: [
-      "Recursive chunking (800 / 120 overlap) → MiniLM embeddings → Chroma → Gemini",
-      "238-frame canvas scroll story in Next.js",
+    slug: "shunya",
+    title: "SHUNYA",
+    subtitle: "3D multiverse puzzle-adventure game",
+    badge: "in development",
+    problem: "A game about travelling across alternate universes and dimensions, from 1D to 7D.",
+    bullets: [
+      "Each dimension has its own culture, puzzles and tasks",
+      "First prototyped in C++ on a raylib-based 2D engine",
+      "Now rebuilding it in real 3D with Godot 4 and GDScript",
     ],
-    tags: ["FastAPI", "LangChain", "ChromaDB", "Gemini", "Next.js", "Framer Motion"],
-    categories: ["AI-ML", "Full Stack"],
-    repo: "https://github.com/saini16tanu/multiverse-rag",
-    image: "/projects/multiverse-rag.png",
-    icon: "portal",
-    accent: ["#b9a6ff", "#7ee8c7"],
+    tags: ["Godot 4", "GDScript", "C++", "raylib"],
+    categories: ["Game Dev"],
+    comingSoon: true,
+    cover: "tesseract",
   },
   {
     slug: "leavedesk",
     title: "LeaveDesk",
-    tagline: "Employee leave management",
-    problem: "Leave requests over chat and spreadsheets get lost, overlap, and balances drift out of sync.",
-    solution:
-      "A MERN app where employees apply for leave and managers approve or reject, with balances always calculated from approved leaves and every rule checked on the backend.",
-    highlights: ["JWT auth with employee & admin roles", "Overlap, quota and date rules enforced server-side"],
+    subtitle: "Employee leave management",
+    badge: "live",
+    problem: "Leave requests over chat get lost, overlap, and nobody knows the real balance.",
+    bullets: [
+      "JWT + bcrypt auth with role-based access for employees and admins",
+      "Backend rules: no overlapping leaves, yearly quotas, balance always calculated from approved leaves",
+      "Admin dashboard with a per-department chart; frontend on Vercel, API on Render",
+    ],
     tags: ["MongoDB", "Express", "React", "Node.js", "JWT"],
-    categories: ["Full Stack", "Web"],
+    categories: ["Full Stack"],
     repo: "https://github.com/saini16tanu/leave-management",
     live: "https://leavedesk-ashen.vercel.app",
+    demo: "https://youtu.be/Y_DX-vE4zNc",
     image: "/projects/leave-management.jpg",
-    icon: "calendar",
-    accent: ["#7ee8c7", "#b9a6ff"],
   },
   {
     slug: "micro-world-rag",
     title: "Micro World RAG",
-    tagline: "Every document is a living cell",
-    problem: "RAG demos feel like plain forms, so people don't understand how the chatbot reaches its answer.",
-    solution:
-      "A PDF chatbot with page-cited answers, wrapped in a 3D-feeling amoeba scroll story that explains each RAG step before you start chatting.",
-    highlights: ["Source chips with hover snippets", "CSS + Framer Motion 3D feel, respects reduced motion"],
-    tags: ["Next.js", "TypeScript", "FastAPI", "LangChain", "ChromaDB", "Gemini"],
-    categories: ["AI-ML", "Web"],
+    subtitle: "Chat with any PDF",
+    badge: "v1",
+    problem: "Chatbots answer from memory and can't show where in your document the answer came from.",
+    bullets: [
+      "Answers only from your PDF, with page citations and source chips that show the text",
+      "Follow-up questions are rewritten using the last 4 messages; live pipeline tracker from upload to vector DB",
+      "Scroll-driven intro that explains each RAG step",
+    ],
+    tags: ["Next.js", "TypeScript", "FastAPI", "LangChain", "Chroma", "Gemini"],
+    categories: ["AI-ML", "Full Stack"],
     repo: "https://github.com/saini16tanu/micro-world-rag",
     image: "/projects/micro-world-rag.png",
-    icon: "cell",
-    accent: ["#ffb59e", "#7ee8c7"],
   },
 ];
 
-export const moreProjects: Project[] = [
+export type MiniProject = { year: string; name: string; stack: string[]; repo: string; live?: string };
+
+export const moreProjects: MiniProject[] = [
   {
-    slug: "echoframe",
-    title: "EchoFrame",
-    tagline: "Neon Drift Arena",
-    problem: "",
-    solution: "A neon survival drifting game on the Canvas API with particle effects, collisions and rising difficulty.",
-    tags: ["JavaScript", "Canvas API"],
-    categories: ["Web"],
-    repo: "https://github.com/saini16tanu/EchoFrame",
-    live: "https://echo-frame-rose.vercel.app",
-    image: "/projects/echoframe.jpg",
-    icon: "game",
-    accent: ["#b9a6ff", "#ffb59e"],
+    year: "2026",
+    name: "AskPDF-Gemini",
+    stack: ["Python", "LangChain", "ChromaDB", "Gemini", "FastAPI", "Three.js"],
+    repo: "https://github.com/saini16tanu/AskPDF-Gemini",
   },
   {
-    slug: "liquid-ink",
-    title: "LIQUID INK",
-    tagline: "Fluid drawing app",
-    problem: "",
-    solution: "An experimental drawing canvas with liquid ink, glow trails and smooth brush motion.",
-    tags: ["JavaScript", "Canvas API"],
-    categories: ["Web"],
-    repo: "https://github.com/saini16tanu/LIQUID-INK",
-    live: "https://liquid-ink.vercel.app",
-    image: "/projects/liquid-ink.jpg",
-    icon: "brush",
-    accent: ["#7ee8c7", "#b9a6ff"],
-  },
-  {
-    slug: "moodscape",
-    title: "MoodScape",
-    tagline: "Animated mood journal",
-    problem: "",
-    solution: "A mood journal with animated backgrounds that change with your mood, saved in localStorage.",
-    tags: ["JavaScript", "Canvas API", "localStorage"],
-    categories: ["Web"],
-    repo: "https://github.com/saini16tanu/MoodScape",
-    live: "https://mood-scape-teal.vercel.app",
-    image: "/projects/moodscape.jpg",
-    icon: "mood",
-    accent: ["#ffb59e", "#b9a6ff"],
-  },
-  {
-    slug: "rick-and-morty",
-    title: "Rick & Morty Explorer",
-    tagline: "React API explorer",
-    problem: "",
-    solution: "Browse, search and filter characters from the Rick and Morty API, with detail pages and a 404 route.",
-    tags: ["React", "React Router", "Vite", "REST API"],
-    categories: ["Web"],
+    year: "2026",
+    name: "Rick and Morty Explorer",
+    stack: ["React", "React Router", "Vite"],
     repo: "https://github.com/saini16tanu/ps4-rick-and-morty-explorer",
     live: "https://ps4-rick-and-morty-explorer.vercel.app",
-    image: "/projects/rick-and-morty.jpg",
-    icon: "orbit",
-    accent: ["#7ee8c7", "#ffb59e"],
+  },
+  {
+    year: "2026",
+    name: "EchoFrame",
+    stack: ["JavaScript", "Canvas API"],
+    repo: "https://github.com/saini16tanu/EchoFrame",
+    live: "https://echo-frame-rose.vercel.app",
+  },
+  {
+    year: "2026",
+    name: "LIQUID-INK",
+    stack: ["JavaScript", "Canvas API"],
+    repo: "https://github.com/saini16tanu/LIQUID-INK",
+    live: "https://liquid-ink.vercel.app",
+  },
+  {
+    year: "2026",
+    name: "MoodScape",
+    stack: ["JavaScript", "Canvas API", "localStorage"],
+    repo: "https://github.com/saini16tanu/MoodScape",
+    live: "https://mood-scape-teal.vercel.app",
   },
 ];
 
 export const openSource = {
-  current: "LFX Mentorship prep — CNCF Headlamp",
-  currentHref: "https://github.com/headlamp-k8s/headlamp",
-  summary:
-    "I contribute documentation and doctest fixes to stdlib, the fundamental numerical library for JavaScript and TypeScript.",
-  prs: [
-    {
-      repo: "stdlib-js/stdlib",
-      number: 16906,
-      title: "docs: improve doctests for ndarray instances in `ndarray/base/from-scalar`",
-      date: "2026-11-27",
-    },
-    {
-      repo: "stdlib-js/stdlib",
-      number: 16905,
-      title: "docs: improve doctests for ndarray instances in `ndarray/count-if`",
-      date: "2026-11-27",
-    },
-    {
-      repo: "stdlib-js/stdlib",
-      number: 16862,
-      title: "docs: improve doctests for ndarray instances in `ndarray/count-truthy`",
-      date: "2026-11-27",
-    },
-    {
-      repo: "stdlib-js/stdlib",
-      number: 16861,
-      title: "docs: improve doctests for ndarray instances in `ndarray/any`",
-      date: "2026-11-27",
-    },
-    {
-      repo: "stdlib-js/stdlib",
-      number: 16860,
-      title: "docs: show complex return value in one line in `math/base/special/cceiln` README",
-      date: "2026-11-27",
-    },
-  ],
+  now: "preparing for LFX Mentorship · CNCF Headlamp",
+  nowHref: "https://github.com/headlamp-k8s/headlamp",
+  summary: "Docs and doctest fixes in stdlib, a numerical library for JavaScript and TypeScript.",
   githubUser: "saini16tanu",
+  prs: [
+    { repo: "stdlib-js/stdlib", number: 16906, title: "docs: improve doctests for ndarray instances in `ndarray/base/from-scalar`", date: "2026-11-27" },
+    { repo: "stdlib-js/stdlib", number: 16905, title: "docs: improve doctests for ndarray instances in `ndarray/count-if`", date: "2026-11-27" },
+    { repo: "stdlib-js/stdlib", number: 16862, title: "docs: improve doctests for ndarray instances in `ndarray/count-truthy`", date: "2026-11-27" },
+    { repo: "stdlib-js/stdlib", number: 16861, title: "docs: improve doctests for ndarray instances in `ndarray/any`", date: "2026-11-27" },
+    { repo: "stdlib-js/stdlib", number: 16860, title: "docs: show complex return value in one line in `math/base/special/cceiln` README", date: "2026-11-27" },
+  ],
 };
 
-export type SkillGroup = {
-  title: string;
-  icon: "code" | "layout" | "server" | "brain" | "wrench";
-  skills: string[];
-};
-
-export const skillGroups: SkillGroup[] = [
-  { title: "Languages", icon: "code", skills: ["C++", "JavaScript", "TypeScript", "Python", "Java", "C"] },
-  {
-    title: "Frontend",
-    icon: "layout",
-    skills: ["React", "Next.js", "Tailwind CSS", "Three.js / R3F", "Framer Motion"],
-  },
-  { title: "Backend", icon: "server", skills: ["Node.js", "Express", "FastAPI", "REST APIs", "MongoDB"] },
-  {
-    title: "AI / ML",
-    icon: "brain",
-    skills: ["RAG", "LangChain", "ChromaDB", "Embeddings", "Gemini API", "Claude API", "Pandas", "NumPy"],
-  },
-  {
-    title: "Tools & Cloud",
-    icon: "wrench",
-    skills: ["Git", "GitHub", "GitHub Actions", "Vercel", "Postman", "Linux"],
-  },
+export const skillGroups = [
+  { title: "Languages", skills: ["C++", "JavaScript", "TypeScript", "Python", "Java", "C"] },
+  { title: "Frontend", skills: ["React", "Next.js", "Tailwind", "Three.js / R3F", "Framer Motion"] },
+  { title: "Backend", skills: ["Node.js", "Express", "FastAPI", "REST", "MongoDB"] },
+  { title: "AI / ML", skills: ["RAG", "LangChain", "ChromaDB", "Embeddings", "Gemini API", "Claude API", "Pandas", "NumPy"] },
+  { title: "Tools", skills: ["Git", "GitHub Actions", "Vercel", "Postman", "Linux"] },
+  { title: "Learning now", skills: ["Kubernetes", "Dynamic Programming"] },
 ];
 
-export const learning = ["Kubernetes", "Dynamic Programming", "TypeScript deep dive"];
-
-export type TimelineItem = {
-  title: string;
-  org: string;
-  period: string;
-  points: string[];
-  kind: "education" | "leadership" | "opensource" | "award";
-  href?: string;
-};
+export type TimelineItem = { title: string; org: string; period: string; note?: string; href?: string };
 
 export const timeline: TimelineItem[] = [
   {
     title: "Open Source Contributor",
     org: "stdlib-js",
-    period: "Nov 2026 – Present",
-    points: [
-      "5 merged PRs improving ndarray doctests and README examples",
-      "Preparing for LFX Mentorship with CNCF Headlamp",
-    ],
-    kind: "opensource",
+    period: "Nov 2026 – now",
+    note: "5 merged PRs: ndarray doctests and README fixes.",
     href: "https://github.com/stdlib-js/stdlib/pulls?q=is%3Apr+author%3Asaini16tanu+is%3Amerged",
   },
   {
     title: "Team Lead",
     org: "Fork&Spoon · 4-member college team",
-    period: "Current",
-    points: ["Set weekly goals for the team: open-source PRs, hackathons and internship applications"],
-    kind: "leadership",
+    period: "now",
+    note: "Weekly goals for PRs, hackathons and internship applications.",
   },
-  {
-    title: "Google BigCode 2026",
-    org: "Top 15,000 in India",
-    period: "2026",
-    points: ["Ranked in the top 15,000 participants in India"],
-    kind: "award",
-  },
-  {
-    title: "B.Tech CSE (AI & ML)",
-    org: "Mirai School of Technology (AKTU)",
-    period: "2025 – 2029",
-    points: ["Specialisation in Artificial Intelligence & Machine Learning", "Delhi NCR"],
-    kind: "education",
-  },
+  { title: "Finalist", org: "InOut Hacks 2026", period: "2026", note: "Top 15 of 1,300+." },
+  { title: "Top 15K in India", org: "Google BigCode 2026", period: "2026" },
+  { title: "B.Tech CSE (AI & ML)", org: "Mirai School of Technology (AKTU)", period: "2025 – 2029" },
 ];
-
-export const contact = {
-  heading: "Let's build something together.",
-  text: "I'm looking for SWE and Full-Stack internships. If you have a role, a project or just a question, my inbox is open.",
-};
