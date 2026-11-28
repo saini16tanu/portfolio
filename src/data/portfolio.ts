@@ -31,7 +31,7 @@ export const profile = {
   availability: "Open to SWE / Full-Stack internships",
   location: "Delhi NCR, India",
   email: "saini16tanu@gmail.com",
-  photo: "/tanu.jpg",
+  photo: "/tanu.png",
 };
 
 export const socials = {
@@ -115,7 +115,7 @@ export const featuredProjects: Project[] = [
     slug: "shunya",
     title: "SHUNYA",
     subtitle: "3D multiverse puzzle-adventure game",
-    badge: "in development",
+    badge: "godot 4",
     problem: "A game about travelling across alternate universes and dimensions, from 1D to 7D.",
     bullets: [
       "Each dimension has its own culture, puzzles and tasks",
@@ -124,7 +124,7 @@ export const featuredProjects: Project[] = [
     ],
     tags: ["Godot 4", "GDScript", "C++", "raylib"],
     categories: ["Game Dev"],
-    comingSoon: true,
+    repo: "https://github.com/saini16tanu/SHUNYA",
     cover: "tesseract",
   },
   {
