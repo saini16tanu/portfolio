@@ -21,60 +21,19 @@ export async function ogFonts() {
   ];
 }
 
-/** "<TS/>" logo block for ImageResponse; `size` is the square's side in px. */
-export function LogoBox({ size }: { size: number }) {
+/** Slashed-zero mark for ImageResponse (same as the favicon). */
+export function ZeroMark({ size }: { size: number }) {
   return (
-    <div
-      style={{
-        width: size,
-        height: size,
-        borderRadius: size * 0.19,
-        background: "#141117",
-        border: `${Math.max(1, size / 64)}px solid #2a2230`,
-        display: "flex",
-        alignItems: "center",
-        justifyContent: "center",
-        fontFamily: "GeistMono",
-        fontWeight: 600,
-        fontSize: size * 0.25,
-        letterSpacing: -size * 0.01,
-        color: "#fff",
-      }}
-    >
-      {"<TS"}
-      <span style={{ color: "#b9a6ff" }}>/</span>
-      {">"}
-    </div>
-  );
-}
-
-/** Favicon-style mark: bold "TS" with a lavender→peach underline. */
-export function TsMark({ size }: { size: number }) {
-  return (
-    <div
-      style={{
-        width: size,
-        height: size,
-        borderRadius: size * 0.22,
-        background: "#141117",
-        display: "flex",
-        flexDirection: "column",
-        alignItems: "center",
-        justifyContent: "center",
-      }}
-    >
-      <div style={{ fontFamily: "GeistMono", fontWeight: 600, fontSize: size * 0.56, letterSpacing: -size * 0.05, color: "#fff", lineHeight: 1 }}>
-        TS
-      </div>
-      <div
-        style={{
-          width: size * 0.6,
-          height: size * 0.065,
-          borderRadius: size,
-          marginTop: size * 0.06,
-          backgroundImage: "linear-gradient(90deg, #b9a6ff, #ffb59e)",
-        }}
-      />
-    </div>
+    <svg width={size} height={size} viewBox="0 0 64 64">
+      <defs>
+        <linearGradient id="g" x1="0.15" y1="0" x2="0.85" y2="1">
+          <stop offset="0" stopColor="#b9a6ff" />
+          <stop offset="1" stopColor="#ffb59e" />
+        </linearGradient>
+      </defs>
+      <rect width="64" height="64" rx="14" fill="#141117" />
+      <ellipse cx="32" cy="32" rx="13.5" ry="19.5" fill="none" stroke="url(#g)" strokeWidth="7.5" />
+      <line x1="22.5" y1="45.5" x2="41.5" y2="18.5" stroke="url(#g)" strokeWidth="6.5" strokeLinecap="round" />
+    </svg>
   );
 }

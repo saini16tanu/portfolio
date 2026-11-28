@@ -26,23 +26,19 @@ export function LeetCodeIcon({ size = 18, ...p }: P) {
   );
 }
 
-/** Logo: black rounded square with mono "<TS/>", the slash in lavender. */
-export function Logo({ size = 30 }: { size?: number }) {
+/** Logo: slashed zero "0̸" — shunya (zero) — in a lavender→peach gradient on a dark rounded square. */
+export function Logo({ size = 28 }: { size?: number }) {
   return (
     <svg viewBox="0 0 64 64" width={size} height={size} aria-hidden>
-      <rect x="0.5" y="0.5" width="63" height="63" rx="12" fill="#141117" stroke="#2a2230" />
-      <text
-        x="32"
-        y="38.5"
-        textAnchor="middle"
-        fontFamily="var(--font-geist-mono), ui-monospace, monospace"
-        fontWeight="600"
-        fontSize="15.5"
-        letterSpacing="-0.6"
-        fill="#fff"
-      >
-        &lt;TS<tspan fill="#b9a6ff">/</tspan>&gt;
-      </text>
+      <defs>
+        <linearGradient id="zero-g" x1="0.15" y1="0" x2="0.85" y2="1">
+          <stop offset="0" stopColor="#b9a6ff" />
+          <stop offset="1" stopColor="#ffb59e" />
+        </linearGradient>
+      </defs>
+      <rect width="64" height="64" rx="14" fill="#141117" stroke="#2a2230" />
+      <ellipse cx="32" cy="32" rx="13.5" ry="19.5" fill="none" stroke="url(#zero-g)" strokeWidth="7.5" />
+      <line x1="22.5" y1="45.5" x2="41.5" y2="18.5" stroke="url(#zero-g)" strokeWidth="6.5" strokeLinecap="round" />
     </svg>
   );
 }
