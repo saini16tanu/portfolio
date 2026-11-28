@@ -1,9 +1,8 @@
-const PRS = [16860, 16861, 16862, 16905, 16906];
 
 /** Tilted 3D git graph: PR branches leave main, commits travel along them and merge back. */
-export default function GitGraph() {
+export default function GitGraph({ prs }: { prs: number[] }) {
   const MAIN_Y = 170;
-  const branches = PRS.map((n, i) => {
+  const branches = prs.map((n, i) => {
     const sx = 22 + i * 54;
     const top = 78 + (i % 2) * 26;
     const d = `M ${sx} ${MAIN_Y} C ${sx} ${MAIN_Y - 50}, ${sx + 6} ${top}, ${sx + 20} ${top} C ${sx + 34} ${top}, ${sx + 40} ${MAIN_Y - 50}, ${sx + 40} ${MAIN_Y}`;

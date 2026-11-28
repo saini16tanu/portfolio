@@ -9,7 +9,8 @@ import Image from "next/image";
 import { openSource, profile, socials } from "@/data/portfolio";
 import GitGraph from "../fx/GitGraph";
 import LazyFx from "../fx/LazyFx";
-import { Card, Reveal, Section } from "../ui";
+import type { MergedPRs } from "@/lib/live";
+import { Card, CountUp, LiveBadge, Reveal, Section } from "../ui";
 
 const GitHubCalendar = dynamic(() => import("react-github-calendar").then((m) => m.GitHubCalendar), {
   ssr: false,
@@ -34,12 +35,13 @@ function fmtDate(d: string) {
   return new Date(`${d}T00:00:00`).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" });
 }
 
-export default function OpenSource() {
+export default function OpenSource({ data }: { data: MergedPRs }) {
+  const { prs, live } = data;
   const calRef = useRef<HTMLDivElement>(null);
   const calInView = useInView(calRef, { once: true, margin: "-10% 0px" });
-  const prsUrl = `https://github.com/stdlib-js/stdlib/pulls?q=is%3Apr+author%3A${openSource.githubUser}+is%3Amerged`;
+  const prsUrl = `https://github.com/search?q=author%3A${openSource.githubUser}+is%3Apr+is%3Amerged&type=pullrequests`;
   return (
-    <Section id="open-source" index="03" label="open source" title="Open source">
+    <Section id="open-source" index="04" label="open source" title="Open source">
       <div className="grid items-center gap-8 xl:grid-cols-[1fr_300px]">
         <Reveal>
           <div className="flex flex-wrap items-center gap-4">
@@ -70,23 +72,29 @@ export default function OpenSource() {
           </a>
         </Reveal>
         <LazyFx className="min-h-[200px]">
-          <GitGraph />
+          <GitGraph prs={prs.slice(0, 5).map((p) => p.number).reverse()} />
         </LazyFx>
       </div>
 
       <Reveal delay={0.08} className="mt-8">
         <Card className="overflow-hidden">
           <div className="flex items-center justify-between border-b border-line px-5 py-3 font-mono text-[12px] text-muted">
-            <span>stdlib-js/stdlib · {openSource.prs.length} merged</span>
+            <span className="flex items-center gap-2">
+              <span className="text-fg">
+                <CountUp value={prs.length} />
+              </span>{" "}
+              merged PRs · {new Set(prs.map((p) => p.repo)).size} repo{new Set(prs.map((p) => p.repo)).size === 1 ? "" : "s"}
+              <LiveBadge live={live} />
+            </span>
             <a href={prsUrl} target="_blank" rel="noopener noreferrer" className="link-u hover:text-fg">
               all PRs ↗
             </a>
           </div>
           <ul>
-            {openSource.prs.map((pr) => (
-              <li key={pr.number} className="border-b border-line/70 last:border-0">
+            {prs.map((pr) => (
+              <li key={pr.url} className="border-b border-line/70 last:border-0">
                 <a
-                  href={`https://github.com/${pr.repo}/pull/${pr.number}`}
+                  href={pr.url}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="group flex items-start gap-3 px-5 py-3.5 transition-colors duration-200 hover:bg-bg/60"
@@ -95,7 +103,7 @@ export default function OpenSource() {
                   <span className="min-w-0 flex-1 text-sm leading-snug text-fg/85">
                     {prTitle(pr.title)}
                     <span className="mt-1 block font-mono text-[11px] text-muted">
-                      #{pr.number} · merged {pr.date}
+                      {pr.repo} #{pr.number} · merged {pr.date}
                     </span>
                   </span>
                   <ArrowUpRight size={15} className="mt-0.5 shrink-0 text-muted transition-colors group-hover:text-peach" aria-hidden />
