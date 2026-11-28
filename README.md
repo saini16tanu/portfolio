@@ -8,26 +8,22 @@ Full-Stack & AI Developer · Open Source Contributor. B.Tech CSE (AI & ML) at Mi
 
 ## What's inside
 
-- **Hero** with an interactive iridescent glass torus knot (React Three Fiber) that tilts toward the mouse and glows on hover
-- **3D background**: floating glass blobs and a star field with mouse and scroll parallax
-- **Projects** with filter tabs (All / AI-ML / Full Stack / Web), 3D tilt cards, image zoom and a glow border that follows the cursor
-- **Open source**: merged PRs in `stdlib-js/stdlib` and a GitHub contribution calendar
-- **Skills**, **Experience timeline** and a **Contact** form that opens your mail app (no backend)
-- Custom cursor (dot + spring ring, ✦ on links, "view" on project images), magnetic buttons, Lenis smooth scroll
-- **Pause motion** button + respects `prefers-reduced-motion`; lighter 3D scene on mobile
-- SEO: metadata, Open Graph / Twitter image, `sitemap.xml`, `robots.txt`, JSON-LD Person schema
-- Vercel Analytics + Speed Insights
+- Hero with a short terminal boot line (`$ whoami`), typing status line and photo
+- 3D background: a slowly rotating neural network (React Three Fiber) with data pulses moving along the connections; static when motion is reduced or paused
+- Projects with filter tabs (All / AI-ML / Full Stack / Game Dev), cursor-follow spotlight cards, and a tesseract cover for SHUNYA drawn on a 2D canvas
+- Open source PR list and a GitHub contribution calendar, skills, experience timeline, contact with copy-to-clipboard
+- Custom arrow cursor with a small chibi coder sticker that follows it (hidden on touch devices)
+- SEO: metadata, Open Graph image, sitemap.xml, robots.txt, JSON-LD Person schema; Vercel Analytics + Speed Insights
 
 ## Tech stack
 
 | Area | Tools |
 | --- | --- |
 | Framework | Next.js 16 (App Router), React 19, TypeScript |
-| Styling | Tailwind CSS v4, `next/font` (Sora, Inter, JetBrains Mono) |
-| 3D | three.js, @react-three/fiber, @react-three/drei |
+| Styling | Tailwind CSS v4, Geist + Geist Mono |
+| 3D | three.js, @react-three/fiber |
 | Motion | Framer Motion, Lenis |
-| Icons | lucide-react + custom SVG brand icons |
-| Other | react-github-calendar, @vercel/analytics, @vercel/speed-insights |
+| Other | lucide-react, react-github-calendar, @vercel/analytics, @vercel/speed-insights |
 
 ## Run locally
 
@@ -42,7 +38,8 @@ Other scripts:
 npm run lint       # ESLint
 npm run typecheck  # TypeScript
 npm run build      # production build
-npm run screenshots  # re-capture project screenshots with Playwright
+npm run screenshots  # re-capture the LeaveDesk screenshot with Playwright
+node scripts/make-favicon.mjs  # rebuild favicon.ico from src/app/icon.svg
 ```
 
 (`npm run screenshots` needs the browser once: `npx playwright install chromium`.)
@@ -51,17 +48,17 @@ npm run screenshots  # re-capture project screenshots with Playwright
 
 All text, links, projects, PRs and skills are in one file: [`src/data/portfolio.ts`](src/data/portfolio.ts).
 
-Put the resume at `public/Tanu_Saini_Resume.pdf`.
+The resume is `public/Tanu_Saini_Resume.pdf` and the photo is `public/tanu.jpg`.
 
 ## Project structure
 
 ```
 src/
-├── app/            layout, page, favicon (icon.svg), apple-icon, OG image, sitemap, robots
+├── app/            layout, page, icon.svg, favicon.ico, apple-icon, OG image, sitemap, robots
 ├── components/
 │   ├── sections/   Hero, About, Projects, OpenSource, Skills, Experience, Contact, Footer
-│   ├── three/      3D scene (lazy-loaded after the page is idle)
-│   └── ...         Navbar, Cursor, UI helpers (Reveal, Magnetic, TiltCard)
+│   ├── three/      neural network scene (lazy-loaded after the page is idle)
+│   └── ...         Navbar, Cursor, UI helpers (Section, Card, Button, Reveal)
 ├── data/           portfolio.ts (all content)
 └── lib/            motion helpers (pause toggle, media queries)
 ```
