@@ -3,7 +3,7 @@ import { profile, site, socials } from "@/data/portfolio";
 import PhotoCard from "../fx/PhotoCard";
 import { GitHubIcon, LeetCodeIcon, LinkedInIcon } from "../icons";
 import { Button } from "../ui";
-import AlgoTicker from "./AlgoTicker";
+import HeroName from "./HeroName";
 import Typing from "./Typing";
 
 const d = (s: number) => ({ "--d": `${s}s` }) as CSSProperties;
@@ -13,7 +13,8 @@ const iconLink =
 
 export default function Hero() {
   return (
-    <section id="top" className="relative flex min-h-[100svh] items-center pb-16 pt-28">
+    <section id="top" className="relative isolate flex overflow-hidden min-h-[100svh] items-center pb-16 pt-28">
+      <HeroName />
       <div className="relative mx-auto grid w-full max-w-6xl items-center gap-12 px-5 sm:px-8 lg:grid-cols-[1fr_360px] lg:gap-16">
         <div>
           <p className="font-mono text-[13px] text-muted">
@@ -63,9 +64,6 @@ export default function Hero() {
             <span className="text-accent">tanu@portfolio</span>:~$ <span className="caret ml-0.5 h-3" />
           </figcaption>
         </figure>
-      </div>
-      <div className="absolute inset-x-0 bottom-0 mx-auto max-w-6xl">
-        <AlgoTicker />
       </div>
     </section>
   );
