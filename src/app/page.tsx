@@ -1,0 +1,39 @@
+import Cursor from "@/components/Cursor";
+import Navbar from "@/components/Navbar";
+import Providers from "@/components/Providers";
+import About from "@/components/sections/About";
+import Contact from "@/components/sections/Contact";
+import Experience from "@/components/sections/Experience";
+import Footer from "@/components/sections/Footer";
+import Hero from "@/components/sections/Hero";
+import OpenSource from "@/components/sections/OpenSource";
+import Projects from "@/components/sections/Projects";
+import Skills from "@/components/sections/Skills";
+import SceneLoader from "@/components/three/SceneLoader";
+
+export default function Home() {
+  return (
+    <Providers>
+      <a
+        href="#main"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[90] focus:rounded-md focus:bg-accent focus:px-4 focus:py-2 focus:text-[#0a0a0b]"
+      >
+        Skip to content
+      </a>
+      <div className="dot-grid" aria-hidden />
+      <SceneLoader />
+      <Navbar />
+      <main id="main">
+        <Hero />
+        <About />
+        <Projects />
+        <OpenSource />
+        <Skills />
+        <Experience />
+        <Contact />
+      </main>
+      <Footer />
+      <Cursor />
+    </Providers>
+  );
+}
