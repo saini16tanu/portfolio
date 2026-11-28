@@ -92,7 +92,7 @@ export type Project = {
   comingSoon?: boolean;
   image?: string;
   video?: string;
-  cover?: "tesseract";
+  cover?: "tesseract" | "calendar";
 };
 
 export const featuredProjects: Project[] = [
@@ -143,7 +143,7 @@ export const featuredProjects: Project[] = [
     repo: "https://github.com/saini16tanu/leave-management",
     live: "https://leavedesk-ashen.vercel.app",
     demo: "https://youtu.be/Y_DX-vE4zNc",
-    image: "/projects/leave-management.jpg",
+    cover: "calendar",
   },
   {
     slug: "micro-world-rag",

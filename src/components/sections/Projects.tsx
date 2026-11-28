@@ -10,6 +10,7 @@ import { GitHubIcon } from "../icons";
 import { Card, Reveal, Section, Tag } from "../ui";
 
 const Tesseract = dynamic(() => import("./Tesseract"), { ssr: false });
+const CalendarCover = dynamic(() => import("./CalendarCover"), { ssr: false });
 
 const FILTERS: ("All" | ProjectCategory)[] = ["All", "AI-ML", "Full Stack", "Game Dev"];
 const zoom = "transition-transform duration-[400ms] ease-out group-hover:scale-[1.06]";
@@ -40,6 +41,12 @@ function Cover({ p }: { p: Project }) {
         className={`object-cover object-top ${zoom}`}
       />
     );
+  if (p.cover === "calendar")
+    return (
+      <div className={`absolute inset-0 ${zoom}`}>
+        <CalendarCover />
+      </div>
+    );
   if (p.cover === "tesseract")
     return (
       <div className={`absolute inset-0 bg-black ${zoom}`}>
@@ -56,7 +63,7 @@ function Cover({ p }: { p: Project }) {
 }
 
 const linkBtn =
-  "inline-flex items-center gap-1.5 rounded-[8px] border border-line px-3 py-1.5 font-mono text-[12px] text-fg transition-colors duration-200 hover:border-accent/70 hover:text-accent";
+  "inline-flex items-center gap-1.5 rounded-[8px] border border-line px-3 py-1.5 font-mono text-[12px] text-fg transition-colors duration-200 hover:border-peach/60 hover:text-peach";
 
 function ProjectCard({ p }: { p: Project }) {
   return (
@@ -176,7 +183,7 @@ export default function Projects() {
             {moreProjects.map((m) => (
               <tr key={m.name} className="group border-b border-line/70 transition-colors duration-200 hover:bg-surface">
                 <td className="py-3.5 pl-1 pr-4 align-top font-mono text-[13px] text-muted">{m.year}</td>
-                <td className="py-3.5 pr-4 align-top text-[15px] font-medium text-fg transition-colors group-hover:text-accent">
+                <td className="py-3.5 pr-4 align-top text-[15px] font-medium text-fg transition-colors group-hover:text-peach">
                   {m.name}
                 </td>
                 <td className="hidden py-3.5 pr-4 align-top md:table-cell">
