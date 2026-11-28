@@ -6,6 +6,7 @@ import dynamic from "next/dynamic";
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { featuredProjects, moreProjects, type Project, type ProjectCategory } from "@/data/portfolio";
+import ProjectFx from "../fx/ProjectFx";
 import { GitHubIcon } from "../icons";
 import { Card, Reveal, Section, Tag } from "../ui";
 
@@ -25,7 +26,16 @@ function AutoVideo({ src, label }: { src: string; label: string }) {
     return () => io.disconnect();
   }, []);
   return (
-    <video ref={ref} src={src} muted loop playsInline preload="metadata" aria-label={label} className={`h-full w-full object-cover ${zoom}`} />
+    <video
+      ref={ref}
+      src={src}
+      muted
+      loop
+      playsInline
+      preload="metadata"
+      aria-label={label}
+      className={`h-full w-full object-cover ${zoom}`}
+    />
   );
 }
 
@@ -70,6 +80,7 @@ function ProjectCard({ p }: { p: Project }) {
     <Card as="article" className="group flex h-full flex-col overflow-hidden">
       <div className="relative aspect-[16/10] overflow-hidden border-b border-line bg-black">
         <Cover p={p} />
+        <ProjectFx slug={p.slug} />
         <span className="absolute left-3 top-3 inline-flex items-center gap-1.5 rounded-md border border-line bg-bg/85 px-2 py-1 font-mono text-[11px] text-fg/90 backdrop-blur">
           <span className="h-1.5 w-1.5 rounded-full bg-accent" aria-hidden />
           {p.badge}
@@ -125,7 +136,11 @@ export default function Projects() {
   return (
     <Section id="projects" index="02" label="projects" title="Things I've built">
       <Reveal>
-        <div role="group" aria-label="Filter projects" className="mb-6 inline-flex flex-wrap gap-1 rounded-[10px] border border-line bg-surface/60 p-1">
+        <div
+          role="group"
+          aria-label="Filter projects"
+          className="mb-6 inline-flex flex-wrap gap-1 rounded-[10px] border border-line bg-surface/60 p-1"
+        >
           {FILTERS.map((f) => (
             <button
               key={f}
@@ -183,9 +198,7 @@ export default function Projects() {
             {moreProjects.map((m) => (
               <tr key={m.name} className="group border-b border-line/70 transition-colors duration-200 hover:bg-surface">
                 <td className="py-3.5 pl-1 pr-4 align-top font-mono text-[13px] text-muted">{m.year}</td>
-                <td className="py-3.5 pr-4 align-top text-[15px] font-medium text-fg transition-colors group-hover:text-peach">
-                  {m.name}
-                </td>
+                <td className="py-3.5 pr-4 align-top text-[15px] font-medium text-fg transition-colors group-hover:text-peach">{m.name}</td>
                 <td className="hidden py-3.5 pr-4 align-top md:table-cell">
                   <div className="flex flex-wrap gap-1.5">
                     {m.stack.map((s) => (
@@ -195,11 +208,23 @@ export default function Projects() {
                 </td>
                 <td className="py-3.5 pr-1 text-right align-top">
                   <div className="inline-flex gap-3 font-mono text-[12px]">
-                    <a href={m.repo} target="_blank" rel="noopener noreferrer" className="link-u text-muted hover:text-fg" aria-label={`${m.name} code`}>
+                    <a
+                      href={m.repo}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="link-u text-muted hover:text-fg"
+                      aria-label={`${m.name} code`}
+                    >
                       code
                     </a>
                     {m.live && (
-                      <a href={m.live} target="_blank" rel="noopener noreferrer" className="link-u text-muted hover:text-fg" aria-label={`${m.name} live site`}>
+                      <a
+                        href={m.live}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="link-u text-muted hover:text-fg"
+                        aria-label={`${m.name} live site`}
+                      >
                         live ↗
                       </a>
                     )}

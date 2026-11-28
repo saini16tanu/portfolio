@@ -7,6 +7,8 @@ import type { Activity } from "react-github-calendar";
 import dynamic from "next/dynamic";
 import Image from "next/image";
 import { openSource, profile, socials } from "@/data/portfolio";
+import GitGraph from "../fx/GitGraph";
+import LazyFx from "../fx/LazyFx";
 import { Card, Reveal, Section } from "../ui";
 
 const GitHubCalendar = dynamic(() => import("react-github-calendar").then((m) => m.GitHubCalendar), {
@@ -38,28 +40,39 @@ export default function OpenSource() {
   const prsUrl = `https://github.com/stdlib-js/stdlib/pulls?q=is%3Apr+author%3A${openSource.githubUser}+is%3Amerged`;
   return (
     <Section id="open-source" index="03" label="open source" title="Open source">
-      <Reveal>
-        <div className="flex flex-wrap items-center gap-4">
-          <Image src={profile.photo} alt="Tanu Saini" width={56} height={56} className="h-14 w-14 rounded-[10px] border border-line object-cover" />
-          <div className="min-w-0">
-            <p className="font-medium text-fg">
-              <a href={socials.github} target="_blank" rel="noopener noreferrer" className="link-u">
-                github.com/{openSource.githubUser}
-              </a>
-            </p>
-            <p className="mt-0.5 text-sm text-muted">{openSource.summary}</p>
+      <div className="grid items-center gap-8 xl:grid-cols-[1fr_300px]">
+        <Reveal>
+          <div className="flex flex-wrap items-center gap-4">
+            <Image
+              src={profile.photo}
+              alt="Tanu Saini"
+              width={56}
+              height={56}
+              className="h-14 w-14 rounded-[10px] border border-line object-cover"
+            />
+            <div className="min-w-0">
+              <p className="font-medium text-fg">
+                <a href={socials.github} target="_blank" rel="noopener noreferrer" className="link-u">
+                  github.com/{openSource.githubUser}
+                </a>
+              </p>
+              <p className="mt-0.5 text-sm text-muted">{openSource.summary}</p>
+            </div>
           </div>
-        </div>
-        <a
-          href={openSource.nowHref}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="mt-5 inline-flex items-center gap-2 rounded-[10px] border border-line bg-surface/70 px-3 py-2 font-mono text-[12px] text-fg/90 transition-colors hover:border-peach/50"
-        >
-          <span className="pulse relative inline-block h-1.5 w-1.5 rounded-full bg-accent" aria-hidden />
-          <span className="text-accent">now:</span> {openSource.now}
-        </a>
-      </Reveal>
+          <a
+            href={openSource.nowHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-5 inline-flex items-center gap-2 rounded-[10px] border border-line bg-surface/70 px-3 py-2 font-mono text-[12px] text-fg/90 transition-colors hover:border-peach/50"
+          >
+            <span className="pulse relative inline-block h-1.5 w-1.5 rounded-full bg-accent" aria-hidden />
+            <span className="text-accent">now:</span> {openSource.now}
+          </a>
+        </Reveal>
+        <LazyFx className="min-h-[200px]">
+          <GitGraph />
+        </LazyFx>
+      </div>
 
       <Reveal delay={0.08} className="mt-8">
         <Card className="overflow-hidden">
@@ -109,7 +122,10 @@ export default function OpenSource() {
               renderBlock={(block, activity) =>
                 cloneElement(block, {
                   className: "cal-cell",
-                  style: { ...(block.props.style as CSSProperties), animationDelay: `${Math.floor(((activity as IndexedActivity).i ?? 0) / 7) * 14}ms` },
+                  style: {
+                    ...(block.props.style as CSSProperties),
+                    animationDelay: `${Math.floor(((activity as IndexedActivity).i ?? 0) / 7) * 14}ms`,
+                  },
                 })
               }
               tooltips={{

@@ -45,7 +45,9 @@ export default function Tesseract() {
         const y1 = y * Math.cos(0.35) - x1 * Math.sin(0.35);
         x1 = y * Math.sin(0.35) + x1 * Math.cos(0.35);
         const k4 = 2.4 / (3 - w2); // 4D → 3D
-        const X = x1 * k4, Y = y1 * k4, Z = z1 * k4;
+        const X = x1 * k4,
+          Y = y1 * k4,
+          Z = z1 * k4;
         const k3 = 3.2 / (4.2 - Z); // 3D → 2D
         return [w / 2 + X * k3 * s, h / 2 + Y * k3 * s, w2];
       });

@@ -11,10 +11,7 @@ export default function AlgoTicker() {
     return () => window.removeEventListener("algo-step", on);
   }, []);
   return (
-    <p
-      aria-hidden
-      className="pointer-events-none absolute bottom-6 left-5 right-5 truncate font-mono text-[11px] text-muted/80 sm:left-8"
-    >
+    <p aria-hidden className="pointer-events-none absolute bottom-6 left-5 right-5 truncate font-mono text-[11px] text-muted/80 sm:left-8">
       <span className="text-accent">▸</span> {text}
     </p>
   );
