@@ -43,6 +43,7 @@ export const socials = {
 
 export const navLinks = [
   { label: "About", href: "#about" },
+  { label: "Coding", href: "#coding" },
   { label: "Projects", href: "#projects" },
   { label: "Open Source", href: "#open-source" },
   { label: "Skills", href: "#skills" },
@@ -51,13 +52,14 @@ export const navLinks = [
 ];
 
 export const about = [
-  "I started with C++ and data structures, and I still solve problems every day. So far that is 175+ problems on LeetCode, mostly in C++.",
+  "I started with C++ and data structures, and I still solve problems every day. So far that is {solved}+ problems across coding platforms, mostly in C++.",
   "Now I build full-stack apps with React, Node.js and MongoDB, and AI tools with RAG: LangChain, Chroma, Gemini and the Claude API. I like projects where the result can be checked, like PaperPulse, which measures its own predictions against real exam papers.",
   "I contribute to open source too. I have 5 merged PRs in stdlib-js, and I'm preparing for the LFX Mentorship with CNCF Headlamp. Outside web dev, I'm building SHUNYA, a 3D game in Godot.",
 ];
 
 export type Stat = {
   value: number;
+  key?: "solved"; // filled in with the live total
   prefix?: string;
   suffix?: string;
   label: string;
@@ -70,7 +72,7 @@ export const stats: Stat[] = [
     label: "merged PRs · stdlib-js",
     href: "https://github.com/stdlib-js/stdlib/pulls?q=is%3Apr+author%3Asaini16tanu+is%3Amerged",
   },
-  { value: 175, suffix: "+", label: "LeetCode problems", href: "https://leetcode.com/u/Sai_nu/" },
+  { value: 0, key: "solved", suffix: "+", label: "problems solved", href: "https://leetcode.com/u/Sai_nu/" },
   { value: 15, prefix: "Top ", suffix: "K", label: "Google BigCode 2026" },
   { value: 15, prefix: "Top ", label: "InOut Hacks 2026 · of 1,300+" },
 ];
@@ -238,13 +240,6 @@ export const openSource = {
   nowHref: "https://github.com/headlamp-k8s/headlamp",
   summary: "Docs and doctest fixes in stdlib, a numerical library for JavaScript and TypeScript.",
   githubUser: "saini16tanu",
-  prs: [
-    { repo: "stdlib-js/stdlib", number: 16906, title: "docs: improve doctests for ndarray instances in `ndarray/base/from-scalar`", date: "2026-11-27" },
-    { repo: "stdlib-js/stdlib", number: 16905, title: "docs: improve doctests for ndarray instances in `ndarray/count-if`", date: "2026-11-27" },
-    { repo: "stdlib-js/stdlib", number: 16862, title: "docs: improve doctests for ndarray instances in `ndarray/count-truthy`", date: "2026-11-27" },
-    { repo: "stdlib-js/stdlib", number: 16861, title: "docs: improve doctests for ndarray instances in `ndarray/any`", date: "2026-11-27" },
-    { repo: "stdlib-js/stdlib", number: 16860, title: "docs: show complex return value in one line in `math/base/special/cceiln` README", date: "2026-11-27" },
-  ],
 };
 
 export const skillGroups = [
@@ -276,3 +271,11 @@ export const timeline: TimelineItem[] = [
   { title: "Top 15K in India", org: "Google BigCode 2026", period: "2026" },
   { title: "B.Tech CSE (AI & ML)", org: "Mirai School of Technology (AKTU)", period: "2025 – 2029" },
 ];
+
+/** About bento cards */
+export const traits = [
+  { icon: "layers", title: "Full-stack builder", text: "React and Next.js on the front, Node, Express and FastAPI behind it. LeaveDesk runs on Vercel and Render." },
+  { icon: "binary", title: "Algorithmic thinker", text: "C++ and DSA every day. {solved}+ problems solved across coding platforms." },
+  { icon: "sparkles", title: "GenAI explorer", text: "RAG apps with LangChain, Chroma, Gemini and the Claude API, with answers that cite the page." },
+  { icon: "gamepad", title: "Game developer", text: "Building SHUNYA in Godot 4: a puzzle-adventure across dimensions, from zero to infinity." },
+] as const;

@@ -1,7 +1,7 @@
 "use client";
 
-import { motion, useMotionValue, useSpring } from "framer-motion";
-import { useRef, type ComponentPropsWithoutRef, type PointerEvent, type ReactNode } from "react";
+import { animate, motion, useInView, useMotionValue, useSpring } from "framer-motion";
+import { useEffect, useRef, type ComponentPropsWithoutRef, type PointerEvent, type ReactNode } from "react";
 import { useFinePointer, useStillMotion } from "@/lib/motion";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
@@ -11,8 +11,8 @@ export function Reveal({ children, delay = 0, className }: { children: ReactNode
   return (
     <motion.div
       className={className}
-      initial={{ opacity: 0, y: 16 }}
-      whileInView={{ opacity: 1, y: 0 }}
+      initial={{ opacity: 0, y: 18, filter: "blur(6px)" }}
+      whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
       viewport={{ once: true, margin: "0px 0px -10% 0px" }}
       transition={{ duration: 0.55, delay, ease: EASE }}
     >
@@ -168,5 +168,29 @@ export function Button({ variant = "solid", external, className = "", children, 
 export function Tag({ children }: { children: ReactNode }) {
   return (
     <span className="rounded-md border border-line bg-bg/60 px-2 py-0.5 font-mono text-[11px] text-muted">{children}</span>
+  );
+}
+
+/** Number that counts up once when scrolled into view. */
+export function CountUp({ value, duration = 1.4 }: { value: number; duration?: number }) {
+  const ref = useRef<HTMLSpanElement>(null);
+  const inView = useInView(ref, { once: true, margin: "-10% 0px" });
+  const still = useStillMotion();
+  useEffect(() => {
+    const el = ref.current;
+    if (!inView || !el || still) return;
+    const c = animate(0, value, { duration, ease: "easeOut", onUpdate: (v) => (el.textContent = String(Math.round(v))) });
+    return () => c.stop();
+  }, [inView, value, still, duration]);
+  return <span ref={ref}>{value}</span>;
+}
+
+/** Small green "live" badge (or "cached" when the last fetch used fallback values). */
+export function LiveBadge({ live }: { live: boolean }) {
+  return (
+    <span className="inline-flex items-center gap-1.5 rounded-full border border-line bg-bg/70 px-2 py-0.5 font-mono text-[10px] text-muted">
+      <span className={`relative inline-block h-1.5 w-1.5 rounded-full ${live ? "pulse-live bg-[#4ade80]" : "bg-muted"}`} />
+      {live ? "live" : "cached"}
+    </span>
   );
 }

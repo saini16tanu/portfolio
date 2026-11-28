@@ -1,4 +1,5 @@
 import { ImageResponse } from "next/og";
+import { getCodingStats } from "@/lib/live";
 import { TsLogo, ogFonts } from "@/lib/og";
 
 export const alt = "Tanu Saini · Full-Stack & AI Developer · Open Source Contributor";
@@ -6,6 +7,7 @@ export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
 export default async function OgImage() {
+  const { total } = await getCodingStats();
   return new ImageResponse(
     (
       <div
@@ -36,7 +38,7 @@ export default async function OgImage() {
         </div>
         <div style={{ display: "flex", alignItems: "center", gap: 16, fontFamily: "GeistMono", fontSize: 22, color: "#9b91a3" }}>
           <div style={{ width: 60, height: 3, backgroundImage: "linear-gradient(90deg, #b9a6ff, #ffb59e)" }} />
-          5 merged PRs · stdlib-js  ·  175+ LeetCode  ·  Google BigCode Top 15K
+          {`${total}+ problems solved  ·  5 merged PRs in stdlib-js  ·  Google BigCode Top 15K`}
         </div>
       </div>
     ),

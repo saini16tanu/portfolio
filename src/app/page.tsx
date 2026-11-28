@@ -3,16 +3,21 @@ import Navbar from "@/components/Navbar";
 import Providers from "@/components/Providers";
 import ScrollHud from "@/components/ScrollHud";
 import About from "@/components/sections/About";
+import Coding from "@/components/sections/Coding";
 import Contact from "@/components/sections/Contact";
 import Experience from "@/components/sections/Experience";
 import Footer from "@/components/sections/Footer";
 import Hero from "@/components/sections/Hero";
+import Marquee from "@/components/sections/Marquee";
 import OpenSource from "@/components/sections/OpenSource";
 import Projects from "@/components/sections/Projects";
 import Skills from "@/components/sections/Skills";
 import SceneLoader from "@/components/three/SceneLoader";
+import { getCodingStats, getMergedPRs } from "@/lib/live";
 
-export default function Home() {
+export default async function Home() {
+  // cached on the server, refreshed every 6 hours (see src/lib/live.ts)
+  const [coding, prs] = await Promise.all([getCodingStats(), getMergedPRs()]);
   return (
     <Providers>
       <a
@@ -27,9 +32,11 @@ export default function Home() {
       <ScrollHud />
       <main id="main">
         <Hero />
-        <About />
+        <Marquee />
+        <About solved={coding.total} />
+        <Coding stats={coding} />
         <Projects />
-        <OpenSource />
+        <OpenSource data={prs} />
         <Skills />
         <Experience />
         <Contact />
