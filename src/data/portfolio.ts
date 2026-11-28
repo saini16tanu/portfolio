@@ -92,6 +92,7 @@ export type Project = {
   comingSoon?: boolean;
   image?: string;
   video?: string;
+  images?: string[];
   cover?: "tesseract" | "calendar";
 };
 
@@ -125,7 +126,12 @@ export const featuredProjects: Project[] = [
     tags: ["Godot 4", "GDScript", "C++", "raylib"],
     categories: ["Game Dev"],
     repo: "https://github.com/saini16tanu/SHUNYA",
-    cover: "tesseract",
+    images: [
+      "/projects/shunya/patang-nagar.webp",
+      "/projects/shunya/ira-room.webp",
+      "/projects/shunya/chamak-nagar.webp",
+      "/projects/shunya/patang-nagar-2d.webp",
+    ],
   },
   {
     slug: "leavedesk",

@@ -7,6 +7,7 @@ import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { featuredProjects, moreProjects, type Project, type ProjectCategory } from "@/data/portfolio";
 import ProjectFx from "../fx/ProjectFx";
+import Slideshow from "./Slideshow";
 import { GitHubIcon } from "../icons";
 import { Card, Reveal, Section, Tag } from "../ui";
 
@@ -40,6 +41,12 @@ function AutoVideo({ src, label }: { src: string; label: string }) {
 }
 
 function Cover({ p }: { p: Project }) {
+  if (p.images?.length)
+    return (
+      <div className={`absolute inset-0 ${zoom}`}>
+        <Slideshow images={p.images} alt={`${p.title} screenshot`} sizes="(min-width: 1024px) 420px, (min-width: 768px) 50vw, 100vw" />
+      </div>
+    );
   if (p.video) return <AutoVideo src={p.video} label={`${p.title} gameplay video`} />;
   if (p.image)
     return (
