@@ -1,6 +1,9 @@
 "use client";
 
+import { useInView } from "framer-motion";
 import { ArrowUpRight, GitMerge } from "lucide-react";
+import { cloneElement, useRef, type CSSProperties } from "react";
+import type { Activity } from "react-github-calendar";
 import dynamic from "next/dynamic";
 import Image from "next/image";
 import { openSource, profile, socials } from "@/data/portfolio";
@@ -23,7 +26,15 @@ function prTitle(t: string) {
   );
 }
 
+type IndexedActivity = Activity & { i?: number };
+
+function fmtDate(d: string) {
+  return new Date(`${d}T00:00:00`).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" });
+}
+
 export default function OpenSource() {
+  const calRef = useRef<HTMLDivElement>(null);
+  const calInView = useInView(calRef, { once: true, margin: "-10% 0px" });
   const prsUrl = `https://github.com/stdlib-js/stdlib/pulls?q=is%3Apr+author%3A${openSource.githubUser}+is%3Amerged`;
   return (
     <Section id="open-source" index="03" label="open source" title="Open source">
@@ -43,7 +54,7 @@ export default function OpenSource() {
           href={openSource.nowHref}
           target="_blank"
           rel="noopener noreferrer"
-          className="mt-5 inline-flex items-center gap-2 rounded-[10px] border border-line bg-surface/70 px-3 py-2 font-mono text-[12px] text-fg/90 transition-colors hover:border-accent/60"
+          className="mt-5 inline-flex items-center gap-2 rounded-[10px] border border-line bg-surface/70 px-3 py-2 font-mono text-[12px] text-fg/90 transition-colors hover:border-peach/50"
         >
           <span className="pulse relative inline-block h-1.5 w-1.5 rounded-full bg-accent" aria-hidden />
           <span className="text-accent">now:</span> {openSource.now}
@@ -74,7 +85,7 @@ export default function OpenSource() {
                       #{pr.number} · merged {pr.date}
                     </span>
                   </span>
-                  <ArrowUpRight size={15} className="mt-0.5 shrink-0 text-muted transition-colors group-hover:text-accent" aria-hidden />
+                  <ArrowUpRight size={15} className="mt-0.5 shrink-0 text-muted transition-colors group-hover:text-peach" aria-hidden />
                 </a>
               </li>
             ))}
@@ -85,7 +96,7 @@ export default function OpenSource() {
       <Reveal delay={0.1} className="mt-6">
         <div className="rounded-[12px] border border-line bg-surface/70 p-5">
           <p className="mb-4 font-mono text-[12px] text-muted">contributions · last 12 months</p>
-          <div className="overflow-x-auto font-mono text-muted">
+          <div ref={calRef} className={`cal-wave overflow-x-auto font-mono text-muted ${calInView ? "in-view" : ""}`}>
             <GitHubCalendar
               username={openSource.githubUser}
               colorScheme="dark"
@@ -93,7 +104,21 @@ export default function OpenSource() {
               blockMargin={4}
               blockRadius={2}
               fontSize={11}
-              theme={{ dark: ["#18181b", "#0f4a37", "#13724f", "#1fa874", "#34d399"] }}
+              theme={{ dark: ["#1d1922", "#3b3159", "#6a5aa8", "#b9a6ff", "#ffb59e"] }}
+              transformData={(data) => data.map((a, i) => ({ ...a, i }))}
+              renderBlock={(block, activity) =>
+                cloneElement(block, {
+                  className: "cal-cell",
+                  style: { ...(block.props.style as CSSProperties), animationDelay: `${Math.floor(((activity as IndexedActivity).i ?? 0) / 7) * 14}ms` },
+                })
+              }
+              tooltips={{
+                activity: {
+                  text: (a) => `${a.count} contribution${a.count === 1 ? "" : "s"} · ${fmtDate(a.date)}`,
+                  placement: "top",
+                  hoverRestMs: 60,
+                },
+              }}
               errorMessage="Could not load the contribution calendar."
             />
           </div>
