@@ -39,10 +39,34 @@ export function Section({
     <section id={id} className="scroll-mt-20 border-t border-line/70 py-20 sm:py-28">
       <div className="mx-auto grid max-w-6xl gap-8 px-5 sm:px-8 lg:grid-cols-[230px_1fr] lg:gap-14">
         <div className="lg:sticky lg:top-28 lg:self-start">
-          <p className="font-mono text-[13px] text-muted">
+          <motion.p
+            className="font-mono text-[13px] text-muted"
+            initial={{ opacity: 0, x: -12 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true, margin: "-10% 0px" }}
+            transition={{ duration: 0.5, ease: EASE }}
+          >
             <span className="text-accent">{"//"}</span> {index} · {label}
-          </p>
-          <h2 className="mt-3 text-2xl font-semibold tracking-[-0.03em] text-fg sm:text-3xl">{title}</h2>
+          </motion.p>
+          <h2 className="mt-3 overflow-hidden pb-1 text-2xl font-semibold tracking-[-0.03em] text-fg sm:text-3xl">
+            <motion.span
+              className="inline-block"
+              initial={{ y: "110%" }}
+              whileInView={{ y: "0%" }}
+              viewport={{ once: true, margin: "-10% 0px" }}
+              transition={{ duration: 0.7, delay: 0.08, ease: EASE }}
+            >
+              {title}
+            </motion.span>
+          </h2>
+          <motion.span
+            aria-hidden
+            className="mt-4 block h-px w-16 origin-left bg-gradient-to-r from-accent to-peach"
+            initial={{ scaleX: 0 }}
+            whileInView={{ scaleX: 1 }}
+            viewport={{ once: true, margin: "-10% 0px" }}
+            transition={{ duration: 0.8, delay: 0.2, ease: EASE }}
+          />
         </div>
         <div className="min-w-0">{children}</div>
       </div>
@@ -58,12 +82,32 @@ export function trackSpotlight(e: PointerEvent<HTMLElement>) {
   el.style.setProperty("--my", `${e.clientY - r.top}px`);
 }
 
+/** Card that tilts toward the mouse, zooms slightly and lights its border (spotlight follows the cursor). */
 export function Card({ children, className = "", as = "div" }: { children: ReactNode; className?: string; as?: "div" | "article" }) {
-  const Tag = as;
+  const fine = useFinePointer();
+  const still = useStillMotion();
+  const rx = useMotionValue(0);
+  const ry = useMotionValue(0);
+  const srx = useSpring(rx, { stiffness: 180, damping: 20 });
+  const sry = useSpring(ry, { stiffness: 180, damping: 20 });
+  const Tag = as === "article" ? motion.article : motion.div;
   return (
     <Tag
-      onPointerMove={trackSpotlight}
-      className={`spotlight rounded-[12px] border border-line bg-surface/80 transition-[transform,border-color] duration-300 ease-out hover:-translate-y-1 hover:border-peach/50 ${className}`}
+      style={{ rotateX: srx, rotateY: sry, transformPerspective: 1000 }}
+      whileHover={fine && !still ? { scale: 1.015 } : undefined}
+      transition={{ type: "spring", stiffness: 260, damping: 24 }}
+      onPointerMove={(e) => {
+        trackSpotlight(e);
+        if (!fine || still) return;
+        const r = e.currentTarget.getBoundingClientRect();
+        ry.set(((e.clientX - r.left) / r.width - 0.5) * 7);
+        rx.set(-((e.clientY - r.top) / r.height - 0.5) * 7);
+      }}
+      onPointerLeave={() => {
+        rx.set(0);
+        ry.set(0);
+      }}
+      className={`spotlight border-light rounded-[12px] border border-line bg-surface/80 backdrop-blur-[2px] transition-[border-color,box-shadow] duration-300 ease-out hover:border-peach/50 hover:shadow-[0_20px_60px_-30px_rgba(185,166,255,0.45)] ${className}`}
     >
       {children}
     </Tag>

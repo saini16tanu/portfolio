@@ -324,3 +324,72 @@ html[data-booted] .hero-in {
 .fx-off * {
   animation-play-state: paused !important;
 }
+
+/* soft border light that follows the cursor (uses --mx/--my from the spotlight helper) */
+.border-light::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1px;
+  background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 50%), rgb(255 181 158 / 0.7), rgb(185 166 255 / 0.35) 40%, transparent 70%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity 0.3s ease-out;
+  pointer-events: none;
+}
+.border-light:hover::after {
+  opacity: 1;
+}
+
+/* project cover illustrations */
+.pp-bar {
+  transform-origin: bottom;
+  animation: pp-bar 2.6s ease-in-out infinite alternate;
+}
+@keyframes pp-bar {
+  from { transform: scaleY(0.35); }
+  to { transform: scaleY(1); }
+}
+.pp-gauge {
+  stroke-dashoffset: 100;
+  animation: pp-gauge 3.2s ease-in-out infinite alternate;
+}
+@keyframes pp-gauge {
+  from { stroke-dashoffset: 100; }
+  to { stroke-dashoffset: calc(100 - var(--off)); }
+}
+.rag-page {
+  animation: rag-page 3.3s ease-in-out infinite;
+}
+@keyframes rag-page {
+  0% { transform: translateX(0); opacity: 0; }
+  15% { opacity: 1; }
+  70% { transform: translateX(70px) scale(0.6); opacity: 0.9; }
+  100% { transform: translateX(88px) scale(0.3); opacity: 0; }
+}
+.rag-node {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: rag-node 2s ease-in-out infinite alternate;
+}
+@keyframes rag-node {
+  from { transform: scale(0.7); opacity: 0.6; }
+  to { transform: scale(1.25); opacity: 1; }
+}
+.rag-chat {
+  animation: rag-chat 3.3s ease-in-out infinite;
+}
+@keyframes rag-chat {
+  0%, 40% { opacity: 0; transform: translateY(6px); }
+  60%, 90% { opacity: 1; transform: translateY(0); }
+  100% { opacity: 0; transform: translateY(-4px); }
+}
+.rag-flow {
+  animation: rag-flow 1.2s linear infinite;
+}
+@keyframes rag-flow {
+  to { stroke-dashoffset: -14; }
+}

@@ -49,9 +49,16 @@ export default function Navbar() {
                   <a
                     href={l.href}
                     aria-current={on ? "true" : undefined}
-                    className={`font-mono text-[13px] transition-colors duration-200 ${on ? "text-accent" : "text-muted hover:text-fg"}`}
+                    className={`relative py-1.5 font-mono text-[13px] transition-colors duration-200 ${on ? "text-accent" : "text-muted hover:text-fg"}`}
                   >
                     <span className={on ? "text-accent" : "text-muted/60"}>0{i + 1}.</span> {l.label.toLowerCase()}
+                    {on && (
+                      <motion.span
+                        layoutId="nav-underline"
+                        className="absolute inset-x-0 -bottom-0.5 h-px bg-gradient-to-r from-accent to-peach"
+                        transition={{ type: "spring", stiffness: 380, damping: 32 }}
+                      />
+                    )}
                   </a>
                 </li>
               );

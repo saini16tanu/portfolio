@@ -1,6 +1,7 @@
 import Cursor from "@/components/Cursor";
 import Navbar from "@/components/Navbar";
 import Providers from "@/components/Providers";
+import ScrollHud from "@/components/ScrollHud";
 import About from "@/components/sections/About";
 import Contact from "@/components/sections/Contact";
 import Experience from "@/components/sections/Experience";
@@ -23,6 +24,7 @@ export default function Home() {
       <div className="dot-grid" aria-hidden />
       <SceneLoader />
       <Navbar />
+      <ScrollHud />
       <main id="main">
         <Hero />
         <About />
