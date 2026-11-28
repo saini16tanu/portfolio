@@ -1,5 +1,5 @@
 import { ImageResponse } from "next/og";
-import { ZeroMark, ogFonts } from "@/lib/og";
+import { TsLogo, ogFonts } from "@/lib/og";
 
 export const alt = "Tanu Saini · Full-Stack & AI Developer · Open Source Contributor";
 export const size = { width: 1200, height: 630 };
@@ -24,7 +24,7 @@ export default async function OgImage() {
         }}
       >
         <div style={{ display: "flex", alignItems: "center", gap: 24 }}>
-          <ZeroMark size={88} />
+          <TsLogo size={88} />
           <div style={{ fontFamily: "GeistMono", fontSize: 26, color: "#9b91a3" }}>tanusaini.online</div>
         </div>
         <div style={{ display: "flex", flexDirection: "column" }}>

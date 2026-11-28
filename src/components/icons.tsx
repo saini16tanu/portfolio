@@ -26,19 +26,20 @@ export function LeetCodeIcon({ size = 18, ...p }: P) {
   );
 }
 
-/** Logo: slashed zero "0̸" — shunya (zero) — in a lavender→peach gradient on a dark rounded square. */
+/** Logo: bold "TS" in a lavender → peach gradient on a dark rounded square. */
 export function Logo({ size = 28 }: { size?: number }) {
   return (
     <svg viewBox="0 0 64 64" width={size} height={size} aria-hidden>
       <defs>
-        <linearGradient id="zero-g" x1="0.15" y1="0" x2="0.85" y2="1">
+        <linearGradient id="ts-g" x1="0" y1="0" x2="1" y2="1">
           <stop offset="0" stopColor="#b9a6ff" />
           <stop offset="1" stopColor="#ffb59e" />
         </linearGradient>
       </defs>
       <rect width="64" height="64" rx="14" fill="#141117" stroke="#2a2230" />
-      <ellipse cx="32" cy="32" rx="13.5" ry="19.5" fill="none" stroke="url(#zero-g)" strokeWidth="7.5" />
-      <line x1="22.5" y1="45.5" x2="41.5" y2="18.5" stroke="url(#zero-g)" strokeWidth="6.5" strokeLinecap="round" />
+      <text x="32" y="45" textAnchor="middle" fontFamily="Arial Black, Helvetica Neue, Arial, sans-serif" fontWeight="900" fontSize="38" letterSpacing="-2" fill="url(#ts-g)">
+        TS
+      </text>
     </svg>
   );
 }

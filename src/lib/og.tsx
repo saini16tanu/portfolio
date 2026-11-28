@@ -21,19 +21,35 @@ export async function ogFonts() {
   ];
 }
 
-/** Slashed-zero mark for ImageResponse (same as the favicon). */
-export function ZeroMark({ size }: { size: number }) {
+/** "TS" mark for ImageResponse (same as the favicon). */
+export function TsLogo({ size }: { size: number }) {
   return (
-    <svg width={size} height={size} viewBox="0 0 64 64">
-      <defs>
-        <linearGradient id="g" x1="0.15" y1="0" x2="0.85" y2="1">
-          <stop offset="0" stopColor="#b9a6ff" />
-          <stop offset="1" stopColor="#ffb59e" />
-        </linearGradient>
-      </defs>
-      <rect width="64" height="64" rx="14" fill="#141117" />
-      <ellipse cx="32" cy="32" rx="13.5" ry="19.5" fill="none" stroke="url(#g)" strokeWidth="7.5" />
-      <line x1="22.5" y1="45.5" x2="41.5" y2="18.5" stroke="url(#g)" strokeWidth="6.5" strokeLinecap="round" />
-    </svg>
+    <div
+      style={{
+        width: size,
+        height: size,
+        borderRadius: size * 0.22,
+        background: "#141117",
+        display: "flex",
+        alignItems: "center",
+        justifyContent: "center",
+      }}
+    >
+      <div
+        style={{
+          fontFamily: "Geist",
+          fontWeight: 600,
+          fontSize: size * 0.6,
+          letterSpacing: -size * 0.035,
+          lineHeight: 1,
+          marginTop: -size * 0.04,
+          backgroundImage: "linear-gradient(135deg, #b9a6ff, #ffb59e)",
+          backgroundClip: "text",
+          color: "transparent",
+        }}
+      >
+        TS
+      </div>
+    </div>
   );
 }
