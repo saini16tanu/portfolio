@@ -226,7 +226,7 @@ function GraphViz({ mobile, still }: { mobile: boolean; still: boolean }) {
     const vh = window.innerHeight || 1;
     const fade = 1 - Math.min(window.scrollY / (vh * 0.8), 1);
     if (outer.current) {
-      outer.current.position.y = (mobile ? 0.6 : 0.1) + (window.scrollY / vh) * viewport.height;
+      outer.current.position.y = mobile ? 0.6 : 0.1;
       outer.current.position.x = mobile ? 0 : Math.min(viewport.width * 0.04, 0.5);
       outer.current.rotation.x = damp(outer.current.rotation.x, 0.18 + pointer.current.y * 0.12, 2.5, dt);
       outer.current.rotation.z = damp(outer.current.rotation.z, -pointer.current.x * 0.06, 2.5, dt);
@@ -293,33 +293,121 @@ function GraphViz({ mobile, still }: { mobile: boolean; still: boolean }) {
   );
 }
 
-function DemandInvalidator({ active }: { active: boolean }) {
-  const invalidate = useThree((s) => s.invalidate);
+/* =================== calm background: stars + far ring + hero graph =================== */
+
+const SECTION_IDS = ["top", "about", "projects", "open-source", "skills", "experience", "contact"];
+// a gentle tint per section (hero → contact)
+const TINTS = ["#b9a6ff", "#c9a3c4", "#ffb59e", "#b9a6ff", "#c9a3c4", "#b9a6ff", "#ffb59e"].map((c) => new THREE.Color(c));
+const CAM_Z = 9.5;
+
+const world = { section: 0, tint: new THREE.Color("#b9a6ff"), px: 0, py: 0 };
+
+/** Camera never travels into the scene: only subtle mouse parallax and a tiny scroll zoom. */
+function CameraRig() {
+  const els = useRef<(HTMLElement | null)[]>([]);
   useEffect(() => {
-    if (!active) return;
-    const fn = () => invalidate();
-    window.addEventListener("scroll", fn, { passive: true });
-    window.addEventListener("resize", fn);
-    return () => {
-      window.removeEventListener("scroll", fn);
-      window.removeEventListener("resize", fn);
+    els.current = SECTION_IDS.map((id) => document.getElementById(id));
+    const move = (e: PointerEvent) => {
+      world.px = (e.clientX / window.innerWidth) * 2 - 1;
+      world.py = (e.clientY / window.innerHeight) * 2 - 1;
     };
-  }, [active, invalidate]);
+    window.addEventListener("pointermove", move, { passive: true });
+    return () => window.removeEventListener("pointermove", move);
+  }, []);
+  useFrame(({ camera }, delta) => {
+    const dt = Math.min(delta, 0.05);
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    const p = max > 0 ? window.scrollY / max : 0;
+    const mid = window.scrollY + window.innerHeight * 0.5;
+    let sec = 0;
+    els.current.forEach((el, i) => {
+      if (el && el.offsetTop <= mid) sec = i;
+    });
+    world.section = sec;
+    world.tint.lerp(TINTS[sec], 1 - Math.exp(-dt * 2));
+    camera.position.z = damp(camera.position.z, CAM_Z - p * 1.2, 2, dt);
+    camera.position.x = damp(camera.position.x, world.px * 0.35, 2, dt);
+    camera.position.y = damp(camera.position.y, -world.py * 0.25, 2, dt);
+    camera.lookAt(0, 0, -20);
+  });
   return null;
+}
+
+function rand(seed: number) {
+  return () => {
+    seed = (seed * 16807) % 2147483647;
+    return (seed - 1) / 2147483646;
+  };
+}
+
+const WHITE_ISH = new THREE.Color("#efeaf2");
+
+/** Soft starfield far behind everything; drifts slowly upward with scroll. */
+function Stars({ count }: { count: number }) {
+  const ref = useRef<THREE.Points>(null);
+  const pos = useMemo(() => {
+    const r = rand(11);
+    const a = new Float32Array(count * 3);
+    for (let i = 0; i < count; i++) {
+      a[i * 3] = (r() - 0.5) * 70;
+      a[i * 3 + 1] = (r() - 0.5) * 44;
+      a[i * 3 + 2] = -8 - r() * 50;
+    }
+    return a;
+  }, [count]);
+  useFrame((_, d) => {
+    const pts = ref.current;
+    if (!pts) return;
+    pts.rotation.z += d * 0.003;
+    pts.position.y = damp(pts.position.y, window.scrollY * 0.0012, 2, Math.min(d, 0.05));
+    (pts.material as THREE.PointsMaterial).color.copy(world.tint).lerp(WHITE_ISH, 0.6);
+  });
+  return (
+    <points ref={ref} frustumCulled={false}>
+      <bufferGeometry>
+        <bufferAttribute attach="attributes-position" args={[pos, 3]} />
+      </bufferGeometry>
+      <pointsMaterial size={0.09} sizeAttenuation transparent opacity={0.45} depthWrite={false} />
+    </points>
+  );
+}
+
+/** A faint ring far in the background, slowly rotating. Never comes near the camera. */
+function FarRing() {
+  const g = useRef<THREE.Group>(null);
+  const mat = useRef<THREE.MeshBasicMaterial>(null);
+  useFrame((_, d) => {
+    if (g.current) {
+      g.current.rotation.z += d * 0.02;
+      g.current.rotation.x = 0.9 + world.py * 0.03;
+      g.current.rotation.y = world.px * 0.05;
+    }
+    mat.current?.color.copy(world.tint);
+  });
+  return (
+    <group ref={g} position={[2, 1, -38]}>
+      <mesh>
+        <torusGeometry args={[11, 0.05, 8, 180]} />
+        <meshBasicMaterial ref={mat} transparent opacity={0.08} depthWrite={false} />
+      </mesh>
+    </group>
+  );
 }
 
 export default function Scene() {
   const mobile = useIsMobile();
   const still = useStillMotion();
   return (
-    <div className="pointer-events-none fixed inset-0 -z-10 animate-[fade-in_1.2s_ease-out_both]" aria-hidden>
+    <div className="pointer-events-none fixed inset-0 -z-10 opacity-80 animate-[fade-in_1.2s_ease-out_both]" aria-hidden>
       <Canvas
         frameloop={still ? "demand" : "always"}
         dpr={mobile ? 1 : [1, 1.5]}
-        camera={{ position: [0, 0, mobile ? 10 : 9.5], fov: 45 }}
-        gl={{ antialias: !mobile, alpha: true, powerPreference: "low-power" }}
+        camera={{ position: [0, 0, CAM_Z], fov: mobile ? 55 : 45, near: 0.1, far: 120 }}
+        gl={{ antialias: !mobile, alpha: true, powerPreference: "high-performance" }}
       >
-        <DemandInvalidator active={still} />
+        <CameraRig />
+        <Stars count={mobile ? 500 : 1400} />
+        <FarRing />
         <GraphViz key={`${mobile}-${still}`} mobile={mobile} still={still} />
       </Canvas>
     </div>
