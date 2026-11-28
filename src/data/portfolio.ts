@@ -93,7 +93,7 @@ export type Project = {
   image?: string;
   video?: string;
   images?: string[];
-  cover?: "tesseract" | "calendar";
+  cover?: "tesseract" | "calendar" | "paperpulse" | "rag";
 };
 
 export const featuredProjects: Project[] = [
@@ -111,6 +111,7 @@ export const featuredProjects: Project[] = [
     tags: ["React", "Node.js", "Express", "MongoDB", "Claude API", "Recharts"],
     categories: ["AI-ML", "Full Stack"],
     repo: "https://github.com/saini16tanu/paperpulse",
+    cover: "paperpulse",
   },
   {
     slug: "shunya",
@@ -165,22 +166,37 @@ export const featuredProjects: Project[] = [
     tags: ["Next.js", "TypeScript", "FastAPI", "LangChain", "Chroma", "Gemini"],
     categories: ["AI-ML", "Full Stack"],
     repo: "https://github.com/saini16tanu/micro-world-rag",
-    image: "/projects/micro-world-rag.png",
+    cover: "rag",
   },
 ];
 
-export type MiniProject = { year: string; name: string; stack: string[]; repo: string; live?: string };
+export type MiniProject = {
+  year: string;
+  name: string;
+  stack: string[];
+  repo: string;
+  live?: string;
+  category: string;
+  line: string;
+  icon: "pdf" | "orbit" | "game" | "brush" | "mood";
+};
 
 export const moreProjects: MiniProject[] = [
   {
     year: "2026",
     name: "AskPDF-Gemini",
+    category: "AI-ML",
+    line: "Chat with a PDF from the terminal or a FastAPI endpoint, using Gemini and a local Chroma store.",
+    icon: "pdf",
     stack: ["Python", "LangChain", "ChromaDB", "Gemini", "FastAPI", "Three.js"],
     repo: "https://github.com/saini16tanu/AskPDF-Gemini",
   },
   {
     year: "2026",
     name: "Rick and Morty Explorer",
+    category: "Web",
+    line: "Search, filter and page through characters from the Rick and Morty API.",
+    icon: "orbit",
     stack: ["React", "React Router", "Vite"],
     repo: "https://github.com/saini16tanu/ps4-rick-and-morty-explorer",
     live: "https://ps4-rick-and-morty-explorer.vercel.app",
@@ -188,6 +204,9 @@ export const moreProjects: MiniProject[] = [
   {
     year: "2026",
     name: "EchoFrame",
+    category: "Game",
+    line: "A neon drift survival game on the Canvas API with particles and rising difficulty.",
+    icon: "game",
     stack: ["JavaScript", "Canvas API"],
     repo: "https://github.com/saini16tanu/EchoFrame",
     live: "https://echo-frame-rose.vercel.app",
@@ -195,6 +214,9 @@ export const moreProjects: MiniProject[] = [
   {
     year: "2026",
     name: "LIQUID-INK",
+    category: "Web",
+    line: "A drawing canvas with liquid ink, glow trails and smooth brush motion.",
+    icon: "brush",
     stack: ["JavaScript", "Canvas API"],
     repo: "https://github.com/saini16tanu/LIQUID-INK",
     live: "https://liquid-ink.vercel.app",
@@ -202,6 +224,9 @@ export const moreProjects: MiniProject[] = [
   {
     year: "2026",
     name: "MoodScape",
+    category: "Web",
+    line: "A mood journal with animated backgrounds, saved in localStorage.",
+    icon: "mood",
     stack: ["JavaScript", "Canvas API", "localStorage"],
     repo: "https://github.com/saini16tanu/MoodScape",
     live: "https://mood-scape-teal.vercel.app",

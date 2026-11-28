@@ -1,12 +1,14 @@
 "use client";
 
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowUpRight, ChartColumn, Play } from "lucide-react";
+import { ArrowUpRight, Brush, ChartColumn, FileSearch, Gamepad2, Orbit, Play, Smile } from "lucide-react";
+
+const MINI_ICONS = { pdf: FileSearch, orbit: Orbit, game: Gamepad2, brush: Brush, mood: Smile };
 import dynamic from "next/dynamic";
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { featuredProjects, moreProjects, type Project, type ProjectCategory } from "@/data/portfolio";
-import ProjectFx from "../fx/ProjectFx";
+import { PaperPulseCover, RagCover } from "./IllustratedCovers";
 import Slideshow from "./Slideshow";
 import { GitHubIcon } from "../icons";
 import { Card, Reveal, Section, Tag } from "../ui";
@@ -58,6 +60,18 @@ function Cover({ p }: { p: Project }) {
         className={`object-cover object-top ${zoom}`}
       />
     );
+  if (p.cover === "paperpulse")
+    return (
+      <div className={`absolute inset-0 ${zoom}`}>
+        <PaperPulseCover />
+      </div>
+    );
+  if (p.cover === "rag")
+    return (
+      <div className={`absolute inset-0 ${zoom}`}>
+        <RagCover />
+      </div>
+    );
   if (p.cover === "calendar")
     return (
       <div className={`absolute inset-0 ${zoom}`}>
@@ -87,7 +101,6 @@ function ProjectCard({ p }: { p: Project }) {
     <Card as="article" className="group flex h-full flex-col overflow-hidden">
       <div className="relative aspect-[16/10] overflow-hidden border-b border-line bg-black">
         <Cover p={p} />
-        <ProjectFx slug={p.slug} />
         <span className="absolute left-3 top-3 inline-flex items-center gap-1.5 rounded-md border border-line bg-bg/85 px-2 py-1 font-mono text-[11px] text-fg/90 backdrop-blur">
           <span className="h-1.5 w-1.5 rounded-full bg-accent" aria-hidden />
           {p.badge}
@@ -192,55 +205,38 @@ export default function Projects() {
         <h3 className="mb-4 font-mono text-[13px] text-muted">
           <span className="text-accent">{"//"}</span> more projects
         </h3>
-        <table className="w-full border-collapse text-left">
-          <thead>
-            <tr className="border-b border-line font-mono text-[11px] uppercase tracking-wider text-muted">
-              <th className="py-3 pr-4 font-normal">year</th>
-              <th className="py-3 pr-4 font-normal">project</th>
-              <th className="hidden py-3 pr-4 font-normal md:table-cell">built with</th>
-              <th className="py-3 text-right font-normal">links</th>
-            </tr>
-          </thead>
-          <tbody>
-            {moreProjects.map((m) => (
-              <tr key={m.name} className="group border-b border-line/70 transition-colors duration-200 hover:bg-surface">
-                <td className="py-3.5 pl-1 pr-4 align-top font-mono text-[13px] text-muted">{m.year}</td>
-                <td className="py-3.5 pr-4 align-top text-[15px] font-medium text-fg transition-colors group-hover:text-peach">{m.name}</td>
-                <td className="hidden py-3.5 pr-4 align-top md:table-cell">
-                  <div className="flex flex-wrap gap-1.5">
-                    {m.stack.map((s) => (
-                      <Tag key={s}>{s}</Tag>
-                    ))}
+<div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {moreProjects.map((m, k) => {
+            const Icon = MINI_ICONS[m.icon];
+            return (
+              <Reveal key={m.name} delay={k * 0.06} className="h-full">
+                <Card className="group flex h-full flex-col p-5">
+                  <div className="flex items-center justify-between">
+                    <span className="grid h-9 w-9 place-items-center rounded-[9px] border border-line bg-bg/70 text-accent transition-colors group-hover:text-peach">
+                      <Icon size={17} />
+                    </span>
+                    <span className="rounded-md border border-line px-2 py-0.5 font-mono text-[10px] text-muted">
+                      {m.category} · {m.year}
+                    </span>
                   </div>
-                </td>
-                <td className="py-3.5 pr-1 text-right align-top">
-                  <div className="inline-flex gap-3 font-mono text-[12px]">
-                    <a
-                      href={m.repo}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="link-u text-muted hover:text-fg"
-                      aria-label={`${m.name} code`}
-                    >
-                      code
+                  <h4 className="mt-4 font-semibold tracking-[-0.01em] text-fg">{m.name}</h4>
+                  <p className="mt-1.5 text-sm leading-relaxed text-muted">{m.line}</p>
+                  <p className="mt-3 font-mono text-[11px] text-muted/80">{m.stack.join(" · ")}</p>
+                  <div className="mt-auto flex gap-4 pt-4 font-mono text-[12px]">
+                    <a href={m.repo} target="_blank" rel="noopener noreferrer" className="link-u inline-flex items-center gap-1.5 text-fg/85 hover:text-fg" aria-label={`${m.name} code on GitHub`}>
+                      <GitHubIcon size={13} /> github
                     </a>
                     {m.live && (
-                      <a
-                        href={m.live}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="link-u text-muted hover:text-fg"
-                        aria-label={`${m.name} live site`}
-                      >
+                      <a href={m.live} target="_blank" rel="noopener noreferrer" className="link-u text-fg/85 hover:text-fg" aria-label={`${m.name} live site`}>
                         live ↗
                       </a>
                     )}
                   </div>
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
+                </Card>
+              </Reveal>
+            );
+          })}
+        </div>
       </Reveal>
     </Section>
   );
