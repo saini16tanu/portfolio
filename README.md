@@ -8,10 +8,11 @@ Full-Stack & AI Developer · Open Source Contributor. B.Tech CSE (AI & ML) at Mi
 
 ## What's inside
 
-- Hero with a short terminal boot line (`$ whoami`), typing status line and photo
+- Hero with a short terminal boot line (`$ whoami`), typing status line, and a photo card with floating 3D logo cubes and mouse tilt
 - 3D background: a graph-algorithm visualizer (React Three Fiber) that loops BFS, DFS and Dijkstra over numbered nodes, with a live step ticker in the hero; static when motion is reduced or paused
 - Projects with filter tabs (All / AI-ML / Full Stack / Game Dev), cursor-follow spotlight cards, and a tesseract cover for SHUNYA drawn on a 2D canvas
 - Open source PR list and a GitHub contribution calendar, skills, experience timeline, contact with copy-to-clipboard
+- A small 3D element in every section (CSS 3D + canvas, lazy-mounted and paused off-screen): code cube, project hover objects, git branch graph, draggable skill sphere, timeline helix, paper plane on contact
 - Custom arrow cursor with a mono tag badge: `</>`, `{ }` on links, `|` over text (hidden on touch devices)
 - SEO: metadata, Open Graph image, sitemap.xml, robots.txt, JSON-LD Person schema; Vercel Analytics + Speed Insights
 
@@ -42,6 +43,16 @@ node scripts/make-favicon.mjs  # rebuild favicon.ico from src/app/icon.svg
 ```
 
 (`make-favicon.mjs` needs the Playwright browser once: `npx playwright install chromium`.)
+
+## Contact form
+
+The form sends through [Web3Forms](https://web3forms.com) (free). Copy `.env.example` to `.env.local` and set:
+
+```
+NEXT_PUBLIC_WEB3FORMS_KEY=your-access-key
+```
+
+On Vercel, add the same variable under Project → Settings → Environment Variables. Without a key, the form opens a pre-filled email instead.
 
 ## Edit the content
 
