@@ -26,11 +26,11 @@ export function LeetCodeIcon({ size = 18, ...p }: P) {
   );
 }
 
-/** Logo: black rounded square with mono "<TS/>", the slash in emerald. */
+/** Logo: black rounded square with mono "<TS/>", the slash in lavender. */
 export function Logo({ size = 30 }: { size?: number }) {
   return (
     <svg viewBox="0 0 64 64" width={size} height={size} aria-hidden>
-      <rect x="0.5" y="0.5" width="63" height="63" rx="12" fill="#000" stroke="#2a2a2f" />
+      <rect x="0.5" y="0.5" width="63" height="63" rx="12" fill="#141117" stroke="#2a2230" />
       <text
         x="32"
         y="38.5"
@@ -41,7 +41,7 @@ export function Logo({ size = 30 }: { size?: number }) {
         letterSpacing="-0.6"
         fill="#fff"
       >
-        &lt;TS<tspan fill="#34d399">/</tspan>&gt;
+        &lt;TS<tspan fill="#b9a6ff">/</tspan>&gt;
       </text>
     </svg>
   );

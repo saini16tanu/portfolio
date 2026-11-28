@@ -29,8 +29,8 @@ export function LogoBox({ size }: { size: number }) {
         width: size,
         height: size,
         borderRadius: size * 0.19,
-        background: "#000",
-        border: `${Math.max(1, size / 64)}px solid #2a2a2f`,
+        background: "#141117",
+        border: `${Math.max(1, size / 64)}px solid #2a2230`,
         display: "flex",
         alignItems: "center",
         justifyContent: "center",
@@ -42,8 +42,39 @@ export function LogoBox({ size }: { size: number }) {
       }}
     >
       {"<TS"}
-      <span style={{ color: "#34d399" }}>/</span>
+      <span style={{ color: "#b9a6ff" }}>/</span>
       {">"}
+    </div>
+  );
+}
+
+/** Favicon-style mark: bold "TS" with a lavender→peach underline. */
+export function TsMark({ size }: { size: number }) {
+  return (
+    <div
+      style={{
+        width: size,
+        height: size,
+        borderRadius: size * 0.22,
+        background: "#141117",
+        display: "flex",
+        flexDirection: "column",
+        alignItems: "center",
+        justifyContent: "center",
+      }}
+    >
+      <div style={{ fontFamily: "GeistMono", fontWeight: 600, fontSize: size * 0.56, letterSpacing: -size * 0.05, color: "#fff", lineHeight: 1 }}>
+        TS
+      </div>
+      <div
+        style={{
+          width: size * 0.6,
+          height: size * 0.065,
+          borderRadius: size,
+          marginTop: size * 0.06,
+          backgroundImage: "linear-gradient(90deg, #b9a6ff, #ffb59e)",
+        }}
+      />
     </div>
   );
 }

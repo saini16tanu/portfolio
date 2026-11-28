@@ -16,26 +16,26 @@ export default async function OgImage() {
           flexDirection: "column",
           justifyContent: "space-between",
           padding: 72,
-          background: "#000",
-          backgroundImage: "radial-gradient(rgba(255,255,255,0.07) 1px, transparent 1px)",
+          background: "#0c0a0e",
+          backgroundImage: "radial-gradient(rgba(239,234,242,0.06) 1px, transparent 1px)",
           backgroundSize: "28px 28px",
-          color: "#ededed",
+          color: "#efeaf2",
           fontFamily: "Geist",
         }}
       >
         <div style={{ display: "flex", alignItems: "center", gap: 24 }}>
           <LogoBox size={88} />
-          <div style={{ fontFamily: "GeistMono", fontSize: 26, color: "#8b8b93" }}>tanusaini.online</div>
+          <div style={{ fontFamily: "GeistMono", fontSize: 26, color: "#9b91a3" }}>tanusaini.online</div>
         </div>
         <div style={{ display: "flex", flexDirection: "column" }}>
-          <div style={{ fontFamily: "GeistMono", fontSize: 28, color: "#34d399" }}>{"> hello, I'm"}</div>
+          <div style={{ fontFamily: "GeistMono", fontSize: 28, color: "#b9a6ff" }}>{"> hello, I'm"}</div>
           <div style={{ fontSize: 112, fontWeight: 600, letterSpacing: -5, lineHeight: 1.05, marginTop: 10 }}>Tanu Saini</div>
-          <div style={{ fontSize: 38, fontWeight: 400, color: "#c9c9cf", marginTop: 18 }}>
+          <div style={{ fontSize: 38, fontWeight: 400, color: "#d9d1de", marginTop: 18 }}>
             Full-Stack & AI Developer · Open Source Contributor
           </div>
         </div>
-        <div style={{ display: "flex", alignItems: "center", gap: 16, fontFamily: "GeistMono", fontSize: 22, color: "#8b8b93" }}>
-          <div style={{ width: 60, height: 3, background: "#34d399" }} />
+        <div style={{ display: "flex", alignItems: "center", gap: 16, fontFamily: "GeistMono", fontSize: 22, color: "#9b91a3" }}>
+          <div style={{ width: 60, height: 3, backgroundImage: "linear-gradient(90deg, #b9a6ff, #ffb59e)" }} />
           5 merged PRs · stdlib-js  ·  175+ LeetCode  ·  Google BigCode Top 15K
         </div>
       </div>
