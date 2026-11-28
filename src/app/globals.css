@@ -393,3 +393,63 @@ html[data-booted] .hero-in {
 @keyframes rag-flow {
   to { stroke-dashoffset: -14; }
 }
+
+.pulse-live::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  background: #4ade80;
+  animation: pulse 2s ease-out infinite;
+}
+
+/* marquee ribbons */
+.marquee-track {
+  animation: marquee var(--dur, 30s) linear infinite;
+  will-change: transform;
+}
+.marquee-rev {
+  animation-direction: reverse;
+}
+.marquee:hover .marquee-track {
+  animation-play-state: paused;
+}
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+/* cursor star trail */
+.trail-star {
+  position: absolute;
+  background: currentColor;
+  clip-path: polygon(50% 0%, 61% 39%, 100% 50%, 61% 61%, 50% 100%, 39% 61%, 0% 50%, 39% 39%);
+  transform: translate(-50%, -50%);
+  animation: star-fade 0.9s ease-out forwards;
+  filter: drop-shadow(0 0 3px currentColor);
+}
+@keyframes star-fade {
+  0% { opacity: 0; transform: translate(-50%, -50%) scale(0.4) rotate(0deg); }
+  20% { opacity: 0.95; transform: translate(-50%, -50%) scale(1) rotate(20deg); }
+  100% { opacity: 0; transform: translate(-50%, calc(-50% + 10px)) scale(0.2) rotate(90deg); }
+}
+
+/* contact footer nebula */
+.nebula {
+  position: absolute;
+  bottom: -55%;
+  width: 70%;
+  height: 120%;
+  border-radius: 50%;
+  filter: blur(60px);
+  opacity: 0.55;
+  mix-blend-mode: screen;
+  animation: nebula 16s ease-in-out infinite alternate;
+}
+.nebula-a { left: -10%; background: radial-gradient(closest-side, rgb(140 47 85 / 0.9), transparent); }
+.nebula-b { left: 25%; background: radial-gradient(closest-side, rgb(185 166 255 / 0.75), transparent); animation-delay: -5s; }
+.nebula-c { right: -12%; background: radial-gradient(closest-side, rgb(255 181 158 / 0.6), transparent); animation-delay: -10s; }
+@keyframes nebula {
+  from { transform: translate3d(-4%, 6%, 0) scale(1); }
+  to { transform: translate3d(5%, -8%, 0) scale(1.12); }
+}
