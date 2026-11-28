@@ -44,12 +44,22 @@ node scripts/make-favicon.mjs  # rebuild favicon.ico from src/app/icon.svg
 
 (`make-favicon.mjs` needs the Playwright browser once: `npx playwright install chromium`.)
 
+## Live stats
+
+`src/lib/live.ts` fetches data on the server and caches it for 6 hours (`"use cache"` + `cacheLife`), so the numbers refresh without a redeploy:
+
+- **Problems solved**: LeetCode (GraphQL) + Codeforces (official API) + CodeChef (public profile page), shown as one total. The LeetCode card shows easy/medium/hard, streak and a submission heatmap.
+- **Merged PRs**: GitHub search API (`author:saini16tanu is:pr is:merged`). Optional `GITHUB_TOKEN` env var for a higher rate limit.
+
+JSON is also available at `/api/coding` and `/api/prs`. If a source fails, the last known values in `src/data/fallback.ts` are used.
+
 ## Contact form
 
 The form sends through [Web3Forms](https://web3forms.com) (free). Copy `.env.example` to `.env.local` and set:
 
 ```
 NEXT_PUBLIC_WEB3FORMS_KEY=your-access-key
+GITHUB_TOKEN=optional-read-only-token
 ```
 
 On Vercel, add the same variable under Project → Settings → Environment Variables. Without a key, the form opens a pre-filled email instead.

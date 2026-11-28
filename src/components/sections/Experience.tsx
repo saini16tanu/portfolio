@@ -14,7 +14,7 @@ export default function Experience() {
   const draw = useSpring(scrollYProgress, { stiffness: 120, damping: 30, restDelta: 0.001 });
 
   return (
-    <Section id="experience" index="05" label="experience" title="Experience">
+    <Section id="experience" index="06" label="experience" title="Experience">
       <ol ref={ref} className="relative">
         {/* track + self-drawing lavender line */}
         <span aria-hidden className="absolute left-0 top-1 h-[calc(100%-0.5rem)] w-px bg-line" />

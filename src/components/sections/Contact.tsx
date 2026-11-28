@@ -26,7 +26,7 @@ export default function Contact() {
   };
 
   return (
-    <Section id="contact" index="06" label="contact" title="Contact">
+    <Section id="contact" index="07" label="contact" title="Contact">
       <Reveal>
         <p className="text-4xl font-semibold tracking-[-0.04em] text-fg sm:text-6xl">Let&apos;s build something.</p>
         <p className="mt-5 max-w-[60ch] text-[17px] leading-relaxed text-fg/75">

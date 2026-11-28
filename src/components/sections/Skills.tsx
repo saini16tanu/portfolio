@@ -71,7 +71,7 @@ const LOGO: Record<string, SimpleIcon> = {
 
 export default function Skills() {
   return (
-    <Section id="skills" index="04" label="skills" title="Skills">
+    <Section id="skills" index="05" label="skills" title="Skills">
       <div className="overflow-hidden rounded-[12px] border border-line bg-surface/60">
         {skillGroups.map((g, i) => {
           const Icon = GROUP_ICON[g.title] ?? Code2;

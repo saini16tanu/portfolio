@@ -154,7 +154,7 @@ export default function Projects() {
   const list = filter === "All" ? featuredProjects : featuredProjects.filter((p) => p.categories.includes(filter));
 
   return (
-    <Section id="projects" index="02" label="projects" title="Things I've built">
+    <Section id="projects" index="03" label="projects" title="Things I've built">
       <Reveal>
         <div
           role="group"
