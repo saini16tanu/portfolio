@@ -22,7 +22,7 @@ function CountUp({ value }: { value: number }) {
 function StatCell({ s }: { s: Stat }) {
   const inner = (
     <>
-      <span className="block font-mono text-2xl font-medium tracking-tight text-fg sm:text-3xl">
+      <span className="block font-mono text-2xl font-medium tracking-tight text-peach sm:text-3xl">
         {s.prefix}
         <CountUp value={s.value} />
         {s.suffix}

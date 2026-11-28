@@ -1,12 +1,14 @@
 @import "tailwindcss";
 
 @theme inline {
-  --color-bg: #0a0a0b;
-  --color-surface: #111113;
-  --color-line: #1f1f23;
-  --color-fg: #ededed;
-  --color-muted: #8b8b93;
-  --color-accent: #34d399;
+  --color-bg: #0c0a0e;
+  --color-surface: #141117;
+  --color-line: #2a2230;
+  --color-fg: #efeaf2;
+  --color-muted: #9b91a3;
+  --color-accent: #b9a6ff;
+  --color-peach: #ffb59e;
+  --color-wine: #8c2f55;
   --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, monospace;
   --radius-card: 12px;
@@ -17,7 +19,7 @@
 }
 
 html {
-  background: #0a0a0b;
+  background: #0c0a0e;
   -webkit-text-size-adjust: 100%;
 }
 
@@ -38,8 +40,12 @@ body {
 }
 
 ::selection {
-  background: rgb(52 211 153 / 0.25);
+  background: rgb(185 166 255 / 0.25);
   color: #fff;
+}
+
+@utility bg-brand {
+  background-image: linear-gradient(90deg, #b9a6ff, #ffb59e);
 }
 
 /* very faint dot grid behind everything */
@@ -47,13 +53,13 @@ body {
   position: fixed;
   inset: 0;
   z-index: -20;
-  background-color: #0a0a0b;
-  background-image: radial-gradient(rgb(255 255 255 / 0.045) 1px, transparent 1px);
+  background-color: #0c0a0e;
+  background-image: radial-gradient(rgb(239 234 242 / 0.04) 1px, transparent 1px);
   background-size: 24px 24px;
 }
 
 :focus-visible {
-  outline: 2px solid #34d399;
+  outline: 2px solid #b9a6ff;
   outline-offset: 3px;
   border-radius: 6px;
 }
@@ -82,7 +88,7 @@ body {
   inset: 0;
   z-index: -1;
   border-radius: inherit;
-  background: radial-gradient(380px circle at var(--mx, 50%) var(--my, 50%), rgb(52 211 153 / 0.07), transparent 65%);
+  background: radial-gradient(380px circle at var(--mx, 50%) var(--my, 50%), rgb(185 166 255 / 0.07), transparent 65%);
   opacity: 0;
   transition: opacity 0.3s ease-out;
   pointer-events: none;
@@ -102,7 +108,7 @@ body {
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: #ededed;
+  background: #efeaf2;
   transform: scaleX(0);
   transform-origin: left;
   transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
@@ -113,7 +119,7 @@ body {
 }
 .btn-fill:hover,
 .btn-fill:focus-visible {
-  color: #0a0a0b;
+  color: #0c0a0e;
 }
 
 /* custom cursor: hide native one only on fine pointers, keep text cursor in fields */
@@ -133,7 +139,7 @@ body {
   position: absolute;
   inset: 0;
   border-radius: 9999px;
-  background: #34d399;
+  background: #b9a6ff;
   animation: pulse 2s ease-out infinite;
 }
 @keyframes pulse {
@@ -190,7 +196,7 @@ html[data-booted] .hero-in {
   display: inline-block;
   width: 0.55em;
   height: 1.05em;
-  background: #34d399;
+  background: #b9a6ff;
   vertical-align: -0.15em;
   animation: blink 1.1s steps(1) infinite;
 }
@@ -219,4 +225,53 @@ html.motion-paused .caret {
     animation-iteration-count: 1 !important;
     transition-duration: 0.001ms !important;
   }
+}
+
+/* contribution calendar: left-to-right wave + tooltip */
+.cal-wave .cal-cell {
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.cal-wave.in-view .cal-cell {
+  animation: cell-in 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.cal-cell {
+  transition: stroke 0.15s;
+}
+.cal-cell:hover {
+  stroke: #ffb59e;
+  stroke-width: 1.5px;
+}
+@keyframes cell-in {
+  from {
+    opacity: 0;
+    transform: scale(0.3);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+html.motion-paused .cal-wave .cal-cell {
+  animation: none;
+  opacity: 1;
+}
+.react-activity-calendar__tooltip {
+  padding: 4px 8px;
+  border: 1px solid #2a2230;
+  border-radius: 6px;
+  background: #141117;
+  color: #efeaf2;
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 11px;
+  z-index: 80;
+}
+.react-activity-calendar__tooltip-arrow {
+  fill: #2a2230;
+}
+
+/* cursor badge caret */
+.cursor-caret {
+  animation: blink 1s steps(1) infinite;
 }

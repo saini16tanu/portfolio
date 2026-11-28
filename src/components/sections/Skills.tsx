@@ -13,7 +13,7 @@ export default function Skills() {
                 {g.skills.map((s) => (
                   <li
                     key={s}
-                    className={`rounded-md border px-2.5 py-1 font-mono text-[12px] transition-[transform,border-color,color] duration-200 hover:-translate-y-0.5 hover:border-accent/70 hover:text-fg ${
+                    className={`rounded-md border px-2.5 py-1 font-mono text-[12px] transition-[transform,border-color,color] duration-200 hover:-translate-y-0.5 hover:border-peach/60 hover:text-fg ${
                       g.title === "Learning now" ? "border-dashed border-line text-muted" : "border-line bg-surface/60 text-fg/85"
                     }`}
                   >

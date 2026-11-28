@@ -63,7 +63,7 @@ export function Card({ children, className = "", as = "div" }: { children: React
   return (
     <Tag
       onPointerMove={trackSpotlight}
-      className={`spotlight rounded-[12px] border border-line bg-surface/80 transition-[transform,border-color] duration-300 ease-out hover:-translate-y-1 hover:border-accent/60 ${className}`}
+      className={`spotlight rounded-[12px] border border-line bg-surface/80 transition-[transform,border-color] duration-300 ease-out hover:-translate-y-1 hover:border-peach/50 ${className}`}
     >
       {children}
     </Tag>
@@ -106,7 +106,7 @@ export function Button({ variant = "solid", external, className = "", children, 
     "inline-flex items-center gap-2 rounded-[10px] px-5 py-2.5 text-sm font-medium transition-colors duration-300";
   const look =
     variant === "solid"
-      ? "bg-accent text-[#0a0a0b] hover:bg-[#5ee0b0]"
+      ? "bg-brand text-[#0c0a0e] hover:brightness-110"
       : "btn-fill border border-line text-fg hover:border-fg";
   return (
     <Magnetic>

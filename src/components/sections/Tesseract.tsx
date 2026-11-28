@@ -52,13 +52,13 @@ export default function Tesseract() {
       ctx.lineWidth = 1;
       for (const [i, j] of E) {
         const depth = (pts[i][2] + pts[j][2] + 2) / 4;
-        ctx.strokeStyle = `rgba(237,237,237,${0.18 + depth * 0.5})`;
+        ctx.strokeStyle = `rgba(239,234,242,${0.18 + depth * 0.5})`;
         ctx.beginPath();
         ctx.moveTo(pts[i][0], pts[i][1]);
         ctx.lineTo(pts[j][0], pts[j][1]);
         ctx.stroke();
       }
-      ctx.fillStyle = "#34d399";
+      ctx.fillStyle = "#b9a6ff";
       for (const p of pts) {
         ctx.beginPath();
         ctx.arc(p[0], p[1], 1.8, 0, Math.PI * 2);
