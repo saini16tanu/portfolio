@@ -211,10 +211,6 @@ html[data-booted] .hero-in {
   }
 }
 
-html.motion-paused .pulse::after,
-html.motion-paused .caret {
-  animation: none;
-}
 
 @media (prefers-reduced-motion: reduce) {
   *,
@@ -253,10 +249,6 @@ html.motion-paused .caret {
     transform: scale(1);
   }
 }
-html.motion-paused .cal-wave .cal-cell {
-  animation: none;
-  opacity: 1;
-}
 .react-activity-calendar__tooltip {
   padding: 4px 8px;
   border: 1px solid #2a2230;
@@ -274,4 +266,61 @@ html.motion-paused .cal-wave .cal-cell {
 /* cursor badge caret */
 .cursor-caret {
   animation: blink 1s steps(1) infinite;
+}
+
+/* ---------- CSS 3D building blocks ---------- */
+.p3d {
+  perspective: 900px;
+}
+.cube {
+  position: relative;
+  transform-style: preserve-3d;
+  width: var(--s);
+  height: var(--s);
+  animation: cube-spin var(--dur, 16s) linear infinite;
+  animation-delay: var(--delay, 0s);
+}
+.cube > .face {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  border-radius: var(--r, 8px);
+  border: 1px solid rgb(239 234 242 / 0.16);
+  background: linear-gradient(135deg, rgb(185 166 255 / 0.2), rgb(255 181 158 / 0.08) 60%, rgb(140 47 85 / 0.14));
+}
+.cube > .face:nth-child(1) { transform: translateZ(calc(var(--s) / 2)); }
+.cube > .face:nth-child(2) { transform: rotateY(90deg) translateZ(calc(var(--s) / 2)); }
+.cube > .face:nth-child(3) { transform: rotateY(180deg) translateZ(calc(var(--s) / 2)); }
+.cube > .face:nth-child(4) { transform: rotateY(-90deg) translateZ(calc(var(--s) / 2)); }
+.cube > .face:nth-child(5) { transform: rotateX(90deg) translateZ(calc(var(--s) / 2)); }
+.cube > .face:nth-child(6) { transform: rotateX(-90deg) translateZ(calc(var(--s) / 2)); }
+@keyframes cube-spin {
+  from { transform: rotateX(var(--tilt, -18deg)) rotateY(0deg); }
+  to { transform: rotateX(var(--tilt, -18deg)) rotateY(360deg); }
+}
+.floaty {
+  animation: floaty var(--fdur, 6s) ease-in-out infinite alternate;
+  animation-delay: var(--delay, 0s);
+}
+@keyframes floaty {
+  from { transform: translateY(-7px); }
+  to { transform: translateY(7px); }
+}
+@keyframes blob {
+  0%, 100% { border-radius: 42% 58% 63% 37% / 41% 44% 56% 59%; transform: rotate(0deg); }
+  50% { border-radius: 63% 37% 39% 61% / 55% 61% 39% 45%; transform: rotate(40deg); }
+}
+@keyframes page-flip {
+  0%, 35% { transform: rotateX(0deg); }
+  65%, 100% { transform: rotateX(-180deg); }
+}
+@keyframes sway {
+  from { transform: rotateX(38deg) rotateZ(-6deg) rotateY(-8deg); }
+  to { transform: rotateX(38deg) rotateZ(-6deg) rotateY(8deg); }
+}
+/* pause everything inside a 3D block while it is off-screen */
+.fx-off,
+.fx-off * {
+  animation-play-state: paused !important;
 }

@@ -1,10 +1,9 @@
 "use client";
 
 import { AnimatePresence, motion, useMotionValueEvent, useScroll, useSpring } from "framer-motion";
-import { Menu, Pause, Play, X } from "lucide-react";
+import { Menu, X } from "lucide-react";
 import { useEffect, useState } from "react";
 import { navLinks, site } from "@/data/portfolio";
-import { setMotionPaused, useMotionPaused } from "@/lib/motion";
 import { Logo } from "./icons";
 
 export default function Navbar() {
@@ -13,7 +12,6 @@ export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState("");
-  const paused = useMotionPaused();
 
   useMotionValueEvent(scrollY, "change", (v) => setScrolled(v > 16));
 
@@ -61,16 +59,6 @@ export default function Navbar() {
           </ul>
 
           <div className="flex items-center gap-2">
-            <button
-              type="button"
-              onClick={() => setMotionPaused(!paused)}
-              aria-pressed={paused}
-              aria-label={paused ? "Play motion" : "Pause motion"}
-              title={paused ? "Play motion" : "Pause motion"}
-              className="grid h-9 w-9 place-items-center rounded-[10px] border border-line text-muted transition-colors hover:border-fg hover:text-fg"
-            >
-              {paused ? <Play size={14} /> : <Pause size={14} />}
-            </button>
             <a
               href={site.resume}
               target="_blank"
