@@ -5,226 +5,294 @@ import { useEffect, useMemo, useRef } from "react";
 import * as THREE from "three";
 import { useIsMobile, useStillMotion } from "@/lib/motion";
 
-const EMERALD = new THREE.Color("#34d399");
-const WHITE = new THREE.Color("#e8e8ea");
+/* ---------------- graph ---------------- */
+
+const LAV = new THREE.Color("#b9a6ff");
+const PEACH = new THREE.Color("#ffb59e");
+const BASE_NODE = new THREE.Color("#9b91a3");
+const BASE_EDGE = new THREE.Color("#4a3f55");
 const { damp } = THREE.MathUtils;
 
-/* deterministic PRNG so the network looks the same on every load */
-function rng(seed: number) {
-  return () => {
-    seed |= 0;
-    seed = (seed + 0x6d2b79f5) | 0;
-    let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
-    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
-    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-  };
+type Graph = { pos: THREE.Vector3[]; edges: [number, number][]; adj: { to: number; e: number; w: number }[][] };
+
+function buildGraph(n: number): Graph {
+  // binary tree (parent of i is (i-1)>>1) + a few cross edges, laid out as a cone in 3D
+  const depth = (i: number) => Math.floor(Math.log2(i + 1));
+  const levels: number[][] = [];
+  for (let i = 0; i < n; i++) (levels[depth(i)] ??= []).push(i);
+  const pos: THREE.Vector3[] = [];
+  levels.forEach((ids, d) => {
+    ids.forEach((id, k) => {
+      const a = (k / ids.length) * Math.PI * 2 + d * 0.6;
+      const r = d * 0.72;
+      pos[id] = new THREE.Vector3(Math.cos(a) * r, 1.7 - d * 0.85, Math.sin(a) * r);
+    });
+  });
+  const edges: [number, number][] = [];
+  for (let i = 1; i < n; i++) edges.push([(i - 1) >> 1, i]);
+  const cross: [number, number][] = [[1, 2], [3, 6], [4, 9], [5, 12], [7, 16], [10, 21], [13, 26], [8, 18], [11, 24]];
+  for (const [a, b] of cross) if (a < n && b < n) edges.push([a, b]);
+  const adj: Graph["adj"] = pos.map(() => []);
+  edges.forEach(([a, b], e) => {
+    const w = Math.max(1, Math.round(pos[a].distanceTo(pos[b]) * 4));
+    adj[a].push({ to: b, e, w });
+    adj[b].push({ to: a, e, w });
+  });
+  adj.forEach((l) => l.sort((p, q) => p.to - q.to));
+  return { pos, edges, adj };
 }
 
-type Net = {
-  nodes: Float32Array;
-  colors: Float32Array;
-  linePos: Float32Array;
-  edges: [number, number][];
-  out: number[][];
-  firstLayerEdges: number[];
-};
+/* ---------------- algorithms → step lists ---------------- */
 
-function buildNetwork(layers: number[]): Net {
-  const r = rng(42);
-  const L = layers.length;
-  const pts: THREE.Vector3[] = [];
-  const byLayer: number[][] = [];
-  layers.forEach((n, l) => {
-    const ids: number[] = [];
-    const x = (l - (L - 1) / 2) * 1.55;
-    const radius = 0.9 + 0.9 * Math.sin((Math.PI * (l + 0.5)) / L);
-    for (let i = 0; i < n; i++) {
-      const a = r() * Math.PI * 2;
-      const d = Math.sqrt(r()) * radius;
-      pts.push(new THREE.Vector3(x + (r() - 0.5) * 0.25, Math.cos(a) * d, Math.sin(a) * d));
-      ids.push(pts.length - 1);
+type Step = { node?: number; edge?: number; path?: { nodes: number[]; edges: number[] }; text: string };
+const fmt = (a: number[]) => `[${a.slice(0, 4).join(", ")}${a.length > 4 ? ", …" : ""}]`;
+
+function bfs(g: Graph): Step[] {
+  const steps: Step[] = [];
+  const seen = new Set([0]);
+  const q = [0];
+  while (q.length) {
+    const u = q.shift()!;
+    const pushed: number[] = [];
+    for (const { to, e } of g.adj[u]) {
+      if (seen.has(to)) continue;
+      seen.add(to);
+      q.push(to);
+      pushed.push(e);
     }
-    byLayer.push(ids);
-  });
+    steps.push({ node: u, text: `bfs(0) → visit ${u} · queue ${fmt(q)}` });
+    for (const e of pushed) steps.push({ edge: e, text: `bfs(0) → visit ${u} · queue ${fmt(q)}` });
+  }
+  return steps;
+}
 
-  const edges: [number, number][] = [];
-  const out: number[][] = pts.map(() => []);
-  for (let l = 0; l < L - 1; l++) {
-    const next = byLayer[l + 1];
-    for (const a of byLayer[l]) {
-      const picks = new Set<number>();
-      while (picks.size < 3) picks.add(next[Math.floor(r() * next.length)]);
-      for (const b of picks) {
-        out[a].push(edges.length);
-        edges.push([a, b]);
-      }
+function dfs(g: Graph): Step[] {
+  const steps: Step[] = [];
+  const seen = new Set<number>();
+  const stack: { u: number; via?: number }[] = [{ u: 0 }];
+  while (stack.length) {
+    const { u, via } = stack.pop()!;
+    if (seen.has(u)) continue;
+    seen.add(u);
+    const rest = stack.filter((s) => !seen.has(s.u)).map((s) => s.u).reverse();
+    if (via !== undefined) steps.push({ edge: via, text: `dfs(0) → visit ${u} · stack ${fmt(rest)}` });
+    steps.push({ node: u, text: `dfs(0) → visit ${u} · stack ${fmt(rest)}` });
+    for (let k = g.adj[u].length - 1; k >= 0; k--) {
+      const { to, e } = g.adj[u][k];
+      if (!seen.has(to)) stack.push({ u: to, via: e });
     }
   }
-
-  const nodes = new Float32Array(pts.length * 3);
-  const colors = new Float32Array(pts.length * 3);
-  pts.forEach((p, i) => {
-    p.toArray(nodes, i * 3);
-    (r() < 0.16 ? EMERALD : WHITE).toArray(colors, i * 3);
-  });
-  const linePos = new Float32Array(edges.length * 6);
-  edges.forEach(([a, b], i) => {
-    pts[a].toArray(linePos, i * 6);
-    pts[b].toArray(linePos, i * 6 + 3);
-  });
-  const firstLayerEdges = byLayer[0].flatMap((a) => out[a]);
-  return { nodes, colors, linePos, edges, out, firstLayerEdges };
+  return steps;
 }
 
-/* round, soft points with per-vertex color */
-function makePointMaterial(size: number) {
-  return new THREE.ShaderMaterial({
-    transparent: true,
-    depthWrite: false,
-    vertexColors: true,
-    uniforms: { uSize: { value: size }, uOpacity: { value: 1 }, uDpr: { value: 1 } },
-    vertexShader: /* glsl */ `
-      uniform float uSize; uniform float uDpr;
-      varying vec3 vColor;
-      void main() {
-        vColor = color;
-        vec4 mv = modelViewMatrix * vec4(position, 1.0);
-        gl_PointSize = uSize * uDpr * (8.0 / -mv.z);
-        gl_Position = projectionMatrix * mv;
-      }`,
-    fragmentShader: /* glsl */ `
-      uniform float uOpacity;
-      varying vec3 vColor;
-      void main() {
-        float d = length(gl_PointCoord - 0.5);
-        float a = smoothstep(0.5, 0.2, d);
-        gl_FragColor = vec4(vColor, a * uOpacity);
-      }`,
-  });
+function dijkstra(g: Graph, target: number): Step[] {
+  const n = g.pos.length;
+  const dist = Array(n).fill(Infinity);
+  const prev: { u: number; e: number }[] = Array(n);
+  const done = new Set<number>();
+  dist[0] = 0;
+  const steps: Step[] = [];
+  while (done.size < n) {
+    let u = -1;
+    for (let i = 0; i < n; i++) if (!done.has(i) && (u < 0 || dist[i] < dist[u])) u = i;
+    if (u < 0 || dist[u] === Infinity) break;
+    done.add(u);
+    steps.push({ node: u, text: `dijkstra(0→${target}) → pop ${u} · dist ${dist[u]}` });
+    if (u === target) break;
+    for (const { to, e, w } of g.adj[u]) {
+      if (done.has(to) || dist[u] + w >= dist[to]) continue;
+      dist[to] = dist[u] + w;
+      prev[to] = { u, e };
+      steps.push({ edge: e, text: `dijkstra(0→${target}) → relax ${u}→${to} · dist ${dist[to]}` });
+    }
+  }
+  const nodes = [target];
+  const edges: number[] = [];
+  for (let v = target; v !== 0 && prev[v]; v = prev[v].u) {
+    edges.push(prev[v].e);
+    nodes.push(prev[v].u);
+  }
+  nodes.reverse();
+  steps.push({ path: { nodes, edges }, text: `path ${nodes.join(" → ")} · cost ${dist[target]}` });
+  return steps;
 }
 
-function pageScroll() {
-  const vh = window.innerHeight || 1;
-  return { hero: Math.min(window.scrollY / vh, 1.5), y: window.scrollY / vh };
+/* ---------------- label sprites ---------------- */
+
+function labelTexture(n: number) {
+  const c = document.createElement("canvas");
+  c.width = c.height = 96;
+  const g = c.getContext("2d")!;
+  g.fillStyle = "rgba(12,10,14,0.92)";
+  g.strokeStyle = "#fff";
+  g.lineWidth = 4;
+  g.beginPath();
+  g.arc(48, 48, 40, 0, Math.PI * 2);
+  g.fill();
+  g.stroke();
+  g.fillStyle = "#fff";
+  g.font = "600 38px ui-monospace, SFMono-Regular, Menlo, monospace";
+  g.textAlign = "center";
+  g.textBaseline = "middle";
+  g.fillText(String(n), 48, 50);
+  const t = new THREE.CanvasTexture(c);
+  t.colorSpace = THREE.SRGBColorSpace;
+  return t;
 }
 
-function Network({ mobile, still }: { mobile: boolean; still: boolean }) {
-  const layers = useMemo(() => (mobile ? [6, 10, 14, 10, 6] : [12, 20, 28, 28, 20, 12]), [mobile]);
-  const net = useMemo(() => buildNetwork(layers), [layers]);
-  const pulseCount = mobile ? 8 : 22;
-  const dpr = useThree((s) => s.viewport.dpr);
+const ALGO_EVENT = "algo-step"; // listened to by AlgoTicker
+const emit = (text: string) => window.dispatchEvent(new CustomEvent(ALGO_EVENT, { detail: text }));
+
+/* ---------------- scene ---------------- */
+
+function GraphViz({ mobile, still }: { mobile: boolean; still: boolean }) {
+  const n = mobile ? 15 : 27;
+  const g = useMemo(() => buildGraph(n), [n]);
+  const runs = useMemo(() => [bfs(g), dfs(g), dijkstra(g, n - 1)], [g, n]);
+  const textures = useMemo(() => g.pos.map((_, i) => labelTexture(i)), [g]);
+  const linePos = useMemo(() => {
+    const a = new Float32Array(g.edges.length * 6);
+    g.edges.forEach(([u, v], i) => {
+      g.pos[u].toArray(a, i * 6);
+      g.pos[v].toArray(a, i * 6 + 3);
+    });
+    return a;
+  }, [g]);
+  const lineCol = useMemo(() => new Float32Array(g.edges.length * 6), [g]);
 
   const outer = useRef<THREE.Group>(null);
   const inner = useRef<THREE.Group>(null);
-  const pulseGeo = useRef<THREE.BufferGeometry>(null);
-  const nodesRef = useRef<THREE.Points>(null);
-  const pulsesRef = useRef<THREE.Points>(null);
-  const linesRef = useRef<THREE.LineSegments>(null);
+  const lines = useRef<THREE.LineSegments>(null);
+  const sprites = useRef<(THREE.Sprite | null)[]>([]);
   const pointer = useRef({ x: 0, y: 0 });
-
-  const nodeMat = useMemo(() => makePointMaterial(mobile ? 2.2 : 2), [mobile]);
-  const pulseMat = useMemo(() => makePointMaterial(mobile ? 4.2 : 3.8), [mobile]);
-  const lineMat = useMemo(
-    () => new THREE.LineBasicMaterial({ color: "#ffffff", transparent: true, opacity: 0.075, depthWrite: false }),
-    [],
-  );
-
-  // pulse state lives in refs (mutated per frame)
-  const pulses = useRef<{ e: number; t: number; s: number }[] | null>(null);
-  const pulsePos = useMemo(() => new Float32Array(pulseCount * 3), [pulseCount]);
-  const pulseCol = useMemo(() => {
-    const c = new Float32Array(pulseCount * 3);
-    for (let i = 0; i < pulseCount; i++) EMERALD.toArray(c, i * 3);
-    return c;
-  }, [pulseCount]);
+  // animation state: 0 = idle, 1 = visited / explored, 2 = on shortest path
+  const st = useRef({ run: 0, step: 0, timer: 0, hold: 0, nodes: new Uint8Array(n), edges: new Uint8Array(g.edges.length) });
+  const tmp = useRef(new THREE.Color());
+  const { viewport } = useThree();
 
   useEffect(() => {
-    const r = rng(7);
-    pulses.current = Array.from({ length: pulseCount }, () => ({
-      e: Math.floor(r() * net.edges.length),
-      t: r(),
-      s: 0.35 + r() * 0.35,
-    }));
     const move = (e: PointerEvent) => {
       pointer.current.x = (e.clientX / window.innerWidth) * 2 - 1;
       pointer.current.y = (e.clientY / window.innerHeight) * 2 - 1;
     };
     window.addEventListener("pointermove", move, { passive: true });
+    const s = st.current;
+    s.nodes = new Uint8Array(n);
+    s.edges = new Uint8Array(g.edges.length);
+    if (still) {
+      // static: show a finished BFS
+      runs[0].forEach((p) => {
+        if (p.node !== undefined) s.nodes[p.node] = 1;
+        if (p.edge !== undefined) s.edges[p.edge] = 1;
+      });
+      emit(`bfs(0) · ${n} nodes visited`);
+    } else emit(runs[0][0].text);
     return () => window.removeEventListener("pointermove", move);
-  }, [pulseCount, net]);
+  }, [still, runs, n, g]);
 
   useFrame((_, delta) => {
     const dt = Math.min(delta, 0.05);
-    const nm = nodesRef.current?.material as THREE.ShaderMaterial | undefined;
-    const pm = pulsesRef.current?.material as THREE.ShaderMaterial | undefined;
-    const lm = linesRef.current?.material as THREE.LineBasicMaterial | undefined;
-    if (!nm || !pm || !lm) return;
-    nm.uniforms.uDpr.value = dpr;
-    pm.uniforms.uDpr.value = dpr;
+    const s = st.current;
+    const c = tmp.current;
 
-    // scroll: drift up a little and fade
-    const { hero, y } = pageScroll();
-    const fade = 1 - Math.min(hero, 1) * 0.55;
-    nm.uniforms.uOpacity.value = 0.85 * fade;
-    pm.uniforms.uOpacity.value = fade;
-    lm.opacity = 0.075 * fade;
+    // run the algorithm timeline
+    if (!still) {
+      if (s.hold > 0) {
+        s.hold -= dt;
+        if (s.hold <= 0) {
+          s.nodes.fill(0);
+          s.edges.fill(0);
+          s.run = (s.run + 1) % runs.length;
+          s.step = 0;
+          s.timer = 0.6;
+        }
+      } else if ((s.timer -= dt) <= 0) {
+        const steps = runs[s.run];
+        const p = steps[s.step];
+        if (p.node !== undefined) s.nodes[p.node] = 1;
+        if (p.edge !== undefined) s.edges[p.edge] = 1;
+        if (p.path) {
+          p.path.nodes.forEach((v) => (s.nodes[v] = 2));
+          p.path.edges.forEach((e) => (s.edges[e] = 2));
+        }
+        emit(p.text);
+        s.step++;
+        s.timer = p.edge !== undefined ? 0.28 : 0.5;
+        if (s.step >= steps.length) s.hold = 2.6;
+      }
+    }
 
+    // hero-only: follow the page and fade out on scroll
+    const vh = window.innerHeight || 1;
+    const fade = 1 - Math.min(window.scrollY / (vh * 0.8), 1);
     if (outer.current) {
-      outer.current.position.y = damp(outer.current.position.y, y * 0.6, 4, dt);
-      outer.current.rotation.x = damp(outer.current.rotation.x, pointer.current.y * 0.12, 2.5, dt);
-      outer.current.rotation.z = damp(outer.current.rotation.z, -pointer.current.x * 0.05, 2.5, dt);
+      outer.current.position.y = (mobile ? 0.6 : 0.1) + (window.scrollY / vh) * viewport.height;
+      outer.current.position.x = mobile ? 0 : Math.min(viewport.width * 0.04, 0.5);
+      outer.current.rotation.x = damp(outer.current.rotation.x, 0.18 + pointer.current.y * 0.12, 2.5, dt);
+      outer.current.rotation.z = damp(outer.current.rotation.z, -pointer.current.x * 0.06, 2.5, dt);
+      outer.current.visible = fade > 0.01;
     }
-    if (inner.current && !still) inner.current.rotation.y += dt * 0.06;
+    if (inner.current && !still) inner.current.rotation.y += dt * 0.08;
 
-    // move data pulses along edges
-    const ps = pulses.current;
-    if (!ps || !pulseGeo.current) return;
-    const pos = pulseGeo.current.attributes.position.array as Float32Array;
-    for (let i = 0; i < ps.length; i++) {
-      const p = ps[i];
-      if (!still) p.t += dt * p.s;
-      if (p.t >= 1) {
-        const [, b] = net.edges[p.e];
-        const nextEdges = net.out[b];
-        p.e = nextEdges.length
-          ? nextEdges[Math.floor(Math.random() * nextEdges.length)]
-          : net.firstLayerEdges[Math.floor(Math.random() * net.firstLayerEdges.length)];
-        p.t = 0;
+    const k = still ? 1 : 1 - Math.exp(-dt * 6);
+    sprites.current.forEach((sp, i) => {
+      if (!sp) return;
+      const m = sp.material as THREE.SpriteMaterial;
+      const state = s.nodes[i];
+      c.copy(state === 2 ? PEACH : state === 1 ? LAV : BASE_NODE);
+      m.color.lerp(c, k);
+      const targetOpacity = (state ? 0.62 : 0.22) * fade;
+      m.opacity += (targetOpacity - m.opacity) * k;
+      const sc = (mobile ? 0.26 : 0.22) * (state === 2 ? 1.25 : 1);
+      sp.scale.setScalar(sp.scale.x + (sc - sp.scale.x) * k);
+    });
+
+    const ln = lines.current;
+    if (ln) {
+      const col = ln.geometry.attributes.color.array as Float32Array;
+      for (let e = 0; e < s.edges.length; e++) {
+        const state = s.edges[e];
+        c.copy(state ? PEACH : BASE_EDGE);
+        if (state === 1) c.multiplyScalar(0.75);
+        for (let v = 0; v < 2; v++) {
+          const o = e * 6 + v * 3;
+          col[o] += (c.r - col[o]) * k;
+          col[o + 1] += (c.g - col[o + 1]) * k;
+          col[o + 2] += (c.b - col[o + 2]) * k;
+        }
       }
-      const [a, b] = net.edges[p.e];
-      for (let k = 0; k < 3; k++) {
-        pos[i * 3 + k] = net.nodes[a * 3 + k] + (net.nodes[b * 3 + k] - net.nodes[a * 3 + k]) * p.t;
-      }
+      ln.geometry.attributes.color.needsUpdate = true;
+      (ln.material as THREE.LineBasicMaterial).opacity = 0.4 * fade;
     }
-    pulseGeo.current.attributes.position.needsUpdate = true;
   });
 
   return (
-    <group ref={outer}>
-      <group ref={inner} rotation={[0.25, -0.5, 0]}>
-        <lineSegments ref={linesRef} material={lineMat}>
+    <group ref={outer} scale={mobile ? 0.7 : 0.85}>
+      <group ref={inner}>
+        <lineSegments ref={lines}>
           <bufferGeometry>
-            <bufferAttribute attach="attributes-position" args={[net.linePos, 3]} />
+            <bufferAttribute attach="attributes-position" args={[linePos, 3]} />
+            <bufferAttribute attach="attributes-color" args={[lineCol, 3]} />
           </bufferGeometry>
+          <lineBasicMaterial vertexColors transparent opacity={0.55} depthWrite={false} />
         </lineSegments>
-        <points ref={nodesRef} material={nodeMat}>
-          <bufferGeometry>
-            <bufferAttribute attach="attributes-position" args={[net.nodes, 3]} />
-            <bufferAttribute attach="attributes-color" args={[net.colors, 3]} />
-          </bufferGeometry>
-        </points>
-        <points ref={pulsesRef} material={pulseMat} frustumCulled={false}>
-          <bufferGeometry ref={pulseGeo}>
-            <bufferAttribute attach="attributes-position" args={[pulsePos, 3]} />
-            <bufferAttribute attach="attributes-color" args={[pulseCol, 3]} />
-          </bufferGeometry>
-        </points>
+        {g.pos.map((p, i) => (
+          <sprite
+            key={i}
+            position={p}
+            scale={0.22}
+            ref={(el) => {
+              sprites.current[i] = el;
+            }}
+          >
+            <spriteMaterial map={textures[i]} color={BASE_NODE} transparent opacity={0.22} depthWrite={false} />
+          </sprite>
+        ))}
       </group>
     </group>
   );
 }
 
-/* when motion is still, render on demand: redraw on scroll / pointer only */
 function DemandInvalidator({ active }: { active: boolean }) {
   const invalidate = useThree((s) => s.invalidate);
   useEffect(() => {
@@ -248,11 +316,11 @@ export default function Scene() {
       <Canvas
         frameloop={still ? "demand" : "always"}
         dpr={mobile ? 1 : [1, 1.5]}
-        camera={{ position: [0, 0, mobile ? 9.5 : 7.5], fov: 50 }}
+        camera={{ position: [0, 0, mobile ? 10 : 9.5], fov: 45 }}
         gl={{ antialias: !mobile, alpha: true, powerPreference: "low-power" }}
       >
         <DemandInvalidator active={still} />
-        <Network mobile={mobile} still={still} />
+        <GraphViz key={`${mobile}-${still}`} mobile={mobile} still={still} />
       </Canvas>
     </div>
   );
