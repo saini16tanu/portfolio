@@ -24,7 +24,7 @@ function ProfileCard() {
       <div className="relative shrink-0">
         <div
           aria-hidden
-          className="pointer-events-none absolute -inset-2 rounded-full bg-lav/25 blur-md"
+          className="pointer-events-none absolute -inset-3 rounded-full bg-lav/25 blur-xl"
         />
         <Image
           src={profile.photo}
@@ -32,7 +32,7 @@ function ProfileCard() {
           width={140}
           height={140}
           sizes="140px"
-          className="relative h-[140px] w-[140px] rounded-full border-2 border-lav/50 object-cover ring-4 ring-lav/20"
+          className="relative h-[140px] w-[140px] rounded-full border border-lav/70 object-cover object-[50%_28%]"
           style={{ backgroundImage: "radial-gradient(circle at 50% 42%, rgb(140 47 85 / 0.75), rgb(60 22 42 / 0.6) 45%, #0c0a0e 80%)" }}
         />
       </div>
