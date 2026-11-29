@@ -1,6 +1,6 @@
 "use client";
 
-import { AnimatePresence, motion, useMotionValue } from "motion/react";
+import { AnimatePresence, motion, useMotionValue, useSpring } from "motion/react";
 import { useEffect, useRef, useState } from "react";
 import { useFinePointer, useStillMotion } from "@/lib/motion";
 
@@ -14,6 +14,10 @@ export default function Cursor() {
   const x = useMotionValue(-100);
   const y = useMotionValue(-100);
   const [mode, setMode] = useState<Mode>("hidden");
+  // invert blob: only over big headings (hero name h1 + section titles h2)
+  const [onHeading, setOnHeading] = useState(false);
+  const bx = useSpring(x, { stiffness: 350, damping: 32, mass: 0.5 });
+  const by = useSpring(y, { stiffness: 350, damping: 32, mass: 0.5 });
   const still = useStillMotion();
   const trail = useRef<HTMLDivElement>(null);
 
@@ -57,12 +61,16 @@ export default function Cursor() {
     const over = (e: PointerEvent) => {
       const t = e.target as Element | null;
       if (!t?.closest) return;
+      setOnHeading(Boolean(t.closest("h1, h2")));
       if (t.closest("input, textarea")) setMode("field");
       else if (t.closest("a, button, [role='button'], label, select")) setMode("link");
       else if (t.closest("p, h1, h2, h3, h4, li, td, code, figcaption")) setMode("text");
       else setMode("arrow");
     };
-    const leave = () => setMode("hidden");
+    const leave = () => {
+      setMode("hidden");
+      setOnHeading(false);
+    };
     window.addEventListener("pointermove", move, { passive: true });
     document.addEventListener("pointerover", over);
     root.addEventListener("pointerleave", leave);
@@ -81,6 +89,15 @@ export default function Cursor() {
   return (
     <>
       <div ref={trail} aria-hidden className="pointer-events-none fixed inset-0 z-[99]" />
+      {/* round blob that inverts heading colours under it (like the template cursor) */}
+      <motion.div
+        aria-hidden
+        className="pointer-events-none fixed left-0 top-0 z-[98] h-24 w-24 rounded-full bg-white mix-blend-difference"
+        style={{ x: bx, y: by, translateX: "-50%", translateY: "-50%" }}
+        initial={false}
+        animate={{ scale: onHeading && mode !== "hidden" ? 1 : 0 }}
+        transition={{ type: "spring", stiffness: 260, damping: 24 }}
+      />
       <motion.div aria-hidden className="pointer-events-none fixed left-0 top-0 z-[100]" style={{ x, y, opacity: visible ? 1 : 0 }}>
         <motion.svg
           width="22"
