@@ -8,6 +8,7 @@ import { opacity, background } from "./anim";
 import Nav from "./nav";
 import { cn } from "@/lib/utils";
 import { Logo } from "../icons";
+import HeaderActions from "./header-actions";
 import { Button } from "../ui/button";
 import { config } from "@/data/config";
 
@@ -54,6 +55,7 @@ const Header = ({ loader }: HeaderProps) => {
           <span className="font-medium tracking-tight">{config.author}</span>
         </Link>
 
+        <HeaderActions />
         <Button
           variant={"ghost"}
           onClick={() => setIsActive(!isActive)}

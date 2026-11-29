@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef } from "react";
+import { isSoundOn } from "@/lib/sound";
 
 export function useKeyboardSounds() {
   const audio = useRef<{
@@ -44,6 +45,7 @@ export function useKeyboardSounds() {
     };
   }, []);
   return useCallback((pressed: boolean) => {
+    if (!isSoundOn()) return; // header toggle: sound off → no key sounds anywhere
     const state = audio.current;
     if (!state) return;
     const play = () => {
