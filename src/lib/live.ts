@@ -1,5 +1,6 @@
 import { cacheLife } from "next/cache";
 import { prFallback, prCountFallback, solvedFallback } from "@/data/fallback";
+import { excludedOwners, MERGED_PRS_QUERY } from "@/data/portfolio";
 
 /* Live data, cached on the server and refreshed once a day (no redeploy needed).
    If a source fails, the last known values in src/data/fallback.ts are used. */
@@ -29,13 +30,16 @@ type GhSearch = {
   items: { number: number; title: string; html_url: string; repository_url: string; pull_request?: { merged_at?: string | null }; closed_at: string }[];
 };
 
+const excluded = new Set(excludedOwners.map((o) => o.toLowerCase()));
+
 export async function getMergedPRs() {
   "use cache";
   cacheLife({ stale: 3600, revalidate: ONE_DAY, expire: 30 * ONE_DAY });
   const token = process.env.GITHUB_TOKEN;
   let count = prCountFallback;
   const r = await safe(async () => {
-    const q = encodeURIComponent(`author:${HANDLES.github} is:pr is:merged`);
+    // the query already leaves out excludedOwners; the filter below is a second safety net
+    const q = encodeURIComponent(MERGED_PRS_QUERY);
     const j = await getJSON<GhSearch>(`https://api.github.com/search/issues?q=${q}&sort=created&order=desc&per_page=50`, {
       headers: {
         Accept: "application/vnd.github+json",
@@ -43,8 +47,7 @@ export async function getMergedPRs() {
         ...(token ? { Authorization: `Bearer ${token}` } : {}),
       },
     });
-    count = j.total_count;
-    return j.items
+    const list = j.items
       .map((i) => ({
         repo: i.repository_url.split("/repos/")[1],
         number: i.number,
@@ -52,10 +55,19 @@ export async function getMergedPRs() {
         url: i.html_url,
         date: (i.pull_request?.merged_at ?? i.closed_at).slice(0, 10),
       }))
-      .filter((p) => !p.repo.startsWith(`${HANDLES.github}/`)) // only contributions to other people's repos
+      .filter((p) => !excluded.has(p.repo.split("/")[0].toLowerCase()))
       .sort((a, b) => b.date.localeCompare(a.date) || b.number - a.number);
+    // all results fit on one page → count exactly what we kept; otherwise trust GitHub's total for the filtered query
+    count = j.total_count > j.items.length ? j.total_count : list.length;
+    return list;
   }, prFallback);
-  return { prs: r.data, live: r.live, count: r.live ? count : prCountFallback };
+  const prs = r.data.filter((p) => !excluded.has(p.repo.split("/")[0].toLowerCase()));
+  return {
+    prs,
+    live: r.live,
+    count: r.live ? count : prCountFallback,
+    repos: new Set(prs.map((p) => p.repo)).size,
+  };
 }
 export type MergedPRs = Awaited<ReturnType<typeof getMergedPRs>>;
 

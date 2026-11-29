@@ -133,7 +133,6 @@ export function CodingSection({ solved }: { solved: number }) {
 }
 
 export function OpenSourceSection({ prs, count }: { prs: MergedPRs; count: number }) {
-  const stdlib = prs.prs.filter((p) => p.repo === "stdlib-js/stdlib");
   return (
     <Panel id="open-source">
       <SectionHeader id="open-source" title="Open source" accent="source" desc={openSource.summary} className="static mb-14" />
@@ -144,6 +143,9 @@ export function OpenSourceSection({ prs, count }: { prs: MergedPRs; count: numbe
               <a href={MERGED_PRS_URL} target="_blank" rel="noopener noreferrer" className="link-u font-code text-foreground">
                 {count}+ merged PRs ↗
               </a>
+              <span className="font-code text-xs">
+                · {prs.repos} {prs.repos === 1 ? "repo" : "repos"}
+              </span>
               <LiveBadge live={prs.live} />
             </span>
             <a href={openSource.nowHref} target="_blank" rel="noopener noreferrer" className="link-u text-xs hover:text-foreground">
@@ -151,7 +153,7 @@ export function OpenSourceSection({ prs, count }: { prs: MergedPRs; count: numbe
             </a>
           </div>
           <ul>
-            {stdlib.map((pr) => (
+            {prs.prs.map((pr) => (
               <li key={pr.url} className="border-b border-border/70 last:border-0">
                 <a
                   href={pr.url}
@@ -163,7 +165,7 @@ export function OpenSourceSection({ prs, count }: { prs: MergedPRs; count: numbe
                   <span className="min-w-0 flex-1 text-sm leading-snug text-foreground/85">
                     {pr.title.replace(/`/g, "")}
                     <span className="mt-1 block font-code text-[11px] text-muted-foreground">
-                      #{pr.number} · merged {pr.date}
+                      {pr.repo} #{pr.number} · merged {pr.date}
                     </span>
                   </span>
                   <ArrowUpRight size={15} className="mt-0.5 shrink-0 text-muted-foreground transition-colors group-hover:text-peach" />

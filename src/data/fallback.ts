@@ -10,8 +10,8 @@ export const prFallback = [
   { repo: "stdlib-js/stdlib", number: 16860, title: "docs: show complex return value in one line in `math/base/special/cceiln` README", url: "https://github.com/stdlib-js/stdlib/pull/16860", date: "2026-11-27" },
 ];
 
-/** Last known merged-PR count (all repos, merged only). */
-export const prCountFallback = 13;
+/** Last known count of real open-source merged PRs (excludedOwners left out). */
+export const prCountFallback = 10;
 
 /** Last known solved counts; only their sum is ever shown. */
 export const solvedFallback = { leetcode: 178, codeforces: 40, codechef: 55 };

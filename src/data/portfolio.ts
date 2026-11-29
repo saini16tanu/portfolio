@@ -2,7 +2,14 @@
 export const solvedLabel = (live: number) => (live >= 280 ? Math.floor(live / 10) * 10 : 275);
 /** Merged PRs (all repos): rounded down to the nearest 5 (13 → "10+"). */
 export const prLabel = (live: number) => Math.floor(live / 5) * 5;
-export const MERGED_PRS_URL = "https://github.com/search?q=author%3Asaini16tanu+is%3Apr+is%3Amerged&type=pullrequests";
+/**
+ * PRs to repos owned by these accounts are never shown or counted
+ * (college assignment repos and my own repos). Add or remove names here.
+ */
+export const excludedOwners = ["anjalimishra-0007", "vikas0799", "saini16tanu"];
+/** GitHub search for my real open-source PRs (merged, excluded owners left out). */
+export const MERGED_PRS_QUERY = `author:saini16tanu is:pr is:merged ${excludedOwners.map((o) => `-user:${o}`).join(" ")}`;
+export const MERGED_PRS_URL = `https://github.com/search?q=${encodeURIComponent(MERGED_PRS_QUERY)}&type=pullrequests`;
 
 /**
  * All site content lives here. Edit text, links and lists in this file;
