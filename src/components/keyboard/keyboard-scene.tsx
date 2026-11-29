@@ -98,11 +98,15 @@ export default function KeyboardScene({ maxDpr }: { maxDpr: number }) {
         if (event.pointerType === "mouse") input.press("hover", event.nodeId);
         break;
       case "hoverExit": input.release("hover", event.nodeId); break;
-      case "pointerDown": input.press(pointer, event.nodeId); break;
+      case "pointerDown": {
+        const alreadyHeld = heldKeys.current.some((held) => held.nodeId === event.nodeId);
+        if (input.press(pointer, event.nodeId) && alreadyHeld) playSound(true);
+        break;
+      }
       case "pointerUp":
       case "pointerCancel": input.release(pointer); break;
     }
-  }, [input]);
+  }, [input, playSound]);
   const onLoad = useCallback(() => {
     if (failed.current) return;
     setLoadVersion((version) => version + 1);
@@ -151,7 +155,10 @@ export default function KeyboardScene({ maxDpr }: { maxDpr: number }) {
     const down = (event: KeyboardEvent) => {
       if (event.defaultPrevented || event.repeat || event.ctrlKey || event.metaKey || event.altKey || isTypingTarget(event.target)) return;
       const key = input.shortcuts.get(event.code);
-      if (key) input.press(`key:${event.code}`, key.nodeId);
+      if (key) {
+        const alreadyHeld = heldKeys.current.includes(key);
+        if (input.press(`key:${event.code}`, key.nodeId) && alreadyHeld) playSound(true);
+      }
     };
     const up = (event: KeyboardEvent) => input.release(`key:${event.code}`);
     const release = () => input.releaseAll();
@@ -167,7 +174,7 @@ export default function KeyboardScene({ maxDpr }: { maxDpr: number }) {
       document.removeEventListener("visibilitychange", visibility);
       release();
     };
-  }, [input]);
+  }, [input, playSound]);
 
   return (
     <>
