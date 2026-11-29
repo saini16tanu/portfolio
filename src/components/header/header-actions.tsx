@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { Volume2, VolumeX } from "lucide-react";
 import { setSoundOn, useSoundOn } from "@/lib/sound";
 
@@ -9,16 +8,18 @@ export default function HeaderActions() {
   const sound = useSoundOn();
   return (
     <div className="ml-auto mr-4 flex items-center gap-2">
-      <Link
-        href="/#contact"
-        className="hidden items-center gap-2 rounded-full border border-border px-3 py-1 text-xs text-foreground/85 transition-colors hover:border-lav/60 hover:text-foreground sm:flex"
+      {/* a button, not a link: the header styles pin every <a> to the left */}
+      <button
+        type="button"
+        onClick={() => document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" })}
+        className="hidden items-center gap-2 rounded-full border border-border px-3 py-1 text-xs normal-case text-foreground/85 transition-colors hover:border-lav/60 hover:text-foreground sm:flex"
       >
         <span className="relative inline-flex h-2 w-2">
           <span className="absolute inset-0 rounded-full bg-lav/60 motion-safe:animate-ping" />
           <span className="relative h-2 w-2 rounded-full bg-lav" />
         </span>
         Open to internships
-      </Link>
+      </button>
       <button
         type="button"
         onClick={() => setSoundOn(!sound)}
