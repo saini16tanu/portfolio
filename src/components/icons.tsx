@@ -26,20 +26,19 @@ export function LeetCodeIcon({ size = 18, ...p }: P) {
   );
 }
 
-/** Logo: bold "TS" in a lavender → peach gradient on a dark rounded square. */
+/** Logo: a small lavender keycap with a peach cat paw print (matches the 3D keyboard + bongo cat). */
 export function Logo({ size = 28 }: { size?: number }) {
   return (
     <svg viewBox="0 0 64 64" width={size} height={size} aria-hidden>
-      <defs>
-        <linearGradient id="ts-g" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#b9a6ff" />
-          <stop offset="1" stopColor="#ffb59e" />
-        </linearGradient>
-      </defs>
-      <rect width="64" height="64" rx="14" fill="#141117" stroke="#2a2230" />
-      <text x="32" y="45" textAnchor="middle" fontFamily="Arial Black, Helvetica Neue, Arial, sans-serif" fontWeight="900" fontSize="38" letterSpacing="-2" fill="url(#ts-g)">
-        TS
-      </text>
+      <rect x="3" y="6" width="58" height="55" rx="14" fill="#6f5fc0" />
+      <rect x="3" y="3" width="58" height="50" rx="14" fill="#b9a6ff" />
+      <g fill="#ffb59e" stroke="#4a2c3d" strokeWidth="1.6">
+        <ellipse cx="32" cy="35" rx="11" ry="9" />
+        <circle cx="18.5" cy="24" r="4.6" />
+        <circle cx="26.5" cy="16.5" r="4.6" />
+        <circle cx="37.5" cy="16.5" r="4.6" />
+        <circle cx="45.5" cy="24" r="4.6" />
+      </g>
     </svg>
   );
 }

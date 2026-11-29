@@ -53,3 +53,20 @@ export function TsLogo({ size }: { size: number }) {
     </div>
   );
 }
+
+/** Keycap + paw logo for ImageResponse (same as the favicon). */
+export function PawKeyLogo({ size }: { size: number }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 64 64">
+      <rect x="3" y="6" width="58" height="55" rx="14" fill="#6f5fc0" />
+      <rect x="3" y="3" width="58" height="50" rx="14" fill="#b9a6ff" />
+      <g fill="#ffb59e" stroke="#4a2c3d" strokeWidth="1.6">
+        <ellipse cx="32" cy="35" rx="11" ry="9" />
+        <circle cx="18.5" cy="24" r="4.6" />
+        <circle cx="26.5" cy="16.5" r="4.6" />
+        <circle cx="37.5" cy="16.5" r="4.6" />
+        <circle cx="45.5" cy="24" r="4.6" />
+      </g>
+    </svg>
+  );
+}
