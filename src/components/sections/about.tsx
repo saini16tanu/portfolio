@@ -25,19 +25,25 @@ function Panel({ id, children }: { id: string; children: React.ReactNode }) {
   );
 }
 
-/** Small profile card: photo (~136px, lavender border) + short details. Photo sits above the text on mobile. */
+/** Small profile card: circular 140px photo with a soft lavender ring/glow + short details. Photo sits above the text on mobile. */
 function ProfileCard() {
   return (
     <Card className="mx-auto flex max-w-[640px] flex-col items-center gap-5 p-5 text-center sm:flex-row sm:text-left">
-      <Image
-        src={profile.photo}
-        alt="Tanu Saini"
-        width={140}
-        height={140}
-        sizes="140px"
-        className="h-auto w-full max-w-[140px] shrink-0 rounded-2xl border border-lav/50"
-        style={{ backgroundImage: "radial-gradient(circle at 50% 42%, rgb(140 47 85 / 0.75), rgb(60 22 42 / 0.6) 45%, #0c0a0e 80%)" }}
-      />
+      <div className="relative shrink-0">
+        <div
+          aria-hidden
+          className="pointer-events-none absolute -inset-2 rounded-full bg-lav/25 blur-md"
+        />
+        <Image
+          src={profile.photo}
+          alt="Tanu Saini"
+          width={140}
+          height={140}
+          sizes="140px"
+          className="relative h-[140px] w-[140px] rounded-full border-2 border-lav/50 object-cover ring-4 ring-lav/20"
+          style={{ backgroundImage: "radial-gradient(circle at 50% 42%, rgb(140 47 85 / 0.75), rgb(60 22 42 / 0.6) 45%, #0c0a0e 80%)" }}
+        />
+      </div>
       <div className="space-y-1.5">
         <p className="text-lg font-semibold text-foreground">Tanu Saini</p>
         <p className="text-sm text-muted-foreground">B.Tech CSE (AI &amp; ML) · Mirai School of Technology</p>
