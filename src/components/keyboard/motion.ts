@@ -7,6 +7,9 @@ import type { KeyboardScene } from "./scene";
 export type KeyboardSection = "hero" | "skills" | "projects" | "contact";
 // `section` is the keyboard pose. "projects" = tucked away (shrunk to nothing), used from
 // Experience through About / Coding / Open Source so the keyboard never covers headings or cards.
+/** Keyboard pose in which the bongo cat is shown (keyboard beside the contact form, clear of text). */
+const CAT_POSE: KeyboardSection = "contact";
+
 const SCROLL_SECTIONS = [
   { id: "skills", section: "skills", previous: "hero", threshold: 0.5 },
   { id: "experience", section: "projects", previous: "skills", threshold: 0.85 },
@@ -40,6 +43,7 @@ export function createKeyboardMotion(
     return api.setNodeTransform(id, patch);
   };
   let section: KeyboardSection = "hero";
+  const catFrame = { value: 0 };
   let disposed = false;
   let revealed = false;
   const position = vector([0, 0, 0]);
@@ -88,7 +92,8 @@ export function createKeyboardMotion(
         y: centerY + up * Math.sqrt(2 / 3),
         z: centerZ + right / Math.sqrt(2) - up / Math.sqrt(6),
       },
-      rotation: section === "projects" || (mobile && section === "contact")
+      // the cat pose uses the template's cat-facing angle so the flat cat artwork is seen front-on
+      rotation: section === "projects" || section === CAT_POSE
         ? { x: Math.PI, y: Math.PI / 3, z: Math.PI }
         : { x: 0, y: section === "skills" ? (mobile ? Math.PI / 6 : Math.PI / 12) : 0, z: 0 },
       scale: { x: size, y: size, z: size },
@@ -118,12 +123,30 @@ export function createKeyboardMotion(
         onUpdate: applyPose,
       }));
     }
-    // Key animations start shortly after the board settles.
-    const keyDelay = 0.8;
+    // Legacy manageAnimations waits for the cat, then another 600ms for keys.
+    // The cat sits on the keyboard where it is visible beside the contact form; it hides with the keyboard elsewhere.
+    const catDelay = next === CAT_POSE ? 0.3 : 0.2;
+    pending.push(gsap.delayedCall(catDelay, () => {
+      if (disposed || section !== next) return;
+      api.setNodeVisible(scene.catId, next === CAT_POSE);
+      catFrame.value = 0;
+      let displayedFrame = -1;
+      const showFrame = () => {
+        const frame = Math.floor(catFrame.value) % 2;
+        if (frame === displayedFrame) return;
+        displayedFrame = frame;
+        scene.frameIds.forEach((id, index) => api.setNodeVisible(id, next === CAT_POSE && index === frame));
+      };
+      showFrame();
+      if (next === CAT_POSE) loops.push(gsap.to(catFrame, {
+        value: 2, duration: 0.2, repeat: -1, ease: "none", onUpdate: showFrame,
+      }));
+    }));
+    const keyDelay = catDelay + 0.6;
     pending.push(gsap.delayedCall(keyDelay, () => {
       if (disposed || section !== next) return;
       kill(keyTweens);
-      if (next === "contact") {
+      if (next === "contact" && next !== CAT_POSE) {
         // The normalized mesh is already upright; retain only the teardown yaw.
         sectionTweens[1]?.kill();
         loops.push(gsap.fromTo(rotation, { x: 0, y: 0, z: 0 }, {
@@ -214,7 +237,8 @@ export function createKeyboardMotion(
       triggers.forEach((t) => t.kill());
       window.removeEventListener("resize", resize);
       document.removeEventListener("visibilitychange", onVisibility);
-      [scene.boardId, scene.spinId, scene.revealId, ...scene.keys.map((key) => key.motionId), scene.labelsId].forEach((id) => api.clearNodeOverrides(id));
+      [scene.boardId, scene.spinId, scene.revealId, ...scene.keys.map((key) => key.motionId), ...scene.frameIds, scene.labelsId].forEach((id) => api.clearNodeOverrides(id));
+      api.setNodeVisible(scene.catId, false);
       api.clearNodeOverrides(scene.counterId);
     },
   };

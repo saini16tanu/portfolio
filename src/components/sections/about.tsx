@@ -1,15 +1,20 @@
 "use client";
 
-import { motion, useMotionValue, useSpring } from "motion/react";
 import { ArrowUpRight, GitMerge } from "lucide-react";
 import Image from "next/image";
-import { useRef } from "react";
-import { about, MERGED_PRS_URL, openSource, profile, socials, stats } from "@/data/portfolio";
+import { about, MERGED_PRS_URL, openSource, profile, stats } from "@/data/portfolio";
 import type { MergedPRs } from "@/lib/live";
-import { LeetCodeIcon } from "../icons";
+import { siCodechef, siCodeforces, siLeetcode } from "simple-icons";
 import { Card, CountUp, LiveBadge, Reveal } from "../kit";
 import SectionWrapper from "../ui/section-wrapper";
 import { SectionHeader } from "./section-header";
+
+/** Every platform the live "problems solved" total adds up (see src/lib/live.ts). */
+const PLATFORMS = [
+  { name: "LeetCode", href: "https://leetcode.com/u/Sai_nu/", icon: siLeetcode },
+  { name: "Codeforces", href: "https://codeforces.com/profile/saini16tanu", icon: siCodeforces },
+  { name: "CodeChef", href: "https://www.codechef.com/users/cast_image_24", icon: siCodechef },
+];
 
 /** Solid background + centred column, so the 3D scene never shows behind the text. */
 function Panel({ id, children }: { id: string; children: React.ReactNode }) {
@@ -20,46 +25,29 @@ function Panel({ id, children }: { id: string; children: React.ReactNode }) {
   );
 }
 
-/** Photo on a wine → dark backdrop; gentle zoom + tilt toward the mouse on hover. */
-function Photo() {
-  const ref = useRef<HTMLDivElement>(null);
-  const rx = useMotionValue(0);
-  const ry = useMotionValue(0);
-  const s = useMotionValue(1);
-  const srx = useSpring(rx, { stiffness: 160, damping: 18 });
-  const sry = useSpring(ry, { stiffness: 160, damping: 18 });
-  const ss = useSpring(s, { stiffness: 200, damping: 22 });
+/** Small profile card: photo (~136px, lavender border) + short details. Photo sits above the text on mobile. */
+function ProfileCard() {
   return (
-    <div className="mx-auto w-full max-w-[240px] [perspective:900px]">
-      <motion.div
-        ref={ref}
-        onPointerMove={(e) => {
-          const r = ref.current?.getBoundingClientRect();
-          if (!r) return;
-          ry.set(((e.clientX - r.left) / r.width - 0.5) * 10);
-          rx.set(-((e.clientY - r.top) / r.height - 0.5) * 10);
-          s.set(1.03);
-        }}
-        onPointerLeave={() => {
-          rx.set(0);
-          ry.set(0);
-          s.set(1);
-        }}
-        style={{
-          rotateX: srx,
-          rotateY: sry,
-          scale: ss,
-          backgroundImage:
-            "radial-gradient(circle at 50% 42%, rgb(140 47 85 / 0.75), rgb(60 22 42 / 0.6) 45%, #0c0a0e 80%), radial-gradient(circle at 80% 15%, rgb(185 166 255 / 0.25), transparent 50%)",
-        }}
-        className="relative aspect-square overflow-hidden rounded-2xl border border-lav/40 bg-background"
+    <Card className="mx-auto flex max-w-2xl flex-col items-center gap-5 p-5 text-center sm:flex-row sm:items-center sm:text-left">
+      <div
+        className="relative h-[136px] w-[136px] shrink-0 overflow-hidden rounded-2xl border border-lav/50"
+        style={{ backgroundImage: "radial-gradient(circle at 50% 42%, rgb(140 47 85 / 0.75), rgb(60 22 42 / 0.6) 45%, #0c0a0e 80%)" }}
       >
-        <Image src={profile.photo} alt="Tanu Saini" fill sizes="240px" className="object-cover" />
-      </motion.div>
-      <p className="mt-4 text-center font-code text-xs text-muted-foreground">
-        <span className="text-lav">tanu@portfolio</span>:~$ <span className="cursor-caret">▍</span>
-      </p>
-    </div>
+        <Image src={profile.photo} alt="Tanu Saini" fill sizes="136px" className="object-cover transition-transform duration-500 ease-out hover:scale-105" />
+      </div>
+      <div className="space-y-1.5">
+        <p className="text-lg font-semibold text-foreground">{profile.name}</p>
+        <p className="text-sm text-muted-foreground">B.Tech CSE (AI &amp; ML), Mirai School of Technology</p>
+        <p className="text-sm text-muted-foreground">{profile.location}</p>
+        <p className="flex items-center justify-center gap-2 text-sm text-foreground/85 sm:justify-start">
+          <span className="relative inline-flex h-2 w-2">
+            <span className="absolute inset-0 rounded-full bg-lav/60 motion-safe:animate-ping" />
+            <span className="relative h-2 w-2 rounded-full bg-lav" />
+          </span>
+          {profile.availability}
+        </p>
+      </div>
+    </Card>
   );
 }
 
@@ -68,18 +56,16 @@ const fill = (t: string, solved: number, prs: number) => t.replace("{solved}", S
 export function AboutSection({ solved, prs }: { solved: number; prs: number }) {
   return (
     <Panel id="about">
-      <SectionHeader id="about" title="About me" accent="me" desc={profile.location} className="static mb-14" />
-      <div className="grid items-center gap-10 md:grid-cols-[240px_1fr]">
-        <Reveal>
-          <Photo />
-        </Reveal>
-        <div className="space-y-4 text-base leading-relaxed text-foreground/85 md:text-lg">
-          {about.map((p, i) => (
-            <Reveal key={i} delay={i * 0.06}>
-              <p>{fill(p, solved, prs)}</p>
-            </Reveal>
-          ))}
-        </div>
+      <SectionHeader id="about" title="About me" accent="me" className="static mb-14" />
+      <Reveal>
+        <ProfileCard />
+      </Reveal>
+      <div className="mx-auto mt-10 max-w-3xl space-y-4 text-base leading-relaxed text-foreground/85 md:text-lg">
+        {about.map((p, i) => (
+          <Reveal key={i} delay={i * 0.06}>
+            <p>{fill(p, solved, prs)}</p>
+          </Reveal>
+        ))}
       </div>
       <Reveal delay={0.1} className="mt-14">
         <div className="grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-border bg-border md:grid-cols-4">
@@ -123,14 +109,23 @@ export function CodingSection({ solved }: { solved: number }) {
             <CountUp value={solved} duration={1.8} />+
           </p>
           <p className="mt-3 text-base text-muted-foreground">problems solved across coding platforms, mostly in C++</p>
-          <a
-            href={socials.leetcode}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="mt-6 inline-flex items-center gap-2 rounded-full border border-border px-4 py-2 text-sm transition-colors hover:border-peach/60 hover:text-peach"
-          >
-            <LeetCodeIcon size={16} className="text-peach" /> LeetCode profile <ArrowUpRight size={14} />
-          </a>
+          <ul className="mt-6 flex flex-wrap justify-center gap-2">
+            {PLATFORMS.map((pl) => (
+              <li key={pl.name}>
+                <a
+                  href={pl.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 rounded-full border border-border px-4 py-2 text-sm transition-colors hover:border-lav/60 hover:text-lav"
+                >
+                  <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden>
+                    <path d={pl.icon.path} />
+                  </svg>
+                  {pl.name} <ArrowUpRight size={13} />
+                </a>
+              </li>
+            ))}
+          </ul>
         </Card>
       </Reveal>
     </Panel>
