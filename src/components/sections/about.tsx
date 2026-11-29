@@ -4,17 +4,9 @@ import { ArrowUpRight, GitMerge } from "lucide-react";
 import Image from "next/image";
 import { about, MERGED_PRS_URL, openSource, profile, stats } from "@/data/portfolio";
 import type { MergedPRs } from "@/lib/live";
-import { siCodechef, siCodeforces, siLeetcode } from "simple-icons";
 import { Card, CountUp, LiveBadge, Reveal } from "../kit";
 import SectionWrapper from "../ui/section-wrapper";
 import { SectionHeader } from "./section-header";
-
-/** Every platform the live "problems solved" total adds up (see src/lib/live.ts). */
-const PLATFORMS = [
-  { name: "LeetCode", href: "https://leetcode.com/u/Sai_nu/", icon: siLeetcode },
-  { name: "Codeforces", href: "https://codeforces.com/profile/saini16tanu", icon: siCodeforces },
-  { name: "CodeChef", href: "https://www.codechef.com/users/cast_image_24", icon: siCodechef },
-];
 
 /** Solid background + centred column, so the 3D scene never shows behind the text. */
 function Panel({ id, children }: { id: string; children: React.ReactNode }) {
@@ -112,23 +104,7 @@ export function CodingSection({ solved }: { solved: number }) {
             <CountUp value={solved} duration={1.8} />+
           </p>
           <p className="mt-3 text-base text-muted-foreground">problems solved across coding platforms, mostly in C++</p>
-          <ul className="mt-6 flex flex-wrap justify-center gap-2">
-            {PLATFORMS.map((pl) => (
-              <li key={pl.name}>
-                <a
-                  href={pl.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-full border border-border px-4 py-2 text-sm transition-colors hover:border-lav/60 hover:text-lav"
-                >
-                  <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden>
-                    <path d={pl.icon.path} />
-                  </svg>
-                  {pl.name} <ArrowUpRight size={13} />
-                </a>
-              </li>
-            ))}
-          </ul>
+          <p className="mt-4 text-sm text-muted-foreground">LeetCode · Codeforces · CodeChef</p>
         </Card>
       </Reveal>
     </Panel>
