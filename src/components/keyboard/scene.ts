@@ -101,14 +101,14 @@ export function createKeyboardScene(skills: readonly KeyboardSkill[], columns = 
   // Resting case + keycaps span y=0 through keyY + keyTop. Text and cat are excluded.
   const keyboardCenterY = (KIT.keyY + KIT.keyTop) / 2;
   const layout = group("Keyboard layout", spinId, [0, -keyboardCenterY * fit, 0], [fit, fit, fit]);
-  const caseMaterial = material("Case", { color: "#1d1722", roughness: 0.6 });
+  const caseMaterial = material("Case", { color: "#171819", roughness: 0.64 });
   const counterId = group("Left side counter", layout);
   doc.nodes[counterId].visible = false;
   const outerX = innerX + KIT.halfW - KIT.cutX;
   const outerZ = innerZ + KIT.halfD - KIT.cutZ;
   const counter = addCounterModel(doc, counterId, [-outerX - 0.003, 0.36, -0.3]);
   const well = createKeyWell(outerX, outerZ, (cols - 1) * KIT.pitch + 1, (rows - 1) * KIT.pitch + 1);
-  const plateMaterial = material("Recessed switch plate", { color: "#0f0c12", roughness: 0.82 });
+  const plateMaterial = material("Recessed switch plate", { color: "#101213", roughness: 0.82 });
   for (const [name, geometry, materialId, x] of [
     ["Case left edge", well.edge, caseMaterial, 0],
     ["Case top rim", well.shelf, caseMaterial, well.shelfCenter],
@@ -124,7 +124,7 @@ export function createKeyboardScene(skills: readonly KeyboardSkill[], columns = 
   }
   const labelsId = group("Skill labels", layout, [-outerX + KIT.pitch / 2, 1.15, -outerZ - 0.7]);
   doc.nodes[labelsId].visible = false;
-  const textMaterial = material("Skill text", { color: "#efeaf2", roughness: 0.8 });
+  const textMaterial = material("Skill text", { color: "#ffffff", roughness: 0.8 });
   const label = (title: string, description: string) => {
     const id = group(`Label ${title}`, labelsId);
     doc.nodes[id].visible = false;

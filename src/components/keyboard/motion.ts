@@ -5,15 +5,10 @@ import type { ChibiSceneApi, Vec3 } from "@chibi3d/runtime";
 import type { KeyboardScene } from "./scene";
 
 export type KeyboardSection = "hero" | "skills" | "projects" | "contact";
-// `section` is the keyboard pose. "projects" = tucked away (shrunk to nothing), used from
-// Experience through About / Coding / Open Source so the keyboard never covers headings or cards.
-/** Keyboard pose in which the bongo cat is shown (keyboard beside the contact form, clear of text). */
-const CAT_POSE: KeyboardSection = "contact";
-
 const SCROLL_SECTIONS = [
-  { id: "skills", section: "skills", previous: "hero", threshold: 0.5 },
-  { id: "experience", section: "projects", previous: "skills", threshold: 0.85 },
-  { id: "contact", section: "contact", previous: "projects", threshold: 0.3 },
+  { id: "skills", previous: "hero", threshold: 0.5 },
+  { id: "projects", previous: "skills", threshold: 0.7 },
+  { id: "contact", previous: "projects", threshold: 0.3 },
 ] as const;
 
 type Vector = { x: number; y: number; z: number };
@@ -43,7 +38,6 @@ export function createKeyboardMotion(
     return api.setNodeTransform(id, patch);
   };
   let section: KeyboardSection = "hero";
-  const catFrame = { value: 0 };
   let disposed = false;
   let revealed = false;
   const position = vector([0, 0, 0]);
@@ -55,6 +49,7 @@ export function createKeyboardMotion(
   const applyKey = (index: number) => {
     setTransform(scene.keys[index].motionId, { position: [0, keyOffsets[index].y + keyRevealOffsets[index].y, 0] });
   };
+  const catFrame = { value: 0 };
   const sectionTweens: gsap.core.Tween[] = [];
   const loops: gsap.core.Tween[] = [];
   const revealTweens: gsap.core.Tween[] = [];
@@ -82,8 +77,8 @@ export function createKeyboardMotion(
     const mobile = window.innerWidth < 768;
     const fit = Math.min(1, window.innerWidth / window.innerHeight * 1.05);
     const [centerX, centerY, centerZ] = scene.document.camera.target;
-    const size = section === "projects" ? 0.001 : fit * (section === "hero" ? 0.8 : section === "contact" ? 0.75 : section === "skills" ? (mobile ? 0.88 : 1.05) : 0.95);
-    const right = !mobile && section === "hero" ? 2.5 : !mobile && (section === "contact" || section === "projects") ? 3.8 : 0;
+    const size = fit * (section === "hero" ? 0.8 : section === "contact" ? 0.75 : section === "skills" ? (mobile ? 0.88 : 1.05) : 0.95);
+    const right = !mobile && section === "hero" ? 2.5 : !mobile && section === "contact" ? 3.8 : 0;
     const up = mobile && section === "hero" ? -1.8 : section === "contact" ? -0.8 : 0;
     return {
       // The placement origin is the keyboard's geometry center, independent of its labels.
@@ -92,8 +87,7 @@ export function createKeyboardMotion(
         y: centerY + up * Math.sqrt(2 / 3),
         z: centerZ + right / Math.sqrt(2) - up / Math.sqrt(6),
       },
-      // the cat pose uses the template's cat-facing angle so the flat cat artwork is seen front-on
-      rotation: section === "projects" || section === CAT_POSE
+      rotation: section === "projects" || (mobile && section === "contact")
         ? { x: Math.PI, y: Math.PI / 3, z: Math.PI }
         : { x: 0, y: section === "skills" ? (mobile ? Math.PI / 6 : Math.PI / 12) : 0, z: 0 },
       scale: { x: size, y: size, z: size },
@@ -124,29 +118,27 @@ export function createKeyboardMotion(
       }));
     }
     // Legacy manageAnimations waits for the cat, then another 600ms for keys.
-    // The cat sits on the keyboard where it is visible beside the contact form; it hides with the keyboard elsewhere.
-    const catDelay = next === CAT_POSE ? 0.3 : 0.2;
+    const catDelay = next === "projects" ? 0.3 : 0.2;
     pending.push(gsap.delayedCall(catDelay, () => {
       if (disposed || section !== next) return;
-      api.setNodeVisible(scene.catId, next === CAT_POSE);
+      api.setNodeVisible(scene.catId, next === "projects");
       catFrame.value = 0;
       let displayedFrame = -1;
       const showFrame = () => {
         const frame = Math.floor(catFrame.value) % 2;
         if (frame === displayedFrame) return;
         displayedFrame = frame;
-        scene.frameIds.forEach((id, index) => api.setNodeVisible(id, next === CAT_POSE && index === frame));
+        scene.frameIds.forEach((id, index) => api.setNodeVisible(id, next === "projects" && index === frame));
       };
       showFrame();
-      if (next === CAT_POSE) loops.push(gsap.to(catFrame, {
+      if (next === "projects") loops.push(gsap.to(catFrame, {
         value: 2, duration: 0.2, repeat: -1, ease: "none", onUpdate: showFrame,
       }));
     }));
-    const keyDelay = catDelay + 0.6;
-    pending.push(gsap.delayedCall(keyDelay, () => {
+    pending.push(gsap.delayedCall(catDelay + 0.6, () => {
       if (disposed || section !== next) return;
       kill(keyTweens);
-      if (next === "contact" && next !== CAT_POSE) {
+      if (next === "contact") {
         // The normalized mesh is already upright; retain only the teardown yaw.
         sectionTweens[1]?.kill();
         loops.push(gsap.fromTo(rotation, { x: 0, y: 0, z: 0 }, {
@@ -179,17 +171,17 @@ export function createKeyboardMotion(
   };
   const syncSection = () => {
     let next: KeyboardSection = "hero";
-    for (const { id, section: pose, threshold } of SCROLL_SECTIONS) {
-      if ((document.getElementById(id)?.getBoundingClientRect().top ?? Infinity) <= window.innerHeight * threshold) next = pose;
+    for (const { id, threshold } of SCROLL_SECTIONS) {
+      if ((document.getElementById(id)?.getBoundingClientRect().top ?? Infinity) <= window.innerHeight * threshold) next = id;
     }
     return next;
   };
   const triggers = SCROLL_SECTIONS
     .filter(({ id }) => document.getElementById(id))
-    .map(({ id, section: pose, previous, threshold }) => ScrollTrigger.create({
+    .map(({ id, previous, threshold }) => ScrollTrigger.create({
       trigger: `#${id}`,
       start: `top ${threshold * 100}%`,
-      onEnter: () => { if (revealed) applySection(pose); },
+      onEnter: () => { if (revealed) applySection(id); },
       onLeaveBack: () => { if (revealed) applySection(previous); },
     }));
   if (document.getElementById("skills")) triggers.push(ScrollTrigger.create({
@@ -238,8 +230,8 @@ export function createKeyboardMotion(
       window.removeEventListener("resize", resize);
       document.removeEventListener("visibilitychange", onVisibility);
       [scene.boardId, scene.spinId, scene.revealId, ...scene.keys.map((key) => key.motionId), ...scene.frameIds, scene.labelsId].forEach((id) => api.clearNodeOverrides(id));
-      api.setNodeVisible(scene.catId, false);
       api.clearNodeOverrides(scene.counterId);
+      api.setNodeVisible(scene.catId, false);
     },
   };
 }

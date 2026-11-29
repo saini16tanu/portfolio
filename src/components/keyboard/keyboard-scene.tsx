@@ -32,7 +32,6 @@ export default function KeyboardScene({ maxDpr }: { maxDpr: number }) {
   const ready = loadVersion > 0;
   const [section, setSection] = useState<KeyboardSection>("hero");
   const [selected, setSelected] = useState<KeyboardSkill | null>(null);
-  // 20 skills → 4 even rows of 5
   const playSound = useKeyboardSounds();
   const scene = useMemo(() => createKeyboardScene(Object.values(SKILLS).map((skill) => ({
     ...skill, icon: skill.keyboardIcon ?? skill.icon,
@@ -177,7 +176,7 @@ export default function KeyboardScene({ maxDpr }: { maxDpr: number }) {
         environment={environment}
         resolveAsset={resolveKeyboardAsset}
         api={api}
-        style={{ ...SCENE_STYLE, opacity: section === "projects" ? 0 : 1, transition: "opacity 0.6s ease" }}
+        style={SCENE_STYLE}
         dpr={dpr}
         transparent
         orbit={false}
@@ -190,6 +189,7 @@ export default function KeyboardScene({ maxDpr }: { maxDpr: number }) {
       />
       {section === "skills" && ready && (
         <div className="pointer-events-none fixed inset-x-4 bottom-8 z-20 text-center text-foreground">
+          <p className="sr-only">{available ? `${total.toLocaleString("en-US")} keyboard presses by all visitors` : "Shared keyboard count unavailable"}</p>
           <div aria-live="polite" className="sr-only">
             <p className="text-xl font-semibold">{selected?.label ?? "Explore my skills"}</p>
             <p className="mt-1 text-sm text-muted-foreground">
