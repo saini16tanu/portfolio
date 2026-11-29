@@ -24,11 +24,6 @@ function Footer() {
           ))}
         </nav>
       </div>
-      <p className="text-center text-[11px] text-muted-foreground/80">
-        <a href="https://github.com/Naresh-Khatri/3d-portfolio" target="_blank" rel="noopener noreferrer" className="underline-offset-2 hover:text-foreground hover:underline">
-          {"3D keyboard based on Naresh Khatri's portfolio · rendered with Chibi"}
-        </a>
-      </p>
     </footer>
   );
 }

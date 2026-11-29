@@ -29,4 +29,4 @@ Regenerate keycap logos and project covers: `node scripts/make-assets.mjs`.
 
 ## Credits
 
-The 3D keyboard and site layout are based on an open-source 3D portfolio template, used under the MIT License (see `LICENSE`; the credit is also in the site footer).
+3D keyboard and layout based on Naresh Khatri's open-source portfolio (github.com/Naresh-Khatri/3d-portfolio, MIT License), rendered with Chibi.
