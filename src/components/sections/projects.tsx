@@ -20,8 +20,8 @@ import ProjectCover from "../covers";
 
 const ProjectsSection = () => {
   return (
-    <SectionWrapper id="projects" className="pointer-events-auto relative z-10 bg-background"><div className="max-w-6xl mx-auto px-4 py-24">
-      <SectionHeader id="projects" title="My projects" accent="projects" desc="Things I have built, best first. Click a card for details." className="static mb-14" />
+    <SectionWrapper id="projects" className="max-w-7xl mx-auto md:min-h-[130vh] px-4"><div>
+      <SectionHeader id="projects" title="My projects" accent="projects" />
       <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
         {projects.map((project) => (
           <ProjectCard key={project.id} project={project} />
