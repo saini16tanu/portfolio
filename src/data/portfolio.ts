@@ -81,7 +81,7 @@ export type Stat = {
 
 export const stats: Stat[] = [
   { value: 0, key: "prs", suffix: "+", label: "merged PRs", href: "https://github.com/search?q=author%3Asaini16tanu+is%3Apr+is%3Amerged&type=pullrequests" },
-  { value: 0, key: "solved", suffix: "+", label: "problems solved", href: "https://leetcode.com/u/Sai_nu/" },
+  { value: 0, key: "solved", suffix: "+", label: "problems solved" },
   { value: 15, prefix: "Top ", suffix: "K", label: "Google BigCode 2026" },
   { value: 15, prefix: "Top ", label: "InOut Hacks 2026 · of 1,300+" },
 ];

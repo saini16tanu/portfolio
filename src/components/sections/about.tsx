@@ -9,10 +9,10 @@ import SectionWrapper from "../ui/section-wrapper";
 import { SectionHeader } from "./section-header";
 
 /** Solid background + centred column, so the 3D scene never shows behind the text. */
-function Panel({ id, children }: { id: string; children: React.ReactNode }) {
+function Panel({ id, tight, children }: { id: string; tight?: boolean; children: React.ReactNode }) {
   return (
     <SectionWrapper id={id} className="pointer-events-auto relative z-10 bg-background">
-      <div className="mx-auto max-w-6xl px-4 py-24">{children}</div>
+      <div className={`mx-auto max-w-6xl px-4 ${tight ? "py-14" : "py-24"}`}>{children}</div>
     </SectionWrapper>
   );
 }
@@ -94,17 +94,29 @@ export function AboutSection({ solved, prs }: { solved: number; prs: number }) {
   );
 }
 
+const TOPICS = ["Arrays", "Strings", "Recursion", "Trees", "Graphs", "Dynamic Programming"];
+
 export function CodingSection({ solved }: { solved: number }) {
   return (
-    <Panel id="coding">
-      <SectionHeader id="coding" title="Coding practice" accent="practice" desc="C++ and data structures, every day." className="static mb-14" />
+    <Panel id="coding" tight>
+      <SectionHeader id="coding" title="Coding practice" accent="practice" desc="C++ and data structures, every day." className="static mb-8" />
       <Reveal>
-        <Card className="mx-auto max-w-xl p-8 text-center">
+        <Card className="mx-auto max-w-xl px-8 py-7 text-center">
           <p className="w-full bg-brand bg-clip-text font-code text-7xl font-semibold tracking-tight text-transparent sm:text-8xl">
             <CountUp value={solved} duration={1.8} />+
           </p>
           <p className="mt-3 text-base text-muted-foreground">problems solved across coding platforms, mostly in C++</p>
-          <p className="mt-4 text-sm text-muted-foreground">LeetCode · Codeforces · CodeChef</p>
+          <p className="mt-2 text-sm text-muted-foreground/80">Solved on LeetCode · Codeforces · CodeChef</p>
+          <ul className="mt-5 flex flex-wrap justify-center gap-2">
+            {TOPICS.map((t) => (
+              <li key={t} className="rounded-full border border-border bg-secondary/40 px-3 py-1 text-xs text-foreground/80 transition-colors hover:border-lav/50">
+                {t}
+              </li>
+            ))}
+          </ul>
+          <p className="mt-4 font-code text-xs text-muted-foreground">
+            Current focus: <span className="text-peach">Graphs in C++</span>
+          </p>
         </Card>
       </Reveal>
     </Panel>
