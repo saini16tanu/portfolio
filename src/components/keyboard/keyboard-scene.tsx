@@ -8,6 +8,7 @@ import { usePreloader } from "../preloader";
 import { createKeyboardScene, resolveKeyboardAsset, type KeyboardKey, type KeyboardSkill } from "./scene";
 import { createKeyInput, isTypingTarget } from "./input";
 import { createKeyboardMotion, type KeyboardSection } from "./motion";
+import { useKeyboardSounds } from "./use-keyboard-sounds";
 import { useAdaptiveGraphics } from "./use-adaptive-graphics";
 import { useKeyboardCounts } from "./use-keyboard-counts";
 import { keyWear } from "./wear";
@@ -32,6 +33,7 @@ export default function KeyboardScene({ maxDpr }: { maxDpr: number }) {
   const [section, setSection] = useState<KeyboardSection>("hero");
   const [selected, setSelected] = useState<KeyboardSkill | null>(null);
   // 20 skills → 4 even rows of 5
+  const playSound = useKeyboardSounds();
   const scene = useMemo(() => createKeyboardScene(Object.values(SKILLS).map((skill) => ({
     ...skill, icon: skill.keyboardIcon ?? skill.icon,
   })), 5), []);
@@ -87,7 +89,8 @@ export default function KeyboardScene({ maxDpr }: { maxDpr: number }) {
     }
     visibleLabel.current = shown?.labelId ?? null;
     setSelected(shown?.skill ?? null);
-  }), [input, scene, markActive, ready, isLoading, recordPress]);
+    playSound(pressed);
+  }), [input, scene, playSound, markActive, ready, isLoading, recordPress]);
 
   const onPointerEvent = useCallback((event: ScenePointerEvent) => {
     const pointer = `pointer:${event.pointerId}`;
