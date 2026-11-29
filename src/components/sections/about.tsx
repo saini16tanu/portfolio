@@ -28,24 +28,21 @@ function Panel({ id, children }: { id: string; children: React.ReactNode }) {
 /** Small profile card: photo (~136px, lavender border) + short details. Photo sits above the text on mobile. */
 function ProfileCard() {
   return (
-    <Card className="mx-auto flex max-w-2xl flex-col items-center gap-5 p-5 text-center sm:flex-row sm:items-center sm:text-left">
-      <div
-        className="relative h-[136px] w-[136px] shrink-0 overflow-hidden rounded-2xl border border-lav/50"
+    <Card className="mx-auto flex max-w-[640px] flex-col items-center gap-5 p-5 text-center sm:flex-row sm:text-left">
+      <Image
+        src={profile.photo}
+        alt="Tanu Saini"
+        width={140}
+        height={140}
+        sizes="140px"
+        className="h-auto w-full max-w-[140px] shrink-0 rounded-2xl border border-lav/50"
         style={{ backgroundImage: "radial-gradient(circle at 50% 42%, rgb(140 47 85 / 0.75), rgb(60 22 42 / 0.6) 45%, #0c0a0e 80%)" }}
-      >
-        <Image src={profile.photo} alt="Tanu Saini" fill sizes="136px" className="object-cover transition-transform duration-500 ease-out hover:scale-105" />
-      </div>
+      />
       <div className="space-y-1.5">
-        <p className="text-lg font-semibold text-foreground">{profile.name}</p>
-        <p className="text-sm text-muted-foreground">B.Tech CSE (AI &amp; ML), Mirai School of Technology</p>
-        <p className="text-sm text-muted-foreground">{profile.location}</p>
-        <p className="flex items-center justify-center gap-2 text-sm text-foreground/85 sm:justify-start">
-          <span className="relative inline-flex h-2 w-2">
-            <span className="absolute inset-0 rounded-full bg-lav/60 motion-safe:animate-ping" />
-            <span className="relative h-2 w-2 rounded-full bg-lav" />
-          </span>
-          {profile.availability}
-        </p>
+        <p className="text-lg font-semibold text-foreground">Tanu Saini</p>
+        <p className="text-sm text-muted-foreground">B.Tech CSE (AI &amp; ML) · Mirai School of Technology</p>
+        <p className="text-sm text-muted-foreground">Delhi NCR, India</p>
+        <p className="text-sm text-foreground/85">Open to SWE / Full-Stack internships</p>
       </div>
     </Card>
   );
