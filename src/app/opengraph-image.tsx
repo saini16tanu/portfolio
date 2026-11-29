@@ -38,7 +38,7 @@ export default async function OgImage() {
         </div>
         <div style={{ display: "flex", alignItems: "center", gap: 16, fontFamily: "GeistMono", fontSize: 22, color: "#9b91a3" }}>
           <div style={{ width: 60, height: 3, backgroundImage: "linear-gradient(90deg, #b9a6ff, #ffb59e)" }} />
-          {`${total}+ problems solved  ·  5 merged PRs in stdlib-js  ·  Google BigCode Top 15K`}
+          {`${total}+ problems solved  ·  10 merged PRs to stdlib-js  ·  Google BigCode Top 15K`}
         </div>
       </div>
     ),

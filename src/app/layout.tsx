@@ -1,65 +1,62 @@
 import type { Metadata, Viewport } from "next";
-import { GeistSans } from "geist/font/sans";
-import { GeistMono } from "geist/font/mono";
-import { Analytics } from "@vercel/analytics/next";
-import { SpeedInsights } from "@vercel/speed-insights/next";
-import { profile, site, socials } from "@/data/portfolio";
+import { Space_Grotesk, Unbounded } from "next/font/google";
 import "./globals.css";
+import { config } from "@/data/config";
+import SiteFrame from "@/components/site-frame";
+import { Providers } from "@/components/providers";
+
+/* Body font — Space Grotesk; heading font — Unbounded (from the template). */
+const spaceGroteskSans = Space_Grotesk({ subsets: ["latin"], variable: "--font-sans", display: "swap" });
+const unbounded = Unbounded({ subsets: ["latin"], variable: "--font-display", display: "swap" });
 
 export const metadata: Metadata = {
-  metadataBase: new URL(site.url),
-  title: { default: site.title, template: `%s · ${site.name}` },
-  description: site.description,
-  keywords: site.keywords,
-  authors: [{ name: site.name, url: site.url }],
-  creator: site.name,
-  alternates: { canonical: "/" },
+  metadataBase: new URL(config.site),
+  alternates: { canonical: "./" },
+  title: config.title,
+  description: config.description.long,
+  keywords: config.keywords,
+  authors: [{ name: config.author, url: config.site }],
   openGraph: {
+    title: config.title,
+    description: config.description.short,
+    url: config.site,
+    siteName: config.author,
     type: "website",
-    url: site.url,
-    siteName: site.name,
-    title: site.title,
-    description: site.description,
     locale: "en_IN",
   },
-  twitter: { card: "summary_large_image", title: site.title, description: site.description },
+  twitter: { card: "summary_large_image", title: config.title, description: config.description.short },
   robots: { index: true, follow: true },
 };
 
 export const viewport: Viewport = { themeColor: "#0c0a0e", colorScheme: "dark" };
 
-const jsonLd = {
+const personJsonLd = {
   "@context": "https://schema.org",
   "@type": "Person",
-  name: profile.name,
-  url: site.url,
-  image: `${site.url}${profile.photo}`,
+  name: config.author,
+  url: config.site,
+  image: `${config.site}/tanu.png`,
   jobTitle: "Full-Stack & AI Developer",
-  description: site.description,
-  email: `mailto:${profile.email}`,
+  description: config.description.long,
+  email: `mailto:${config.email}`,
   address: { "@type": "PostalAddress", addressRegion: "Delhi NCR", addressCountry: "IN" },
   alumniOf: { "@type": "CollegeOrUniversity", name: "Mirai School of Technology (AKTU)" },
-  knowsAbout: ["Full-Stack Development", "Retrieval-Augmented Generation", "React", "Next.js", "Node.js", "C++", "Godot"],
-  sameAs: [socials.github, socials.linkedin, socials.leetcode],
+  sameAs: [config.social.github, config.social.linkedin, config.social.leetcode],
 };
 
-// Skip the hero boot animation on repeat visits in the same tab session.
-const bootScript = `try{if(sessionStorage.getItem('ts-booted'))document.documentElement.dataset.booted='1';else sessionStorage.setItem('ts-booted','1')}catch(e){}`;
-
-export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${GeistSans.variable} ${GeistMono.variable}`} suppressHydrationWarning>
+    <html lang="en" className={[spaceGroteskSans.variable, unbounded.variable, "font-sans", "dark"].join(" ")} suppressHydrationWarning>
       <head>
-        <script dangerouslySetInnerHTML={{ __html: bootScript }} />
-      </head>
-      <body>
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd).replace(/</g, "\\u003c") }}
         />
-        {children}
-        <Analytics />
-        <SpeedInsights />
+      </head>
+      <body>
+        <Providers>
+          <SiteFrame>{children}</SiteFrame>
+        </Providers>
       </body>
     </html>
   );

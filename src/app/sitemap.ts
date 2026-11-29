@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
-import { site } from "@/data/portfolio";
+import { config } from "@/data/config";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  return [{ url: site.url, lastModified: new Date("2026-11-28"), changeFrequency: "monthly", priority: 1 }];
+  return [{ url: config.site, changeFrequency: "monthly", priority: 1 }];
 }

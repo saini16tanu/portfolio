@@ -1,6 +1,6 @@
 "use client";
 
-import { AnimatePresence, motion, useMotionValue } from "framer-motion";
+import { AnimatePresence, motion, useMotionValue } from "motion/react";
 import { useEffect, useRef, useState } from "react";
 import { useFinePointer, useStillMotion } from "@/lib/motion";
 
@@ -103,7 +103,7 @@ export default function Cursor() {
           layout
           transition={{ layout: { duration: 0.2, ease: "easeOut" } }}
           className={`absolute left-[13px] top-[19px] flex h-[15px] items-center whitespace-nowrap rounded-[4px] border px-[5px] font-mono text-[9.5px] font-semibold leading-none ${
-            mode === "link" ? "border-peach/70 bg-[#1d1720] text-peach" : "border-accent/60 bg-[#141117] text-accent"
+            mode === "link" ? "border-peach/70 bg-[#1d1720] text-peach" : "border-lav/60 bg-[#141117] text-lav"
           }`}
         >
           <AnimatePresence mode="popLayout" initial={false}>

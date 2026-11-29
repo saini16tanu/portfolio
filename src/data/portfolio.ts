@@ -8,7 +8,7 @@ export const site = {
   name: "Tanu Saini",
   title: "Tanu Saini · Full-Stack & AI Developer",
   description:
-    "Tanu Saini is a B.Tech CSE (AI & ML) student who builds full-stack web apps and RAG tools, and contributes to open source (5 merged PRs in stdlib-js).",
+    "Tanu Saini is a B.Tech CSE (AI & ML) student who builds full-stack web apps and RAG tools, and contributes to open source (10 merged PRs to stdlib-js).",
   keywords: [
     "Tanu Saini",
     "Full-Stack Developer",
@@ -54,7 +54,7 @@ export const navLinks = [
 export const about = [
   "I started with C++ and data structures, and I still solve problems every day. So far that is {solved}+ problems across coding platforms, mostly in C++.",
   "Now I build full-stack apps with React, Node.js and MongoDB, and AI tools with RAG: LangChain, Chroma, Gemini and the Claude API. I like projects where the result can be checked, like PaperPulse, which measures its own predictions against real exam papers.",
-  "I contribute to open source too. I have 5 merged PRs in stdlib-js, and I'm preparing for the LFX Mentorship with CNCF Headlamp. Outside web dev, I'm building SHUNYA, a 3D game in Godot.",
+  "I contribute to open source too. I have 10 merged PRs to stdlib-js, and I'm preparing for the LFX Mentorship with CNCF Headlamp. Outside web dev, I'm building SHUNYA, a 3D game in Godot.",
 ];
 
 export type Stat = {
@@ -68,7 +68,7 @@ export type Stat = {
 
 export const stats: Stat[] = [
   {
-    value: 5,
+    value: 10,
     label: "merged PRs · stdlib-js",
     href: "https://github.com/stdlib-js/stdlib/pulls?q=is%3Apr+author%3Asaini16tanu+is%3Amerged",
   },
@@ -258,7 +258,7 @@ export const timeline: TimelineItem[] = [
     title: "Open Source Contributor",
     org: "stdlib-js",
     period: "Nov 2026 – now",
-    note: "5 merged PRs: ndarray doctests and README fixes.",
+    note: "10 merged PRs to stdlib-js.",
     href: "https://github.com/stdlib-js/stdlib/pulls?q=is%3Apr+author%3Asaini16tanu+is%3Amerged",
   },
   {
