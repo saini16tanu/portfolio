@@ -1,5 +1,6 @@
 import { ImageResponse } from "next/og";
-import { getCodingStats } from "@/lib/live";
+import { prLabel, solvedLabel } from "@/data/portfolio";
+import { getMergedPRs, getSolvedTotal } from "@/lib/live";
 import { TsLogo, ogFonts } from "@/lib/og";
 
 export const alt = "Tanu Saini · Full-Stack & AI Developer · Open Source Contributor";
@@ -7,7 +8,7 @@ export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
 export default async function OgImage() {
-  const { total } = await getCodingStats();
+  const [solved, prs] = await Promise.all([getSolvedTotal(), getMergedPRs()]);
   return new ImageResponse(
     (
       <div
@@ -38,7 +39,7 @@ export default async function OgImage() {
         </div>
         <div style={{ display: "flex", alignItems: "center", gap: 16, fontFamily: "GeistMono", fontSize: 22, color: "#9b91a3" }}>
           <div style={{ width: 60, height: 3, backgroundImage: "linear-gradient(90deg, #b9a6ff, #ffb59e)" }} />
-          {`${total}+ problems solved  ·  10 merged PRs to stdlib-js  ·  Google BigCode Top 15K`}
+          {`${solvedLabel(solved)}+ problems solved  ·  ${prLabel(prs.count)}+ merged PRs  ·  Google BigCode Top 15K`}
         </div>
       </div>
     ),

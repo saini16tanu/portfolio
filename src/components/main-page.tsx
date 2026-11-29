@@ -9,10 +9,10 @@ import ExperienceSection from "@/components/sections/experience";
 import ProjectsSection from "@/components/sections/projects";
 import ContactSection from "@/components/sections/contact";
 import HeroSection from "@/components/sections/hero";
-import AboutSection from "@/components/sections/about";
-import type { CodingStats, MergedPRs } from "@/lib/live";
+import { AboutSection, CodingSection, OpenSourceSection } from "@/components/sections/about";
+import type { MergedPRs } from "@/lib/live";
 
-export default function MainPage({ coding, prs }: { coding: CodingStats; prs: MergedPRs }) {
+export default function MainPage({ prs, solved, prCount }: { prs: MergedPRs; solved: number; prCount: number }) {
   return (
     <SmoothScroll>
       <AnimatedBackground />
@@ -21,7 +21,9 @@ export default function MainPage({ coding, prs }: { coding: CodingStats; prs: Me
         <SkillsSection />
         <ExperienceSection />
         <ProjectsSection />
-        <AboutSection coding={coding} prs={prs} />
+        <AboutSection solved={solved} prs={prCount} />
+        <CodingSection solved={solved} />
+        <OpenSourceSection prs={prs} count={prCount} />
         <ContactSection />
       </main>
     </SmoothScroll>

@@ -27,6 +27,8 @@ const config = {
         display: ["var(--font-display)", "sans-serif"],
         // `font-mono` renders Space Grotesk (same as body) — Space Mono dropped.
         mono: ["var(--font-sans)", "sans-serif"],
+        // real monospace for terminal-style lines
+        code: ["ui-monospace", "SFMono-Regular", "Menlo", "Consolas", "monospace"],
       },
       colors: {
         // site palette

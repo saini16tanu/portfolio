@@ -1,3 +1,9 @@
+/** Problems solved: "275+" until the live total reaches 280, then rounded down to 10 (283 → "280+"). */
+export const solvedLabel = (live: number) => (live >= 280 ? Math.floor(live / 10) * 10 : 275);
+/** Merged PRs (all repos): rounded down to the nearest 5 (13 → "10+"). */
+export const prLabel = (live: number) => Math.floor(live / 5) * 5;
+export const MERGED_PRS_URL = "https://github.com/search?q=author%3Asaini16tanu+is%3Apr+is%3Amerged&type=pullrequests";
+
 /**
  * All site content lives here. Edit text, links and lists in this file;
  * the components read from it.
@@ -54,12 +60,12 @@ export const navLinks = [
 export const about = [
   "I started with C++ and data structures, and I still solve problems every day. So far that is {solved}+ problems across coding platforms, mostly in C++.",
   "Now I build full-stack apps with React, Node.js and MongoDB, and AI tools with RAG: LangChain, Chroma, Gemini and the Claude API. I like projects where the result can be checked, like PaperPulse, which measures its own predictions against real exam papers.",
-  "I contribute to open source too. I have 10 merged PRs to stdlib-js, and I'm preparing for the LFX Mentorship with CNCF Headlamp. Outside web dev, I'm building SHUNYA, a 3D game in Godot.",
+  "I contribute to open source too. I have {prs}+ merged PRs, most of them in stdlib-js, and I'm preparing for the LFX Mentorship with CNCF Headlamp. Outside web dev, I'm building SHUNYA, a 3D game in Godot.",
 ];
 
 export type Stat = {
   value: number;
-  key?: "solved"; // filled in with the live total
+  key?: "solved" | "prs"; // filled in from the live data
   prefix?: string;
   suffix?: string;
   label: string;
@@ -67,11 +73,7 @@ export type Stat = {
 };
 
 export const stats: Stat[] = [
-  {
-    value: 10,
-    label: "merged PRs · stdlib-js",
-    href: "https://github.com/stdlib-js/stdlib/pulls?q=is%3Apr+author%3Asaini16tanu+is%3Amerged",
-  },
+  { value: 0, key: "prs", suffix: "+", label: "merged PRs", href: "https://github.com/search?q=author%3Asaini16tanu+is%3Apr+is%3Amerged&type=pullrequests" },
   { value: 0, key: "solved", suffix: "+", label: "problems solved", href: "https://leetcode.com/u/Sai_nu/" },
   { value: 15, prefix: "Top ", suffix: "K", label: "Google BigCode 2026" },
   { value: 15, prefix: "Top ", label: "InOut Hacks 2026 · of 1,300+" },

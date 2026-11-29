@@ -346,3 +346,63 @@ html[data-motion="off"] *::after {
     animation: none;
   }
 }
+/* project cover illustrations */
+.pp-bar {
+  transform-origin: bottom;
+  animation: pp-bar 2.6s ease-in-out infinite alternate;
+}
+@keyframes pp-bar {
+  from { transform: scaleY(0.35); }
+  to { transform: scaleY(1); }
+}
+.pp-gauge {
+  stroke-dashoffset: 100;
+  animation: pp-gauge 3.2s ease-in-out infinite alternate;
+}
+@keyframes pp-gauge {
+  from { stroke-dashoffset: 100; }
+  to { stroke-dashoffset: calc(100 - var(--off)); }
+}
+.rag-page {
+  animation: rag-page 3.3s ease-in-out infinite;
+}
+@keyframes rag-page {
+  0% { transform: translateX(0); opacity: 0; }
+  15% { opacity: 1; }
+  70% { transform: translateX(70px) scale(0.6); opacity: 0.9; }
+  100% { transform: translateX(88px) scale(0.3); opacity: 0; }
+}
+.rag-node {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: rag-node 2s ease-in-out infinite alternate;
+}
+@keyframes rag-node {
+  from { transform: scale(0.7); opacity: 0.6; }
+  to { transform: scale(1.25); opacity: 1; }
+}
+.rag-chat {
+  animation: rag-chat 3.3s ease-in-out infinite;
+}
+@keyframes rag-chat {
+  0%, 40% { opacity: 0; transform: translateY(6px); }
+  60%, 90% { opacity: 1; transform: translateY(0); }
+  100% { opacity: 0; transform: translateY(-4px); }
+}
+.rag-flow {
+  animation: rag-flow 1.2s linear infinite;
+}
+@keyframes rag-flow {
+  to { stroke-dashoffset: -14; }
+}
+
+
+/* thin blinking typing cursor (hero) */
+.caret {
+  display: inline-block;
+  width: 2px;
+  height: 1.05em;
+  background: #b9a6ff;
+  vertical-align: -0.15em;
+  animation: blink 1.1s steps(1) infinite;
+}

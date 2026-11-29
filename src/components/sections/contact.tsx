@@ -9,16 +9,7 @@ import SectionWrapper from "../ui/section-wrapper";
 const ContactSection = () => {
   return (
     <SectionWrapper id="contact" className="min-h-screen max-w-7xl mx-auto">
-      <SectionHeader
-        id="contact"
-        className="relative mb-14"
-        title={
-          <>
-            LET&apos;S WORK <br />
-            TOGETHER
-          </>
-        }
-      />
+      <SectionHeader id="contact" className="relative mb-14" title="Get in touch" accent="touch" />
       <div className="grid grid-cols-1 md:grid-cols-2 z-[9999] mx-4">
         <Card className="bg-card/80 backdrop-blur-sm rounded-xl mt-10 md:mt-20">
           <CardHeader>

@@ -9,6 +9,8 @@ import ScrollDownIcon from "../scroll-down-icon";
 import { GitHubIcon as SiGithub, LeetCodeIcon as SiLeetcode, LinkedInIcon as SiLinkedin } from "../icons";
 import { config } from "@/data/config";
 import { profile } from "@/data/portfolio";
+import Typing from "../typing";
+import WhoAmI from "../whoami";
 
 import SectionWrapper from "../ui/section-wrapper";
 
@@ -48,7 +50,7 @@ const HeroSection = () => {
                     "cursor-default sm:text-xl md:text-xl md:whitespace-nowrap bg-clip-text ",
                   )}
                 >
-                  Hi, I&apos;m
+                  <WhoAmI />
                 </p>
               </Blur>
 
@@ -84,6 +86,11 @@ const HeroSection = () => {
                   <span className="relative h-2 w-2 rounded-full bg-primary" />
                 </span>
                 {profile.availability}
+              </p>
+            </Blur>
+            <Blur animate={!isLoading} delay={1.6}>
+              <p className="mt-2 min-h-[1.5em] font-code text-sm text-muted-foreground">
+                <span className="text-peach">~</span> currently <Typing phrases={profile.typing} />
               </p>
             </Blur>
             <div className="mt-8 flex flex-col gap-3 w-fit">

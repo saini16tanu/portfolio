@@ -5,10 +5,12 @@ import type { ChibiSceneApi, Vec3 } from "@chibi3d/runtime";
 import type { KeyboardScene } from "./scene";
 
 export type KeyboardSection = "hero" | "skills" | "projects" | "contact";
+// `section` is the keyboard pose. "projects" = tucked away (shrunk to nothing), used from
+// Experience through About / Coding / Open Source so the keyboard never covers headings or cards.
 const SCROLL_SECTIONS = [
-  { id: "skills", previous: "hero", threshold: 0.5 },
-  { id: "projects", previous: "skills", threshold: 0.7 },
-  { id: "contact", previous: "projects", threshold: 0.3 },
+  { id: "skills", section: "skills", previous: "hero", threshold: 0.5 },
+  { id: "experience", section: "projects", previous: "skills", threshold: 0.85 },
+  { id: "contact", section: "contact", previous: "projects", threshold: 0.3 },
 ] as const;
 
 type Vector = { x: number; y: number; z: number };
@@ -49,7 +51,6 @@ export function createKeyboardMotion(
   const applyKey = (index: number) => {
     setTransform(scene.keys[index].motionId, { position: [0, keyOffsets[index].y + keyRevealOffsets[index].y, 0] });
   };
-  const catFrame = { value: 0 };
   const sectionTweens: gsap.core.Tween[] = [];
   const loops: gsap.core.Tween[] = [];
   const revealTweens: gsap.core.Tween[] = [];
@@ -77,8 +78,8 @@ export function createKeyboardMotion(
     const mobile = window.innerWidth < 768;
     const fit = Math.min(1, window.innerWidth / window.innerHeight * 1.05);
     const [centerX, centerY, centerZ] = scene.document.camera.target;
-    const size = fit * (section === "hero" ? 0.8 : section === "contact" ? 0.75 : section === "skills" ? (mobile ? 0.88 : 1.05) : 0.95);
-    const right = !mobile && section === "hero" ? 2.5 : !mobile && section === "contact" ? 3.8 : 0;
+    const size = section === "projects" ? 0.001 : fit * (section === "hero" ? 0.8 : section === "contact" ? 0.75 : section === "skills" ? (mobile ? 0.88 : 1.05) : 0.95);
+    const right = !mobile && section === "hero" ? 2.5 : !mobile && (section === "contact" || section === "projects") ? 3.8 : 0;
     const up = mobile && section === "hero" ? -1.8 : section === "contact" ? -0.8 : 0;
     return {
       // The placement origin is the keyboard's geometry center, independent of its labels.
@@ -117,25 +118,9 @@ export function createKeyboardMotion(
         onUpdate: applyPose,
       }));
     }
-    // Legacy manageAnimations waits for the cat, then another 600ms for keys.
-    const catDelay = next === "projects" ? 0.3 : 0.2;
-    pending.push(gsap.delayedCall(catDelay, () => {
-      if (disposed || section !== next) return;
-      api.setNodeVisible(scene.catId, next === "projects");
-      catFrame.value = 0;
-      let displayedFrame = -1;
-      const showFrame = () => {
-        const frame = Math.floor(catFrame.value) % 2;
-        if (frame === displayedFrame) return;
-        displayedFrame = frame;
-        scene.frameIds.forEach((id, index) => api.setNodeVisible(id, next === "projects" && index === frame));
-      };
-      showFrame();
-      if (next === "projects") loops.push(gsap.to(catFrame, {
-        value: 2, duration: 0.2, repeat: -1, ease: "none", onUpdate: showFrame,
-      }));
-    }));
-    pending.push(gsap.delayedCall(catDelay + 0.6, () => {
+    // Key animations start shortly after the board settles.
+    const keyDelay = 0.8;
+    pending.push(gsap.delayedCall(keyDelay, () => {
       if (disposed || section !== next) return;
       kill(keyTweens);
       if (next === "contact") {
@@ -171,17 +156,17 @@ export function createKeyboardMotion(
   };
   const syncSection = () => {
     let next: KeyboardSection = "hero";
-    for (const { id, threshold } of SCROLL_SECTIONS) {
-      if ((document.getElementById(id)?.getBoundingClientRect().top ?? Infinity) <= window.innerHeight * threshold) next = id;
+    for (const { id, section: pose, threshold } of SCROLL_SECTIONS) {
+      if ((document.getElementById(id)?.getBoundingClientRect().top ?? Infinity) <= window.innerHeight * threshold) next = pose;
     }
     return next;
   };
   const triggers = SCROLL_SECTIONS
     .filter(({ id }) => document.getElementById(id))
-    .map(({ id, previous, threshold }) => ScrollTrigger.create({
+    .map(({ id, section: pose, previous, threshold }) => ScrollTrigger.create({
       trigger: `#${id}`,
       start: `top ${threshold * 100}%`,
-      onEnter: () => { if (revealed) applySection(id); },
+      onEnter: () => { if (revealed) applySection(pose); },
       onLeaveBack: () => { if (revealed) applySection(previous); },
     }));
   if (document.getElementById("skills")) triggers.push(ScrollTrigger.create({
@@ -229,9 +214,8 @@ export function createKeyboardMotion(
       triggers.forEach((t) => t.kill());
       window.removeEventListener("resize", resize);
       document.removeEventListener("visibilitychange", onVisibility);
-      [scene.boardId, scene.spinId, scene.revealId, ...scene.keys.map((key) => key.motionId), ...scene.frameIds, scene.labelsId].forEach((id) => api.clearNodeOverrides(id));
+      [scene.boardId, scene.spinId, scene.revealId, ...scene.keys.map((key) => key.motionId), scene.labelsId].forEach((id) => api.clearNodeOverrides(id));
       api.clearNodeOverrides(scene.counterId);
-      api.setNodeVisible(scene.catId, false);
     },
   };
 }

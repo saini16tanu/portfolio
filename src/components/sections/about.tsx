@@ -1,18 +1,24 @@
 "use client";
 
 import { motion, useMotionValue, useSpring } from "motion/react";
-import { ArrowUpRight, Flame, GitMerge } from "lucide-react";
+import { ArrowUpRight, GitMerge } from "lucide-react";
 import Image from "next/image";
 import { useRef } from "react";
-import { about, openSource, profile, socials } from "@/data/portfolio";
-import type { CodingStats, MergedPRs } from "@/lib/live";
-import { Donut, Heatmap } from "../coding-widgets";
+import { about, MERGED_PRS_URL, openSource, profile, socials, stats } from "@/data/portfolio";
+import type { MergedPRs } from "@/lib/live";
 import { LeetCodeIcon } from "../icons";
 import { Card, CountUp, LiveBadge, Reveal } from "../kit";
 import SectionWrapper from "../ui/section-wrapper";
 import { SectionHeader } from "./section-header";
 
-const fill = (t: string, solved: number) => t.replace("{solved}", String(solved));
+/** Solid background + centred column, so the 3D scene never shows behind the text. */
+function Panel({ id, children }: { id: string; children: React.ReactNode }) {
+  return (
+    <SectionWrapper id={id} className="pointer-events-auto relative z-10 bg-background">
+      <div className="mx-auto max-w-6xl px-4 py-24">{children}</div>
+    </SectionWrapper>
+  );
+}
 
 /** Photo on a wine → dark backdrop; gentle zoom + tilt toward the mouse on hover. */
 function Photo() {
@@ -50,20 +56,19 @@ function Photo() {
       >
         <Image src={profile.photo} alt="Tanu Saini" fill sizes="320px" className="object-cover" />
       </motion.div>
-      <p className="mt-4 text-center font-mono text-xs text-muted-foreground">
+      <p className="mt-4 text-center font-code text-xs text-muted-foreground">
         <span className="text-lav">tanu@portfolio</span>:~$ <span className="cursor-caret">▍</span>
       </p>
     </div>
   );
 }
 
-export default function AboutSection({ coding, prs }: { coding: CodingStats; prs: MergedPRs }) {
-  const lc = coding.leetcode.data;
-  return (
-    <SectionWrapper id="about" className="pointer-events-auto relative z-10 bg-background">
-      <div className="mx-auto max-w-6xl px-4 py-24">
-      <SectionHeader id="about" title="About me" desc={profile.location} className="static mb-14" />
+const fill = (t: string, solved: number, prs: number) => t.replace("{solved}", String(solved)).replace("{prs}", String(prs));
 
+export function AboutSection({ solved, prs }: { solved: number; prs: number }) {
+  return (
+    <Panel id="about">
+      <SectionHeader id="about" title="About me" accent="me" desc={profile.location} className="static mb-14" />
       <div className="grid items-center gap-10 md:grid-cols-[320px_1fr]">
         <Reveal>
           <Photo />
@@ -71,92 +76,99 @@ export default function AboutSection({ coding, prs }: { coding: CodingStats; prs
         <div className="space-y-4 text-base leading-relaxed text-foreground/85 md:text-lg">
           {about.map((p, i) => (
             <Reveal key={i} delay={i * 0.06}>
-              <p>{fill(p, coding.total)}</p>
+              <p>{fill(p, solved, prs)}</p>
             </Reveal>
           ))}
         </div>
       </div>
-
-      <div className="mt-14 grid grid-cols-[minmax(0,1fr)] gap-4 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.6fr)] [&>*]:min-w-0">
-        <div className="grid gap-4">
-          <Reveal>
-            <Card className="h-full p-6">
-              <div className="flex items-center justify-between">
-                <p className="font-mono text-xs text-muted-foreground">problems solved</p>
-                <LiveBadge live={coding.totalLive} />
-              </div>
-              <p className="mt-4 w-fit bg-brand bg-clip-text font-mono text-6xl font-semibold tracking-tight text-transparent">
-                <CountUp value={coding.total} duration={1.8} />+
-              </p>
-              <p className="mt-2 text-sm text-muted-foreground">across coding platforms, mostly in C++</p>
-            </Card>
-          </Reveal>
-          <Reveal delay={0.06}>
-            <Card className="h-full p-6">
-              <div className="flex items-center gap-2 font-mono text-xs text-muted-foreground">
-                <Flame size={14} className="text-peach" /> leetcode streak
-              </div>
-              <p className="mt-3 font-mono text-4xl font-semibold">
-                <CountUp value={lc.streak} /> <span className="text-lg text-muted-foreground">days</span>
-              </p>
-            </Card>
-          </Reveal>
-        </div>
-
-        <Reveal delay={0.1}>
-          <Card className="h-full p-6">
-            <div className="flex flex-wrap items-center justify-between gap-3">
-              <a href={socials.leetcode} target="_blank" rel="noopener noreferrer" className="group inline-flex items-center gap-2">
-                <LeetCodeIcon size={18} className="text-peach" />
-                <span className="font-semibold">LeetCode</span>
-                <span className="link-u font-mono text-xs text-muted-foreground group-hover:text-foreground">u/Sai_nu</span>
-                <ArrowUpRight size={14} className="text-muted-foreground group-hover:text-lav" />
+      <Reveal delay={0.1} className="mt-14">
+        <div className="grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-border bg-border md:grid-cols-4">
+          {stats.map((s) => {
+            const inner = (
+              <>
+                <span className="block font-code text-2xl font-medium tracking-tight text-peach sm:text-3xl">
+                  {s.prefix}
+                  <CountUp value={s.key === "solved" ? solved : s.key === "prs" ? prs : s.value} />
+                  {s.suffix}
+                </span>
+                <span className="mt-1.5 block text-xs leading-snug text-muted-foreground">
+                  {s.label}
+                  {s.href && <span className="text-lav"> ↗</span>}
+                </span>
+              </>
+            );
+            return s.href ? (
+              <a key={s.label} href={s.href} target="_blank" rel="noopener noreferrer" className="block bg-card p-5 transition-colors hover:bg-secondary">
+                {inner}
               </a>
-              <LiveBadge live={coding.leetcode.live} />
-            </div>
-            <div className="mt-6 flex flex-wrap items-center justify-between gap-6">
-              <Donut easy={lc.easy} medium={lc.medium} hard={lc.hard} />
-              <div className="font-mono">
-                <p className="text-xs text-muted-foreground">solved on leetcode</p>
-                <p className="mt-1 text-4xl">
-                  <CountUp value={lc.solved} />
-                </p>
+            ) : (
+              <div key={s.label} className="bg-card p-5">
+                {inner}
               </div>
-            </div>
-            <p className="mb-2 mt-7 font-mono text-[11px] text-muted-foreground">submissions · last 6 months</p>
-            <Heatmap calendar={lc.calendar} updatedAt={coding.updatedAt} />
-          </Card>
-        </Reveal>
-      </div>
+            );
+          })}
+        </div>
+      </Reveal>
+    </Panel>
+  );
+}
 
-      <Reveal delay={0.1} className="mt-4">
+export function CodingSection({ solved }: { solved: number }) {
+  return (
+    <Panel id="coding">
+      <SectionHeader id="coding" title="Coding practice" accent="practice" desc="C++ and data structures, every day." className="static mb-14" />
+      <Reveal>
+        <Card className="mx-auto max-w-xl p-8 text-center">
+          <p className="w-full bg-brand bg-clip-text font-code text-7xl font-semibold tracking-tight text-transparent sm:text-8xl">
+            <CountUp value={solved} duration={1.8} />+
+          </p>
+          <p className="mt-3 text-base text-muted-foreground">problems solved across coding platforms, mostly in C++</p>
+          <a
+            href={socials.leetcode}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-6 inline-flex items-center gap-2 rounded-full border border-border px-4 py-2 text-sm transition-colors hover:border-peach/60 hover:text-peach"
+          >
+            <LeetCodeIcon size={16} className="text-peach" /> LeetCode profile <ArrowUpRight size={14} />
+          </a>
+        </Card>
+      </Reveal>
+    </Panel>
+  );
+}
+
+export function OpenSourceSection({ prs, count }: { prs: MergedPRs; count: number }) {
+  const stdlib = prs.prs.filter((p) => p.repo === "stdlib-js/stdlib");
+  return (
+    <Panel id="open-source">
+      <SectionHeader id="open-source" title="Open source" accent="source" desc={openSource.summary} className="static mb-14" />
+      <Reveal>
         <Card className="overflow-hidden">
-          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border px-5 py-3 font-mono text-xs text-muted-foreground">
+          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border px-5 py-3 text-sm text-muted-foreground">
             <span className="flex items-center gap-2">
-              <span className="text-foreground">
-                <CountUp value={prs.prs.length} />
-              </span>
-              merged pull requests
+              <a href={MERGED_PRS_URL} target="_blank" rel="noopener noreferrer" className="link-u font-code text-foreground">
+                {count}+ merged PRs ↗
+              </a>
               <LiveBadge live={prs.live} />
             </span>
-            <a href={openSource.nowHref} target="_blank" rel="noopener noreferrer" className="link-u hover:text-foreground">
+            <a href={openSource.nowHref} target="_blank" rel="noopener noreferrer" className="link-u text-xs hover:text-foreground">
               now: {openSource.now} ↗
             </a>
           </div>
           <ul>
-            {prs.prs.map((pr) => (
+            {stdlib.map((pr) => (
               <li key={pr.url} className="border-b border-border/70 last:border-0">
                 <a
                   href={pr.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group flex items-start gap-3 px-5 py-3.5 transition-colors duration-200 hover:bg-background/60"
+                  className="group flex items-start gap-3 px-5 py-3.5 transition-colors duration-200 hover:bg-secondary/60"
                 >
                   <GitMerge size={15} className="mt-0.5 shrink-0 text-lav" aria-hidden />
                   <span className="min-w-0 flex-1 text-sm leading-snug text-foreground/85">
                     {pr.title.replace(/`/g, "")}
-                    <span className="mt-1 block font-mono text-[11px] text-muted-foreground">
-                      {pr.repo} #{pr.number} · merged {pr.date}
+                    <span className="mt-1 block font-code text-[11px] text-muted-foreground">
+                      #{pr.number} · merged {pr.date}
                     </span>
                   </span>
                   <ArrowUpRight size={15} className="mt-0.5 shrink-0 text-muted-foreground transition-colors group-hover:text-peach" />
@@ -166,7 +178,6 @@ export default function AboutSection({ coding, prs }: { coding: CodingStats; prs
           </ul>
         </Card>
       </Reveal>
-      </div>
-    </SectionWrapper>
+    </Panel>
   );
 }

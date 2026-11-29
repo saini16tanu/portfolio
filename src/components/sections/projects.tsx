@@ -16,12 +16,12 @@ import { moreProjects } from "@/data/portfolio";
 import { SectionHeader } from "./section-header";
 
 import SectionWrapper from "../ui/section-wrapper";
-import ScrollingPreview from "../scrolling-preview";
+import ProjectCover from "../covers";
 
 const ProjectsSection = () => {
   return (
     <SectionWrapper id="projects" className="max-w-7xl mx-auto md:min-h-[130vh] px-4">
-      <SectionHeader id="projects" title="Projects" desc="Things I have built, best first. Click a card for details." />
+      <SectionHeader id="projects" title="My projects" accent="projects" desc="Things I have built, best first. Click a card for details." />
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         {projects.map((project) => (
           <ProjectCard key={project.id} project={project} />
@@ -66,7 +66,7 @@ const ProjectCard = ({ project }: { project: Project }) => {
       <ResponsiveDialog>
         <ResponsiveDialogTrigger className="bg-transparent flex justify-center w-full">
           <div
-            className="group relative w-full max-w-[400px] h-auto rounded-lg overflow-hidden ring-1 ring-white/5"
+            className="group relative w-full max-w-[560px] h-auto rounded-xl overflow-hidden ring-1 ring-white/5 transition-[box-shadow] duration-500 hover:ring-lav/40 hover:shadow-[0_24px_60px_-28px_rgba(185,166,255,0.6)]"
             style={{ aspectRatio: "3/2" }}
             onMouseEnter={() => setIsHovered(true)}
             onMouseLeave={() => setIsHovered(false)}
@@ -75,11 +75,9 @@ const ProjectCard = ({ project }: { project: Project }) => {
           >
             {/* `src` can be any aspect ratio (tall pages pan, normal ones fit);
                 a plum gradient sits behind it. */}
-            <ScrollingPreview
-              src={project.src}
-              alt={project.title}
-              isHovered={isHovered}
-            />
+            <div className="absolute inset-0 transition-transform duration-700 ease-out group-hover:scale-[1.05]">
+              <ProjectCover id={project.id} images={project.screenshots} />
+            </div>
             <div className="absolute w-full h-24 bottom-0 left-0 bg-gradient-to-t from-background via-background/80 to-transparent pointer-events-none z-10">
               <div className="flex flex-col h-full items-start justify-end p-4">
                 <div className="text-lg text-left [text-shadow:0_1px_4px_rgba(0,0,0,0.6)]">

@@ -33,7 +33,8 @@ const SkillsSection = () => {
     >
       <SectionHeader
         id="skills"
-        title="Tech Stack"
+        title="My skills"
+        accent="skills"
         desc={showGrid ? "Tools I build with" : "(hint: press a key)"}
         className={showGrid ? "static mb-14" : undefined}
       />

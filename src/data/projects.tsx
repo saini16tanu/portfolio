@@ -1,4 +1,5 @@
 import SlideShow from "@/components/slide-show";
+import ProjectCover from "@/components/covers";
 import { Button } from "@/components/ui/button";
 import { TypographyH3, TypographyP } from "@/components/ui/typography";
 import { ArrowUpRight, ExternalLink, Link2, MoveUpRight } from "lucide-react";
@@ -118,10 +119,11 @@ export type Project = {
   live: string;
 };
 
+// still images used only as the card's link preview fallback; cards themselves are animated
 const COVERS: Record<string, string> = {
   paperpulse: "/projects/paperpulse.webp",
   leavedesk: "/projects/leavedesk.webp",
-  "micro-world-rag": "/projects/micro-world-rag.webp",
+  "micro-world-rag": "/projects/paperpulse.webp",
 };
 
 /** Built from featuredProjects in src/data/portfolio.ts (single source of truth). */
@@ -156,7 +158,13 @@ const projects: Project[] = featuredProjects.map((p: PortfolioProject) => {
             <li key={b}>{b}</li>
           ))}
         </ul>
-        <SlideShow images={images} />
+        {p.images ? (
+          <SlideShow images={images} />
+        ) : (
+          <div className="relative aspect-[16/10] overflow-hidden rounded-xl border border-border">
+            <ProjectCover id={p.slug} />
+          </div>
+        )}
       </div>
     ),
   };
