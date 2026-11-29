@@ -33,3 +33,12 @@ export function useOnScreen(ref: RefObject<Element | null>, margin = "200px") {
   }, [ref, margin]);
   return on;
 }
+
+/** false on the server and during hydration, true after mount (no hydration mismatch). */
+export function useMounted() {
+  return useSyncExternalStore(
+    () => () => {},
+    () => true,
+    () => false,
+  );
+}

@@ -30,7 +30,7 @@ function Photo() {
   const sry = useSpring(ry, { stiffness: 160, damping: 18 });
   const ss = useSpring(s, { stiffness: 200, damping: 22 });
   return (
-    <div className="mx-auto w-full max-w-[320px] [perspective:900px]">
+    <div className="mx-auto w-full max-w-[240px] [perspective:900px]">
       <motion.div
         ref={ref}
         onPointerMove={(e) => {
@@ -54,7 +54,7 @@ function Photo() {
         }}
         className="relative aspect-square overflow-hidden rounded-2xl border border-lav/40 bg-background"
       >
-        <Image src={profile.photo} alt="Tanu Saini" fill sizes="320px" className="object-cover" />
+        <Image src={profile.photo} alt="Tanu Saini" fill sizes="240px" className="object-cover" />
       </motion.div>
       <p className="mt-4 text-center font-code text-xs text-muted-foreground">
         <span className="text-lav">tanu@portfolio</span>:~$ <span className="cursor-caret">▍</span>
@@ -69,7 +69,7 @@ export function AboutSection({ solved, prs }: { solved: number; prs: number }) {
   return (
     <Panel id="about">
       <SectionHeader id="about" title="About me" accent="me" desc={profile.location} className="static mb-14" />
-      <div className="grid items-center gap-10 md:grid-cols-[320px_1fr]">
+      <div className="grid items-center gap-10 md:grid-cols-[240px_1fr]">
         <Reveal>
           <Photo />
         </Reveal>

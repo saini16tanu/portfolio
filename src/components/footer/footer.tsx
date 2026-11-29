@@ -25,7 +25,7 @@ function Footer() {
         </nav>
       </div>
       <p className="text-center text-[11px] text-muted-foreground/80">
-        3D keyboard based on Naresh Khatri&apos;s open-source portfolio (
+        3D keyboard based on Naresh Khatri&apos;s portfolio · rendered with Chibi (
         <a href="https://github.com/Naresh-Khatri/3d-portfolio" target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 hover:text-foreground">
           MIT License
         </a>

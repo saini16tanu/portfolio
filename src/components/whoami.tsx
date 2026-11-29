@@ -1,19 +1,21 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { useStillMotion } from "@/lib/motion";
+import { useMounted, useStillMotion } from "@/lib/motion";
 
 /** "$ whoami" types once, then "→ tanu saini" appears. */
 export default function WhoAmI() {
   const still = useStillMotion();
+  const mounted = useMounted();
   const cmd = "whoami";
   const [n, setN] = useState(0);
   useEffect(() => {
-    if (still || n >= cmd.length) return;
+    if (!mounted || still || n >= cmd.length) return;
     const t = setTimeout(() => setN((v) => v + 1), n === 0 ? 500 : 90);
     return () => clearTimeout(t);
-  }, [n, still]);
-  const typed = still ? cmd.length : n;
+  }, [n, still, mounted]);
+  // typing starts only after mount, so server and client HTML match
+  const typed = !mounted ? 0 : still ? cmd.length : n;
   const done = typed >= cmd.length;
   return (
     <span className="font-code text-sm text-muted-foreground sm:text-base">

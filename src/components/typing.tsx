@@ -1,16 +1,18 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { useStillMotion } from "@/lib/motion";
+import { useMounted, useStillMotion } from "@/lib/motion";
 
 /** Types each phrase, waits, deletes it, moves to the next. */
 export default function Typing({ phrases }: { phrases: string[] }) {
   const still = useStillMotion();
+  const mounted = useMounted();
   const [i, setI] = useState(0);
   const [n, setN] = useState(0);
   const [deleting, setDeleting] = useState(false);
 
   useEffect(() => {
+    if (!mounted) return; // start typing only after mount
     const word = phrases[i];
     let t: ReturnType<typeof setTimeout>;
     if (still) {
@@ -31,9 +33,9 @@ export default function Typing({ phrases }: { phrases: string[] }) {
       }, 250);
     }
     return () => clearTimeout(t);
-  }, [i, n, deleting, still, phrases]);
+  }, [i, n, deleting, still, phrases, mounted]);
 
-  const text = still ? phrases[i] : phrases[i].slice(0, n);
+  const text = !mounted ? "" : still ? phrases[i] : phrases[i].slice(0, n);
   return (
     <span>
       <span className="sr-only">{phrases.join(", ")}</span>

@@ -1,18 +1,18 @@
 "use client";
 
-import CalendarCover from "./calendar";
+import LeaveRequestsCover from "./leave-requests";
 import { PaperPulseCover, RagCover } from "./illustrated";
 import Slideshow from "./slideshow";
 
 /**
  * Animated cover for a project card (and its detail view).
- * PaperPulse: bars grow + gauges fill · LeaveDesk: days get approved ·
+ * PaperPulse: bars grow + gauges fill · LeaveDesk: leave requests get approved ·
  * Micro World RAG: pages flow into a vector graph → chat answer ·
  * SHUNYA: real screenshots, tinted to match the dark theme.
  */
 export default function ProjectCover({ id, images = [] }: { id: string; images?: string[] }) {
   if (id === "paperpulse") return <PaperPulseCover />;
-  if (id === "leavedesk") return <CalendarCover />;
+  if (id === "leavedesk") return <LeaveRequestsCover />;
   if (id === "micro-world-rag") return <RagCover />;
   if (id === "shunya")
     return (

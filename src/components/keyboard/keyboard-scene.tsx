@@ -8,7 +8,6 @@ import { usePreloader } from "../preloader";
 import { createKeyboardScene, resolveKeyboardAsset, type KeyboardKey, type KeyboardSkill } from "./scene";
 import { createKeyInput, isTypingTarget } from "./input";
 import { createKeyboardMotion, type KeyboardSection } from "./motion";
-import { useKeyboardSounds } from "./use-keyboard-sounds";
 import { useAdaptiveGraphics } from "./use-adaptive-graphics";
 import { useKeyboardCounts } from "./use-keyboard-counts";
 import { keyWear } from "./wear";
@@ -32,7 +31,6 @@ export default function KeyboardScene({ maxDpr }: { maxDpr: number }) {
   const ready = loadVersion > 0;
   const [section, setSection] = useState<KeyboardSection>("hero");
   const [selected, setSelected] = useState<KeyboardSkill | null>(null);
-  const playSound = useKeyboardSounds();
   // 20 skills → 4 even rows of 5
   const scene = useMemo(() => createKeyboardScene(Object.values(SKILLS).map((skill) => ({
     ...skill, icon: skill.keyboardIcon ?? skill.icon,
@@ -89,8 +87,7 @@ export default function KeyboardScene({ maxDpr }: { maxDpr: number }) {
     }
     visibleLabel.current = shown?.labelId ?? null;
     setSelected(shown?.skill ?? null);
-    playSound(pressed);
-  }), [input, scene, playSound, markActive, ready, isLoading, recordPress]);
+  }), [input, scene, markActive, ready, isLoading, recordPress]);
 
   const onPointerEvent = useCallback((event: ScenePointerEvent) => {
     const pointer = `pointer:${event.pointerId}`;
@@ -177,7 +174,7 @@ export default function KeyboardScene({ maxDpr }: { maxDpr: number }) {
         environment={environment}
         resolveAsset={resolveKeyboardAsset}
         api={api}
-        style={SCENE_STYLE}
+        style={{ ...SCENE_STYLE, opacity: section === "projects" ? 0 : 1, transition: "opacity 0.6s ease" }}
         dpr={dpr}
         transparent
         orbit={false}
@@ -190,21 +187,12 @@ export default function KeyboardScene({ maxDpr }: { maxDpr: number }) {
       />
       {section === "skills" && ready && (
         <div className="pointer-events-none fixed inset-x-4 bottom-8 z-20 text-center text-foreground">
-          <p className="sr-only">{available ? `${total.toLocaleString("en-US")} keyboard presses by all visitors` : "Shared keyboard count unavailable"}</p>
           <div aria-live="polite" className="sr-only">
             <p className="text-xl font-semibold">{selected?.label ?? "Explore my skills"}</p>
             <p className="mt-1 text-sm text-muted-foreground">
               {selected?.shortDescription ?? "Hover, tap, or press a key"}
             </p>
           </div>
-          <a
-            href="https://www.npmjs.com/package/@chibi3d/runtime"
-            target="_blank"
-            rel="noreferrer"
-            className="pointer-events-auto text-xs text-muted-foreground underline underline-offset-4"
-          >
-            Rendered with Chibi
-          </a>
         </div>
       )}
     </>

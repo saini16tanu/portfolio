@@ -53,7 +53,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd).replace(/</g, "\\u003c") }}
         />
       </head>
-      <body>
+      {/* extensions (e.g. Grammarly) add attributes to <body>; ignore those harmless mismatches */}
+      <body suppressHydrationWarning>
         <Providers>
           <SiteFrame>{children}</SiteFrame>
         </Providers>

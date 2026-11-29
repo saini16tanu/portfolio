@@ -20,7 +20,7 @@ const ExperienceSection = () => {
           title="My experience"
           accent="experience"
           desc="Where I spend my time."
-          className="mb-12 md:mb-20 mt-0"
+          className="static mb-14 mt-0"
         />
 
         <div className="flex flex-col gap-8 md:gap-12 relative">

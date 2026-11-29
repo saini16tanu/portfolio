@@ -37,8 +37,8 @@ const HeroSection = () => {
           className={cn(
             "h-[calc(100dvh-3rem)] md:h-[calc(100dvh-4rem)] z-[2]",
             "col-span-1",
-            "flex flex-col justify-start md:justify-center items-center md:items-start",
-            "px-5 pt-28 sm:pb-16 md:p-20 lg:p-24 xl:p-28",
+            "flex flex-col justify-start items-center md:items-start",
+            "px-5 pt-32 sm:pb-16 md:px-20 md:pt-36 md:pb-16 lg:px-24 xl:px-28",
           )}
         >
           <div className="flex flex-col">
@@ -47,7 +47,7 @@ const HeroSection = () => {
                 <p
                   className={cn(
                     "md:self-start mt-4 font-medium text-md text-slate-500 dark:text-zinc-400",
-                    "cursor-default sm:text-xl md:text-xl md:whitespace-nowrap bg-clip-text ",
+                    "cursor-default sm:text-xl md:text-xl max-w-[30rem] bg-clip-text ",
                   )}
                 >
                   <WhoAmI />
@@ -72,7 +72,7 @@ const HeroSection = () => {
                 <p
                   className={cn(
                     "md:self-start md:mt-4 font-medium text-md text-slate-500 dark:text-zinc-400",
-                    "cursor-default sm:text-xl md:text-xl md:whitespace-nowrap bg-clip-text ",
+                    "cursor-default sm:text-xl md:text-xl max-w-[30rem] bg-clip-text ",
                   )}
                 >
                   {config.tagline}

@@ -20,9 +20,9 @@ import ProjectCover from "../covers";
 
 const ProjectsSection = () => {
   return (
-    <SectionWrapper id="projects" className="max-w-7xl mx-auto md:min-h-[130vh] px-4">
-      <SectionHeader id="projects" title="My projects" accent="projects" desc="Things I have built, best first. Click a card for details." />
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+    <SectionWrapper id="projects" className="pointer-events-auto relative z-10 bg-background"><div className="max-w-6xl mx-auto px-4 py-24">
+      <SectionHeader id="projects" title="My projects" accent="projects" desc="Things I have built, best first. Click a card for details." className="static mb-14" />
+      <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
         {projects.map((project) => (
           <ProjectCard key={project.id} project={project} />
         ))}
@@ -54,6 +54,7 @@ const ProjectsSection = () => {
           </div>
         ))}
       </div>
+      </div>
     </SectionWrapper>
   );
 };
@@ -62,11 +63,11 @@ const ProjectCard = ({ project }: { project: Project }) => {
   const [isHovered, setIsHovered] = useState(false);
 
   return (
-    <div className="flex items-center justify-center">
+    <div className="w-full">
       <ResponsiveDialog>
         <ResponsiveDialogTrigger className="bg-transparent flex justify-center w-full">
           <div
-            className="group relative w-full max-w-[560px] h-auto rounded-xl overflow-hidden ring-1 ring-white/5 transition-[box-shadow] duration-500 hover:ring-lav/40 hover:shadow-[0_24px_60px_-28px_rgba(185,166,255,0.6)]"
+            className="group relative w-full h-auto rounded-xl overflow-hidden bg-card ring-1 ring-border transition-[box-shadow] duration-500 hover:ring-lav/40 hover:shadow-[0_24px_60px_-28px_rgba(185,166,255,0.6)]"
             style={{ aspectRatio: "3/2" }}
             onMouseEnter={() => setIsHovered(true)}
             onMouseLeave={() => setIsHovered(false)}
