@@ -76,7 +76,12 @@ const ProjectCard = ({ project }: { project: Project }) => {
           >
             {/* `src` can be any aspect ratio (tall pages pan, normal ones fit);
                 a plum gradient sits behind it. */}
-            <div className="absolute inset-0 transition-transform duration-700 ease-out group-hover:scale-[1.05]">
+            {/* illustrated covers stop above the title bar so no text overlaps; photos fill the card */}
+            <div
+              className={`absolute inset-x-0 top-0 transition-transform duration-700 ease-out group-hover:scale-[1.05] ${
+                project.id === "shunya" ? "bottom-0" : "bottom-20"
+              }`}
+            >
               <ProjectCover id={project.id} images={project.screenshots} />
             </div>
             <div className="absolute w-full h-24 bottom-0 left-0 bg-gradient-to-t from-background via-background/80 to-transparent pointer-events-none z-10">
